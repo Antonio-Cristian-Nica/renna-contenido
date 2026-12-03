@@ -8,7 +8,7 @@ Que siempre haya un reel publicado a las **9:00, 14:00 y 20:00 (hora de Madrid)*
 El robot de GitHub (`.github/workflows/publicar.yml` + `publish.py`) publica lo que marca `calendario.csv`. Tu trabajo es que el calendario tenga siempre vídeos listos al menos **4 días por delante**: hoy más 3 días, es decir, 12 vídeos de colchón.
 
 ## El formato (no cambiarlo)
-Lo hace `toolkit/ugc_caption.py`. Dura unos 8,7 s y tiene tres partes:
+Lo hace `toolkit/ugc_caption.py`. Dura unos 11 s (la frase se ve 6,3 s para que dé tiempo a leerla; no lo acortes) y tiene tres partes:
 
 1. Una foto real (de `toolkit/fotos/`) con una frase estática, estilo caption de TikTok: blanca, con borde negro fino, un poco por debajo del centro.
 2. Las pantallas reales de renna dentro de un iPhone, en cortes rápidos.

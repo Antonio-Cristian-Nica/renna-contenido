@@ -15,6 +15,7 @@ TK = os.path.join(ROOT, "toolkit")
 CAL = os.path.join(ROOT, "calendario.csv")
 CTA = "\n\nrenna · el todo en 1 de la productividad. ya en el app store — 3 días gratis. enlace en la bio 🔗\n\n"
 TAGS = "#productividad #organizacion #planificacion #estudiantes #habitos #apps #iphone #renna"
+HOOK_S = "6.3"  # segundos que se ve la frase antes de las pantallas (pedido del dueño: +2,5 s para leer bien)
 PANTALLAS = ["hoy,imprevisto,comidas", "hoy,dia,enfoque", "rutina,hoy,enfoque", "imprevisto,hoy,dia",
              "enfoque,hoy,rutina", "comidas,cocina,hoy", "dia,hoy,rutina", "hoy,comidas,rutina"]
 
@@ -42,7 +43,7 @@ def main(path):
         pan = n.get("pantallas") or least_used(PANTALLAS, used_p); used_p.append(pan)
         dst = os.path.join(ROOT, "videos", archivo); os.makedirs(os.path.dirname(dst), exist_ok=True)
         r = subprocess.run([sys.executable, os.path.join(TK, "ugc_caption.py"), os.path.join(TK, "fotos", foto), n["texto"],
-                            os.path.join(TK, "musica", mus), "0", dst, pan], capture_output=True, text=True)
+                            os.path.join(TK, "musica", mus), "0", dst, pan, HOOK_S], capture_output=True, text=True)
         if r.returncode or not os.path.exists(dst): sys.exit(f"fallo render {archivo}: {r.stderr[-800:]}")
         mb = os.path.getsize(dst) / 1e6
         if mb > 95: sys.exit(f"{archivo} pesa {mb:.0f} MB (>95)")
