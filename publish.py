@@ -5,8 +5,10 @@ import csv, os, sys, time, json, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-API = "https://graph.instagram.com/v21.0"
-TOKEN, USER = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
+TOKEN, USER = os.environ["IG_TOKEN"].strip(), os.environ["IG_USER_ID"].strip()
+# token de "inicio de sesion con Instagram" empieza por IG -> graph.instagram.com; token de Facebook/usuario del sistema -> graph.facebook.com
+HOST = "https://graph.instagram.com" if TOKEN.startswith("IG") else "https://graph.facebook.com"
+API = HOST + "/v21.0"
 REPO = os.environ["REPO"]
 now = datetime.now(ZoneInfo("Europe/Madrid"))
 
@@ -44,5 +46,5 @@ for r in rows:
         publish(r)
 
 # renovar el token una vez por semana (los lunes de madrugada lo hace el cron de las 9)
-if now.weekday() == 0 and now.hour < 10:
+if HOST.endswith("instagram.com") and now.weekday() == 0 and now.hour < 10:
     print("refresh:", call("GET", "https://graph.instagram.com/refresh_access_token", grant_type="ig_refresh_token").get("expires_in"))
