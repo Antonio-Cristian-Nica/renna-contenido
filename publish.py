@@ -23,7 +23,7 @@ def call(method, url, **params):
 
 def publish(row):
     url = f"https://raw.githubusercontent.com/{REPO}/main/videos/{row['archivo']}"
-    c = call("POST", f"{API}/{USER}/media", media_type="REELS", video_url=url, caption=row["descripcion"], share_to_feed="true")
+    c = call("POST", f"{API}/{USER}/media", media_type="REELS", video_url=url, caption=row["descripcion"], share_to_feed="false")
     cid = c["id"]
     for _ in range(60):
         s = call("GET", f"{API}/{cid}", fields="status_code,status")
