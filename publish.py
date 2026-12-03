@@ -48,5 +48,5 @@ for r in rows:
         publish(r)
 
 # renovar el token una vez por semana (los lunes de madrugada lo hace el cron de las 9)
-if HOST.endswith("instagram.com") and now.weekday() == 0 and now.hour < 10:
+if HOST.endswith("instagram.com") and now.weekday() == 0 and now.hour == 9:
     print("refresh:", call("GET", "https://graph.instagram.com/refresh_access_token", grant_type="ig_refresh_token").get("expires_in"))

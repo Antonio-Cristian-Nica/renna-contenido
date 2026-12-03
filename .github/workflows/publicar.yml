@@ -1,10 +1,8 @@
 name: publicar reels
 on:
   schedule:
-    # hora de Madrid en invierno = UTC+1  ->  9:00, 14:00, 20:00
-    - cron: "0 8 * * *"
-    - cron: "0 13 * * *"
-    - cron: "0 19 * * *"
+    # cada hora de 6 a 20 UTC: publica lo que ya toque (9:00, 14:00, 20:00 Madrid), valido en invierno y verano
+    - cron: "1 6-20 * * *"
   workflow_dispatch:
     inputs:
       solo:
