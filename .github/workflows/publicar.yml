@@ -10,6 +10,10 @@ on:
       solo:
         description: "publicar solo este archivo (prueba), ej. 2026-12-04_0900.mp4"
         required: false
+      prueba:
+        description: "true = comprueba todo sin publicar"
+        required: false
+        default: "false"
 permissions:
   contents: write
 concurrency: publicar
@@ -24,6 +28,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           REPO: ${{ github.repository }}
           SOLO: ${{ inputs.solo }}
+          PRUEBA: ${{ inputs.prueba }}
       - name: guardar registro
         if: always()
         run: |

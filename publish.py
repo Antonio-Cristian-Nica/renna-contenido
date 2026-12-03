@@ -30,6 +30,8 @@ def publish(row):
         if s.get("status_code") == "FINISHED": break
         if s.get("status_code") == "ERROR": sys.exit(f"ERROR procesando video: {s}")
         time.sleep(10)
+    if os.environ.get("PRUEBA") == "true":
+        print("PRUEBA OK: token valido, video descargado y procesado por instagram (no se publica)", row["archivo"]); return
     p = call("POST", f"{API}/{USER}/media_publish", creation_id=cid)
     print("publicado", row["archivo"], p)
     with open("publicados.txt", "a") as f: f.write(row["archivo"] + "\n")
