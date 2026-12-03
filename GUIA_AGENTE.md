@@ -19,7 +19,7 @@ Encima va música de fondo, sin voz.
 Nada de 3D ni de formatos nuevos: eso lo decide el dueño cuando esté disponible. Repetir fotos y música está bien; **repetir frases, no**. `generar.py` rechaza textos que ya estén en el calendario.
 
 ## Cómo escribir las frases
-Son "takes" que suenan a persona real, no a anuncio ni a IA. Van en minúscula y tienen entre 6 y 18 palabras. Usa "|" para forzar un salto de línea.
+Son "takes" que suenan a persona real, no a anuncio ni a IA. Van en minúscula y tienen entre 6 y 18 palabras. Usa "|" solo si cada parte cabe en una línea (unos 28 caracteres). Si no, no pongas "|": el texto se reparte solo.
 
 **Patrones que funcionan:**
 - **pov:** "pov: sales 5 minutos tarde y se te descuadra el día entero".
@@ -57,6 +57,9 @@ Son "takes" que suenan a persona real, no a anuncio ni a IA. Van en minúscula y
 **Música** (`toolkit/musica`): usa navidad_XX hasta el 6 de enero; después, solo chill_XX. Si no indicas nada, `generar.py` rota la música automáticamente.
 
 **Descripción del post:** 1 o 2 frases cortas en minúscula que amplíen la idea; puede llevar un emoji. El CTA y los hashtags se añaden solos.
+
+## Hasta cuándo
+La campaña termina el **31 de diciembre de 2026**. No generes vídeos con fecha posterior al 31-12-2026.
 
 ## Pasos de cada ejecución
 1. `git pull`. Lee `calendario.csv` y `publicados.txt`.
