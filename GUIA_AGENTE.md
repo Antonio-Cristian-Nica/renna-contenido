@@ -58,6 +58,11 @@ Son "takes" que suenan a persona real, no a anuncio ni a IA. Van en minúscula y
 
 **Descripción del post:** 1 o 2 frases cortas en minúscula que amplíen la idea; puede llevar un emoji. El CTA y los hashtags se añaden solos.
 
+## Peticiones del dueño
+Antes de nada, en cada ejecución se revisa la carpeta `peticiones/`. Cada `.md` con `estado: pendiente` es una decisión del dueño (aprobada en Renna Office) y manda sobre esta guía, incluida la regla de no cambiar el formato.
+Se aplican de la más antigua a la más nueva, de forma duradera (esta guía y, si hace falta, el toolkit, probando un vídeo antes), sin tocar nada ya publicado. Horas siempre en punto entre 07:00 y 21:00 de Madrid.
+Al terminar, su encabezado pasa a `estado: aplicada` (o `no-aplicable` si falta material o es imposible; nunca a medias), con `aplicada: AAAA-MM-DD` y `resultado: <una frase>`, y se hace commit "aplicada petición <nombre>".
+
 ## Hasta cuándo
 La campaña termina el **31 de diciembre de 2026**. No generes vídeos con fecha posterior al 31-12-2026.
 
