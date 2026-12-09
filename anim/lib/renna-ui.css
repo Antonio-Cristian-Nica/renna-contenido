@@ -94,3 +94,49 @@
 /* marca nueva: "Renna." con punto teal */
 .wordmark { font: 700 170px/1 "Inter Display"; letter-spacing: -6px; color: #F5F5F5; }
 .wordmark .punto { color: var(--app-teal); }
+
+/* --- asistente de imprevistos (hoja que sube) --- */
+.hoja { position: absolute; left: 0; right: 0; top: 70px; bottom: 0; border-radius: 40px 40px 0 0; background: #161616; padding: 22px 28px 0; z-index: 55; }
+.hoja .asa { width: 70px; height: 7px; border-radius: 4px; background: #4a4a4a; margin: 0 auto 26px; }
+.hoja .cab { display: flex; justify-content: space-between; align-items: center; font: 500 19px Inter; color: #A8A8A8; }
+.hoja .cab .cerrar { background: #2A2A2A; color: #F5F5F5; border-radius: 24px; padding: 10px 20px; font: 600 21px Inter; }
+.hoja h2 { font: 700 46px/1.1 "Inter Display"; letter-spacing: -1px; margin: 30px 0 14px; }
+.caja-texto { background: #232323; border-radius: 24px; padding: 22px 24px; min-height: 120px; font: 400 22px Inter; color: #F5F5F5; }
+.sugerencia { background: #232323; border-radius: 22px; padding: 18px 22px; font: 400 19px Inter; color: #E5E5E5; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.check { display: flex; align-items: center; gap: 16px; font: 500 22px Inter; margin: 18px 0; }
+.check .c { width: 30px; height: 30px; border-radius: 50%; background: #F7C531; color: #1a1a1a; display: grid; place-items: center; font: 700 17px Inter; }
+.resumen { font: 500 18px Inter; color: #F7C531; }
+.fila-plan { display: flex; gap: 22px; padding: 20px 0; border-top: 1px solid #2a2a2a; }
+.fila-plan .hh { font: 500 19px Inter; color: #F5F5F5; width: 64px; line-height: 1.35; }
+.fila-plan .hh span { display: block; color: #8a8a8a; }
+.fila-plan .tt { font: 400 23px Inter; color: #F5F5F5; }
+.fila-plan .antes { font: 400 16px Inter; color: #707070; text-decoration: line-through; margin-top: 4px; }
+.tag-movido, .tag-nuevo, .tag-acortado { display: inline-block; font: 500 15px Inter; padding: 4px 10px; border-radius: 8px; margin-top: 8px; }
+.tag-movido { background: rgba(76,123,244,.2); color: #7EA2FF; }
+.tag-nuevo { background: rgba(247,197,49,.18); color: #F7C531; }
+.tag-acortado { background: rgba(242,140,40,.2); color: #F2A03D; }
+
+/* --- pantalla de bloqueo con el widget en vivo de renna --- */
+.bloqueo { position: absolute; inset: 0; background: linear-gradient(180deg, #5A1FE4 0%, #5C7FE6 38%, #3F5BB5 66%, #1E2A78 100%); overflow: hidden; }
+.bloqueo .fecha { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font: 600 28px Inter; color: rgba(225,232,255,.9); }
+.bloqueo .reloj { position: absolute; left: -100px; right: -100px; top: 150px; text-align: center; font: 600 280px/1 "Inter Display"; letter-spacing: -4px;
+  transform: scale(0.6, 1.45); transform-origin: 50% 0; color: rgba(185,215,255,.78); text-shadow: 0 2px 0 rgba(255,255,255,.35); }
+.widget-vivo { position: absolute; left: 18px; right: 18px; top: 640px; border-radius: 36px; background: #050508; padding: 22px 26px; color: #F5F5F5;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+.widget-vivo.verde { background: #0F5B4D; box-shadow: 0 0 0 1px rgba(120,255,220,.18) inset; }
+.widget-vivo .top { font: 500 16px Inter; color: #C9C9C9; display: flex; gap: 10px; align-items: center; }
+.widget-vivo .top i { width: 10px; height: 10px; border-radius: 50%; background: #24B6A9; }
+.widget-vivo .tt { font: 700 30px Inter; margin: 8px 0 4px; }
+.widget-vivo .ss { font: 400 17px Inter; color: #BDBDBD; }
+.widget-vivo .pie { font: 500 15px Inter; color: #CFCFCF; margin-top: 16px; }
+.widget-vivo .botones { display: flex; gap: 12px; margin-top: 16px; }
+.widget-vivo .botones div { flex: 1; height: 48px; border-radius: 26px; display: grid; place-items: center; font: 500 18px Inter; background: rgba(255,255,255,.12); }
+.widget-vivo .botones div:first-child { background: #F2F2F0; color: #0B0B0B; }
+.bloqueo .clima { position: absolute; left: 44px; bottom: 210px; font: 500 22px Inter; color: #F5F5F5; line-height: 1.3; }
+.bloqueo .accesos { position: absolute; left: 50px; right: 50px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; }
+.bloqueo .accesos .b { width: 72px; height: 72px; border-radius: 50%; background: rgba(40,50,110,.55); box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset; }
+.isla-viva { position: absolute; left: 50%; top: 18px; height: 46px; width: 150px; margin-left: -75px; border-radius: 30px; background: #000; z-index: 51; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #fff; font: 600 19px Inter; overflow: hidden; }
+.isla-viva i { width: 14px; height: 14px; border-radius: 50%; background: #24B6A9; flex: none; }
+
+/* --- mapas: SIEMPRE inventados (ver anim/app_capturas/LEEME.md). Fondo oscuro azulado, manzanas, ruta teal y bandera. --- */
+.mapa { position: relative; overflow: hidden; background: #1E2430; }

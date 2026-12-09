@@ -1,6 +1,7 @@
 /* Iconos y piezas de la interfaz de renna para las escenas (complementa renna-ui.css).
    renna.ui.icono(nombre, color, tam) -> string SVG. Nombres: casa, calendario, escudo, cubiertos, rayo, ajustes, candado, flecha, chispa, reloj
    renna.ui.tabs(activa) -> string HTML de la barra de pestañas ("hoy" | "calendario" | "enfoque" | "comidas")
+   renna.ui.mapa(semilla, ancho, alto) -> SVG de un mapa INVENTADO (calles ficticias, ruta teal #ruta, bandera #destino)
    renna.ui.movil(id) -> string HTML de un iPhone vacío con isla y barra de estado; mete tu contenido en #<id> .pantalla */
 (function () {
   const P = {
@@ -27,6 +28,27 @@
     return `<div class="iphone" id="${id}"><div class="pantalla"><div class="isla"></div>
       <div class="barra-estado"><span class="h">9:41</span><span class="d">▂▄▆ ◉ ▭</span></div></div></div>`;
   }
+  /* Mapa INVENTADO (nunca uno real): cuadrícula de calles irregular, manzanas, parque y una ruta teal con origen y bandera.
+     mapa(semilla, ancho, alto) -> string SVG. La ruta lleva id "ruta" (para DrawSVG) y el destino id "destino". */
+  function mapa(seed, w, h) {
+    let s = seed >>> 0 || 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    let g = `<rect width="${w}" height="${h}" fill="#1E2430"/>`;
+    const xs = [], ys = [];
+    for (let x = -20; x < w + 40; x += 70 + r() * 70) xs.push(x);
+    for (let y = -20; y < h + 40; y += 60 + r() * 70) ys.push(y);
+    for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
+      const c = r() < 0.12 ? "#1F3B33" : (r() < 0.5 ? "#262D3B" : "#2A3242");
+      g += `<rect x="${xs[i] + 7}" y="${ys[j] + 7}" width="${xs[i + 1] - xs[i] - 14}" height="${ys[j + 1] - ys[j] - 14}" rx="4" fill="${c}"/>`;
+    }
+    g += `<path d="M${-20} ${h * 0.7} C ${w * 0.3} ${h * 0.6}, ${w * 0.6} ${h * 0.9}, ${w + 20} ${h * 0.75}" stroke="#34405A" stroke-width="16" fill="none"/>`;
+    // ruta: en escalera por las calles
+    let x = xs[1], y = ys[ys.length - 2], d = `M${x} ${y}`;
+    for (let k = 0; k < 4; k++) { y = ys[Math.max(1, ys.length - 3 - k)]; d += ` L${x} ${y}`; x = xs[Math.min(xs.length - 2, 2 + k)]; d += ` L${x} ${y}`; }
+    g += `<path id="ruta" d="${d}" stroke="#24B6A9" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g += `<circle cx="${xs[1]}" cy="${ys[ys.length - 2]}" r="14" fill="#F5F5F5"/><circle cx="${xs[1]}" cy="${ys[ys.length - 2]}" r="8" fill="#BFBFBF"/>`;
+    g += `<g id="destino"><circle cx="${x}" cy="${y}" r="20" fill="#24B6A9" stroke="#0B0B0B" stroke-width="4"/><path d="M${x - 5} ${y + 8} V${y - 9} L${x + 8} ${y - 5} L${x - 5} ${y - 1}" fill="#0B0B0B"/></g>`;
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block">${g}</svg>`;
+  }
   window.renna = window.renna || {};
-  window.renna.ui = { icono, tabs, movil };
+  window.renna.ui = { icono, tabs, movil, mapa };
 })();
