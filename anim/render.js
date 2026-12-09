@@ -6,6 +6,8 @@
      node anim/render.js <escena.html> --fotos <carpeta> [--tiempos 0.5,2,4.5 | --cada 0.25]   (solo fotogramas sueltos, para revisar)
 
    La escena debe definir window.TL (gsap.timeline en pausa) y, si quiere, window.DUR y window.renderAt(t).
+   Efectos de sonido: window.SFX = [{ t: 1.2, s: "whoosh", v: 0.8 }, ...] con los nombres de anim/sfx/*.wav; se mezclan con la música
+   (que baja un poco sola cuando suena un efecto).
    Comprueba al cargar: fuentes listas, sin errores de JavaScript, duración entre 7 y 20 s. */
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
@@ -91,12 +93,27 @@ function servidor() {
     if (!proc.stdin.write(buf)) await new Promise((r) => proc.stdin.once("drain", r));
   }
   proc.stdin.end();
+  // efectos de sonido declarados por la escena: window.SFX = [{ t: segundos, s: "whoosh", v: 0.8 }, ...]  (archivos en anim/sfx/<s>.wav)
+  const SFX = await page.evaluate(() => (window.SFX || []).map((e) => ({ t: +e.t, s: String(e.s), v: e.v === undefined ? 1 : +e.v })));
   let code = await fin;
   await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
   if (!code) {
     const ff = ["-y", "-loglevel", "error", "-i", mudo];
-    if (musica) ff.push("-ss", inicio, "-i", path.resolve(musica), "-map", "0:v", "-map", "1:a", "-t", String(DUR),
-      "-af", `afade=t=in:d=0.3,afade=t=out:st=${(DUR - 1).toFixed(2)}:d=1,loudnorm=I=-14:TP=-1.5`, "-c:a", "aac", "-b:a", "192k");
+    const efectos = SFX.filter((e) => e.t >= 0 && e.t < DUR && fs.existsSync(path.join(RAIZ, "anim", "sfx", e.s + ".wav")));
+    SFX.filter((e) => !efectos.includes(e)).forEach((e) => console.error("aviso: efecto ignorado", JSON.stringify(e)));
+    if (musica || efectos.length) {
+      let f = "", n = 1, mus = null;
+      if (musica) { ff.push("-ss", inicio, "-i", path.resolve(musica)); f += `[1:a]atrim=0:${DUR},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st=${(DUR - 1).toFixed(2)}:d=1,aformat=sample_rates=48000:channel_layouts=stereo[mus];`; mus = "[mus]"; n = 2; }
+      efectos.forEach((e, i) => { ff.push("-i", path.join(RAIZ, "anim", "sfx", e.s + ".wav")); const ms = Math.round(e.t * 1000);
+        f += `[${n + i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms},volume=${e.v.toFixed(2)}[e${i}];`; });
+      if (efectos.length) {
+        f += efectos.map((_, i) => `[e${i}]`).join("") + `amix=inputs=${efectos.length}:normalize=0:duration=longest,apad=whole_dur=${DUR}[sfx];`;
+        if (mus) f += `[sfx]asplit[sfx1][sc];${mus}[sc]sidechaincompress=threshold=0.04:ratio=3:attack=8:release=250[musd];[musd][sfx1]amix=inputs=2:normalize=0:duration=first[mez];`;
+        else f += `[sfx]anull[mez];`;
+      } else f += `${mus}anull[mez];`;
+      f += `[mez]atrim=0:${DUR},loudnorm=I=-14:TP=-1.5[a]`;
+      ff.push("-filter_complex", f, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-t", String(DUR));
+    }
     ff.push("-c:v", "copy", "-movflags", "+faststart", salida);
     code = require("child_process").spawnSync("ffmpeg", ff, { stdio: "inherit" }).status;
     fs.rmSync(mudo, { force: true });
