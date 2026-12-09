@@ -1,121 +1,177 @@
-# Guía de los equipos de contenido de renna
+# Manual del equipo de vídeos de Renna
 
-Desde el 9 de diciembre de 2026, los reels de @renna.app son **animaciones de texto (motion graphics) con música**. No llevan fotos ni pantallas de la app. Ese es el formato que pidió el dueño. El formato antiguo (foto + frase + iPhone, `toolkit/ugc_caption.py`) queda retirado. No lo uses salvo como reserva automática (ver "Transición").
+Renna es una app de iOS de productividad ("Reordena tu vida.", "el todo en 1 de la productividad"). Su cuenta de Instagram es @renna.app.
+El objetivo es que gente real **pruebe la app y pague la suscripción** (9,99 €/mes o 99,99 €/año, con 3 días gratis).
 
-## Objetivo
-Que haya un reel publicado cada día a las **9:00, 14:00 y 20:00 (Madrid)** hasta el **31-12-2026**, y que cada uno sea una animación **espectacular**: diseño, color, tipografía y ritmo de nivel de estudio de motion design. Nada de plantillas repetidas: cada pieza tiene su propia idea visual.
+## Lo que hay que conseguir
+- **Dos reels al día, a las 14:00 y a las 20:00 (hora de Madrid), todos los días.**
+- Se trabaja **un día por delante**: cada mañana el equipo deja listos los dos vídeos de MAÑANA.
+  - Si falta algo de HOY, eso va primero.
+  - Si no hay forma de terminarlo a tiempo, se deja hueco y se avisa. Nunca se publica algo flojo.
+- Calidad de **estudio de motion design**, al nivel de las referencias.
 
-El robot de GitHub (`publicar.yml` + `publish.py`) publica lo que marca `calendario.csv` y no hay que tocarlo. Las horas no cambian salvo petición del dueño.
+## Regla de oro: nivel profesional o nada
+El dueño lo ha dejado claro: *"profesionalismo por favor"*. Un vídeo que parezca hecho por un aficionado hace más daño que no publicar.
 
-## Los cuatro equipos (cada uno es una tarea programada, en este orden cada mañana)
-| hora (Madrid) | equipo | entra con estado | deja |
-|---|---|---|---|
-| 05:07 | **Guion** | huecos sin pieza, `guion-rehacer` | `guion` |
-| 05:37 | **Revisión de guion** | `guion` | `guion-ok` o `guion-rehacer` (+ notas) |
-| 06:07 | **Gráficos y multimedia** | `guion-ok`, `animacion-rehacer` | `animado` |
-| 07:07 | **Revisión visual y montaje** | `animado` | `publicable` (vídeo en `videos/` + fila en calendario) o `animacion-rehacer` |
+**Referencias.** Míralas antes de empezar; están en `anim/referencias/`, en hojas de fotogramas.
+- `langease_tipografia_cinetica.jpg`
+  - Palabras sueltas enormes que entran con desenfoque, con la clave en color.
+  - Mucho aire, fondo claro con degradado lavanda.
+  - Túnel de pantallas, barra que llega a 100/100, check con confeti, tarjetas en abanico, cursor que pulsa.
+- `dropbox_3d_cristal.jpg`
+  - Tipografía gigante palabra a palabra sobre degradado azul y malva.
+  - Iconos de cristal, profundidad de campo, móvil 3D realista.
+- `relay_producto_tarjetas.jpg`, `amazon_movil_mapa_caja.jpg`
+  - La interfaz recreada, en 3D suave sobre fondo claro.
+  - Titular de 2 líneas con una palabra en color y una etiqueta "01 · paso".
+- `netflix_movil_oscuro.jpg`, `notificaciones_cristal_oscuro.jpg`: las mismas ideas en versión oscura, con brillo de marca.
+- **NIVEL MÍNIMO** (vídeo aprobado por el dueño): `NIVEL_MINIMO_modelo_pro_*.jpg` y `produccion/modelo-pro/escena.html`.
+  - Todo lo que se publique tiene que estar a esta altura o por encima.
+- `produccion/modelo/escena.html`: otro ejemplo válido, en versión oscura, para ver cómo se monta la interfaz.
 
-Cada pieza vive en `produccion/AAAA-MM-DD_HHMM/` (`guion.md`, `escena.html`, `estado`, `notas.md`). Las notas de los revisores van al final de `notas.md` con fecha y equipo. Quien rehace algo las lee primero.
-Herramientas: `python3 anim/herramientas.py estado | huecos | hoja <carpeta> | publicar <carpeta>`.
-Colchón: piezas preparadas hasta **hoy + 3 días**, para que una pieza rechazada tenga días para rehacerse sin dejar huecos.
-Cada equipo hace `git pull --rebase` al empezar, hace commit solo de lo suyo y hace `git push` al acabar (si el push falla, `git pull --rebase` y otra vez).
+**Lo que el dueño ha rechazado.** No lo repitas nunca.
+- **3D de juguete** (`produccion/NO-modelo-3d-de-juguete`): bloques de colores caramelo, figuras básicas (cajas, toros) y materiales de plástico. Le pareció "poco profesional".
+  - El 3D solo vale si es de cristal o materiales limpios, con luz suave y aspecto de producto real.
+  - Si no llega a ese nivel, **mejor sin 3D**.
+- **Vídeos "monótonos y aburridos"**: una frase fija sobre una foto con música. Ese formato está jubilado.
+- **Frases que suenan a IA o a anuncio** ("revoluciona tu productividad", "increíble").
+- **Colores saturados por todas partes.** La paleta tiene que estar contenida.
 
-## 1 · Guion
-Para cada hueco de `herramientas.py huecos`, y para cada `guion-rehacer` (leyendo sus notas), escribe `produccion/<clave>/guion.md`:
+**Los rasgos que hacen que un vídeo parezca profesional:**
+1. **Ritmo cosido a la música.** Cada corte, palabra o etiqueta cae en un beat. Los tiempos de cada canción están en `anim/musica/musica.json`: `beats`, `golpes_fuertes` y `energia_por_segundo`.
+2. **Tipografía cinética.**
+   - Palabras sueltas muy grandes (140-200 px), entrando con desenfoque y escala.
+   - Una palabra clave en color.
+   - Titulares de 2 líneas como mucho.
+3. **Paleta contenida.**
+   - Fondo claro (#F3F5FA con manchas teal, lavanda y azul muy difuminadas) u oscuro (#0A0A0A con un brillo).
+   - Un color de acento por vídeo: teal #12A594 o #24B6A9, coral #E5484D, amarillo #F7C531 o morado #AC58E2.
+4. **Desenfoque de movimiento** en todo lo que se mueve rápido: latigazos con `filter: blur()` y ease rápido. Profundidad de campo: lo de atrás, desenfocado.
+5. **La interfaz real de Renna como protagonista**, con una cámara que se mueve, se acerca y gira suave. Un cursor que pulsa, texto que se escribe, checks, contadores, etiquetas que saltan.
+6. **Aire.** Pocas cosas en pantalla a la vez, y transiciones con intención (una cosa se convierte en la siguiente).
+7. **Un único mensaje por vídeo**, entendible sin sonido.
+8. **Gancho en el primer segundo.** Duración de 12 a 18 s. Cierre siempre con la marca.
 
+## El equipo y el flujo (una sesión diaria; cada papel es un agente)
+La sesión de la mañana hace de jefa de equipo. Lanza a cada agente con su papel (herramienta Agent) y les pasa este manual. Cada pieza vive en `produccion/AAAA-MM-DD_HHMM/` con estos archivos: `idea.md`, `guion.md`, `escena.html`, `estado`, `notas.md`.
+
+**1 · Ideación (2 agentes, en paralelo)**
+
+- **Agente A, producto.**
+  - Estudia la app: `anim/app_capturas/*.jpg` y su `LEEME.md`.
+  - Busca qué función resuelve un dolor real y concreto de la gente: imprevistos, llegar tarde, cuándo salir, el móvil que distrae, qué cenar, la compra, conectar Google/Outlook/Apple/Moodle, el widget en vivo, la isla dinámica, el ritual del domingo, el modo cocina…
+- **Agente B, público y tendencias.**
+  - Busca en internet qué formatos y ganchos funcionan ahora en reels de productividad, de apps y en motion design de SaaS.
+  - Busca también qué preocupa a estudiantes y trabajadores en esta época del año.
+- **Entre los dos** proponen 4 ideas por hueco en `idea.md`. Cada idea lleva: gancho, función, formato del catálogo, por qué convierte y referencia visual.
+- **Antes de proponer, leen la memoria:**
+  - `calendario.csv` y todas las `produccion/*/guion.md` (qué funciones y formatos ya salieron);
+  - `estadisticas.json` (qué reels retuvieron más: `ig_reels_avg_watch_time`, `views`, `saved` y `shares`). Si existe, manda: se hace más de lo que funciona.
+
+**2 · Guion (1 agente)**
+- Elige la mejor idea y escribe `guion.md`: escena por escena, con tiempos en beats de la canción elegida.
+- Detalla qué se ve, qué texto exacto aparece, cómo entra y sale cada cosa, y qué hace la cámara.
+- No es un guion de voz.
+- Encabezado obligatorio (lo lee `anim/herramientas.py`):
 ```
 ---
-fecha: 2026-12-11
-hora: 09:00
-musica: navidad_07.mp3        (toolkit/musica: navidad_XX hasta el 6 de enero, luego chill_XX; varía)
-texto: resumen de todo el texto que sale en pantalla, en una línea (se usa para no repetir ideas)
-descripcion: 1-2 frases cortas en minúscula para el post; puede llevar un emoji. El CTA y los hashtags se añaden solos
-concepto: la idea visual en una línea
+fecha: 2026-12-10
+hora: 14:00
+formato: <uno del catálogo>
+funcion: <función protagonista>
+musica: <archivo de anim/musica>
+inicio_musica: 0
+texto: <las frases principales del vídeo, en una línea>
+descripcion: <texto del post: 1-3 frases humanas, sin hashtags (se añaden solos)>
 ---
-# Guion · 10-14 s
-| tiempo | texto en pantalla | qué pasa (dirección visual concreta: tipografía, color, movimiento, transición) |
 ```
 
-Reglas del guion:
-- **Gancho en el primer segundo.** Lo primero que se lee tiene que parar el scroll: una pregunta, un "pov:", una verdad incómoda, un número o una palabra gigante.
-- **Duración:** 10-14 s en total, incluido el cierre de marca, que son los últimos 2,6 s. Debe haber **un solo** mensaje.
-- **Texto:** como mucho unas 25 palabras en total, en bloques cortos de 1-6 palabras que se puedan leer a ritmo de música (unas 3 palabras por segundo como máximo). Va todo en minúscula, salvo una palabra gritada si el concepto lo pide. Sin emojis en pantalla.
-- **Tono:** persona real, no anuncio. Patrones que funcionan: "pov:", "nadie habla de…", verdad incómoda, confesión o exageración, temporada (diciembre: exámenes, cenas, regalos, viajes; del 24 al 31: sobras, "¿qué día es hoy?", propósitos), identidad (universitarios, gente que trabaja, gente con tdah, "tu amiga la desorganizada").
-- **Prohibido:** testimonios falsos, cifras inventadas, promesas médicas y palabras de anuncio ("revolucionaria", "increíble").
-- **Conexión con renna**, al menos en una línea, con algo que la app hace de verdad:
-  - organizar el día con horas reales;
-  - reorganizar el día cuando llega un imprevisto;
-  - avisar cuándo salir;
-  - modo enfoque, que bloquea distracciones;
-  - rutinas y "ritual del domingo" (planificar la semana en 5 minutos);
-  - menú semanal con IA, lista de la compra y modo cocina;
-  - 3 días gratis; 9,99 €/mes o 99,99 €/año.
-- **La dirección visual es lo más importante del guion.** Debe ser concreta y ambiciosa: qué metáfora visual (el día como bloques que caen, una lista que explota, un reloj que se derrite, una notificación gigante, tipografía que se rompe, una cuenta atrás…), qué paleta, qué transiciones. Cada pieza, distinta de las 6 anteriores (revisa sus `concepto`). Las 3 del mismo día, con patrones y estéticas diferentes.
-- No repitas ideas ya usadas: revisa `texto` y `concepto` de todas las piezas, y la columna "texto del video" de `calendario.csv`.
+**3 · Revisor (1 agente)**
+- Juzga idea y guion con exigencia de director creativo. Puntúa de 1 a 5:
+  - gancho del primer segundo;
+  - claridad del mensaje sin sonido;
+  - conexión real con una función de Renna;
+  - potencial de que alguien la descargue;
+  - originalidad frente a lo ya publicado;
+  - encaje con las referencias;
+  - viabilidad técnica con nuestras herramientas.
+- Si algo saca ≤ 3: vuelve a ideación o a guion con notas concretas en `notas.md`. Si todo saca ≥ 4: estado `guion-ok`.
 
-## 2 · Revisión de guion
-Para cada pieza en `guion`, puntúa de 1 a 5:
-- gancho del primer segundo;
-- claridad de un solo mensaje;
-- que se pueda leer a tiempo (cuenta palabras y segundos);
-- tono humano;
-- relación real con renna;
-- originalidad frente a las piezas anteriores;
-- ambición y concreción de la dirección visual.
+**4 · Edición (3 agentes que trabajan sobre la misma `escena.html`)**
+- **Animación y diseño:**
+  - monta la escena con el kit (`anim/lib/renna-ui.css` y `.js`);
+  - recrea las pantallas, la tipografía cinética, los fondos y el 3D (solo si es de calidad).
+- **Montaje y ritmo:**
+  - cuadra cada evento con los beats (`B(n)` como en `modelo-pro`);
+  - ajusta las transiciones, los latigazos y el desenfoque de movimiento;
+  - controla duración (12-18 s), zona segura y que no aparezca nada antes de tiempo.
+- **Música y acabado:**
+  - elige la pista y el punto de entrada (`inicio_musica`);
+  - pule textos, ortografía, tamaños y contraste;
+  - comprueba que los datos son inventados;
+  - pule el cierre de marca.
+- Para comprobar, usan `python3 anim/herramientas.py pelicula produccion/<clave>`. Saca hojas con un fotograma cada 0,25 s: se miran con los propios ojos, una a una. Después ponen estado `animado`.
 
-Si todo es ≥ 4: corrige tú mismo los detalles pequeños en `guion.md` y pon `guion-ok`. Si algo es ≤ 3: `guion-rehacer` con notas concretas de qué cambiar. Si el hueco es para **mañana o antes**, no lo devuelvas: reescríbelo tú y déjalo en `guion-ok`, para no dejar huecos.
-Comprueba también el encabezado (fecha y hora coinciden con la carpeta, la música existe, la temporada de la música es la correcta) y la ortografía.
+**5 · Encargado (1 agente)**
+- Mira la película del vídeo (`pelicula`) como un **espectador que no conoce Renna y está haciendo scroll**.
+- Se hace estas preguntas:
+  - ¿Me para el primer segundo?
+  - ¿Entiendo qué pasa sin sonido?
+  - ¿Hay algún momento en que me aburro o me pierdo?
+  - ¿Algo se ve cutre, cortado, ilegible, solapado o fuera de ritmo?
+  - ¿Me dan ganas de probar la app?
+  - ¿Es tan bueno como las referencias?
+- Si algo falla, devuelve notas concretas a edición (`animacion-rehacer` + `notas.md`) y vuelve a mirar. **Repite hasta que esté convencido.** No se aprueba por cansancio.
+- Cuando lo esté, revisa 3-4 fotogramas del mp4 final.
 
-## 3 · Gráficos y multimedia
-Para cada `guion-ok` y cada `animacion-rehacer` (leyendo las notas), escribe `produccion/<clave>/escena.html` siguiendo el guion. Hay que interpretarlo con oficio de motion designer, no copiarlo literalmente.
+**6 · Publicador (1 agente)**
+- Ejecuta `python3 anim/herramientas.py publicar produccion/<clave>`: render final a 60 fps con música en `videos/` y una fila en `calendario.csv`.
+- Hace commit y push.
+- Si existe el archivo `aprobacion_manual` en la raíz, la pieza queda en `para-aprobar`. Entonces avisa en el resumen de que el dueño tiene que verla.
+- La subida a Instagram la hace sola la acción de GitHub "publicar reels", más una tarea de respaldo a las 14:07 y a las 20:07. El publicador revisa las ejecuciones recientes y `publicados.txt`, y si algo falló lo relanza.
 
-**Contrato técnico (obligatorio):**
-- Copia la estructura de `produccion/2026-12-09_2000/escena.html`. Enlaza `../../anim/lib/renna.css`, los scripts de `../../anim/vendor/` que uses y `../../anim/lib/renna.js`. Todo va dentro de `<div id="stage">` (1080×1920).
-- Toda la animación va en **una** `gsap.timeline({paused:true})` asignada a `window.TL`. Termina con `renna.cierre(TL)` (logo, "ya en el app store", "3 días gratis"; admite `{fondo, texto}` para cerrar en otro color de la paleta).
-- Prohibido usar `requestAnimationFrame`, `setTimeout`, vídeo o audio en la página, y `Math.random()`: usa `renna.rng(semilla)`. El render va fotograma a fotograma, así que lo que no dependa de `TL` (o de `window.renderAt(t)` para `<canvas>`) no se verá. Ojo con `fromTo` y `from`: renderizan al inicio. Usa `immediateRender:false` o un `set` si el elemento no debe verse antes.
-- Sin internet en la página: solo las fuentes de `anim/fuentes` y los plugins de `anim/vendor`.
-  - Fuentes: Geist 300/500/800, Geist Mono, Unbounded 400/700/900, Anton, Archivo Black, Instrument Serif (normal y cursiva), Space Grotesk 400/700 y Bricolage (variable 200-800).
-  - Plugins: gsap, SplitText, CustomEase, DrawSVG, MorphSVG, MotionPath, ScrambleText, Text, Physics2D y CustomWiggle.
-  - Puedes dibujar en SVG y en `<canvas>` todo lo que quieras.
-- **Zona segura de Reels:** el texto importante va entre y=250 y y=1500, y entre x=60 y x=940 (arriba, abajo y a la derecha lo tapa la interfaz de Instagram). Lo decorativo puede ir a sangre.
-- El texto se escribe correctamente, con tildes, ¿ y ¡.
-- La duración total (con cierre) va de 10 a 14 s. `render.js` rechaza menos de 7 s y más de 20 s.
+## Catálogo de formatos (rotarlos: no repetir el mismo dos veces seguidas, ni la misma función protagonista en dos días seguidos)
+1. **Demo en 4 pasos**: titular con etiqueta "01 · …" e interfaz que se mueve (como `modelo` y `modelo-pro`).
+2. **Tipografía cinética pura + 1 pantalla**: 70 % palabras gigantes al beat; la app aparece en el clímax.
+3. **Antes / después**: el mismo día sin Renna (caos) y con Renna (orden). Pantalla partida o cortina.
+4. **POV / situación**: "POV: son las 16:41 y tienes que salir en 4 minutos" → widget en vivo, isla dinámica, navegación (mapa inventado).
+5. **"3 cosas que Renna hace y no sabías"**: contador grande 1/3, 2/3, 3/3.
+6. **La pantalla de bloqueo cuenta la historia**: solo widget en vivo, notificaciones e isla dinámica a lo largo de un día.
+7. **Integraciones**: los logos de `anim/logos/` (Apple, Google, Outlook, Moodle) entrando en Renna. "Lo que ya tienes, dentro."
+8. **Comidas y cocina**: menú con IA, lista de la compra, modo cocina paso a paso con temporizador.
+9. **Enfoque**: el móvil que distrae → modo automático → "Las redes, fuera hasta las 20:00".
+10. **Producto 3D premium** (solo si sale a nivel Dropbox): iPhone con materiales realistas, cristal y profundidad de campo.
 
-**Nivel de diseño:**
-- Composiciones a pantalla completa y tipografía grande con contraste de pesos y familias.
-- Paletas atrevidas y coherentes: los colores de `renna.css` son un punto de partida, pero cada pieza puede tener su paleta propia.
-- Movimiento con intención: easing con carácter (expo, back, CustomEase), cortes a ritmo, máscaras, clip-path, SplitText por letras o palabras, profundidad (escala y desenfoque), texturas (grano, gradientes, formas SVG) y transiciones que conecten las ideas.
-- Nada de texto quieto sobre fondo plano durante más de 1 s.
-- Cada frase tiene que estar en pantalla, quieta y legible, el tiempo suficiente: unos 0,3 s por palabra, y como mínimo 1 s.
+## Herramientas técnicas
+- **Contrato de una escena:**
+  - toda la animación va en `window.TL` (un `gsap.timeline` en pausa);
+  - en 3D, `window.renderAt(t)` dibuja el instante `t`;
+  - si se cargan cosas asíncronas, `window.listo = false` al empezar y `true` al terminar;
+  - nada de requestAnimationFrame, setTimeout ni Math.random sin semilla (usar `renna.rng(semilla)`);
+  - **ojo con `fromTo` y `immediateRender`**: un `fromTo` posterior aplica su "from" desde el principio; usa `immediateRender: false`.
+- **Render:** `node anim/render.js produccion/<clave>/escena.html salida.mp4 --musica anim/musica/x.mp3 --fps 60`. Sirve el repo en local, así que Three.js y los módulos funcionan.
+- **Kit de interfaz:** `anim/lib/renna-ui.css` y `renna-ui.js`. Incluye:
+  - móvil, tarjetas, botones, segmentos e interruptores;
+  - pestañas, hoja del asistente, checks y etiquetas;
+  - vista día, pantalla de bloqueo, widget en vivo, isla dinámica;
+  - notificación de iOS e iconos;
+  - **mapas inventados** con `renna.ui.mapa(semilla, ancho, alto)`.
 
-**Comprobación antes de entregar:** `python3 anim/herramientas.py hoja produccion/<clave>`, y mira la hoja con tus propios ojos. Revisa errores de JS, texto cortado o fuera de la zona segura, cosas que aparecen antes de tiempo, solapes feos y legibilidad. Corrige lo que haga falta y vuelve a generar la hoja. Cuando esté bien, pon `animado`. Haz commit de `escena.html` y `estado`. No subas fotogramas ni vídeos de `produccion/`.
+  Fuentes: Inter e Inter Display (como la app). Marca nueva: "Renna." con punto teal y "Reordena tu vida."
+- **3D:** Three.js en `anim/vendor/three` (importmap como en `produccion/NO-modelo-3d-de-juguete`, que sirve solo para ver la técnica).
+  - Para que parezca premium: MeshPhysicalMaterial con transmission o clearcoat (cristal), RoomEnvironment, luz suave, colores apagados, desenfoque de fondo y cámara lenta.
+- **Música:** `anim/musica/` y `musica.json`. La tabla da duración, bpm, beats, golpes y ambiente; las pistas largas ya están cortadas.
+  - Rota las pistas.
+  - Cuadra el final del vídeo con un final de frase musical.
+- **Zona segura de Reels:**
+  - el texto importante va entre y=250 e y=1500, y entre x=60 y x=940;
+  - abajo y a la derecha tapa la interfaz de Instagram.
+- **Cierre:** el de `modelo-pro` ("Renna." + "Reordena tu vida." + "Ya en el App Store" + "3 días gratis · para iPhone"). Se puede variar la animación, no los textos.
 
-## 4 · Revisión visual y montaje
-Para cada `animado`:
-1. Genera la hoja (`herramientas.py hoja`) y mírala, junto con fotogramas sueltos de los momentos de transición (`node anim/render.js <escena> --fotos /tmp/x --tiempos 1.2,3.4,...`).
-2. Puntúa de 1 a 5:
-   - impacto visual del primer segundo;
-   - calidad de diseño (tipografía, color, composición);
-   - ritmo y legibilidad;
-   - fidelidad al guion;
-   - zona segura;
-   - errores técnicos.
-3. Decide:
-   - Si todo es ≥ 4, pule tú los detalles pequeños, ejecuta `python3 anim/herramientas.py publicar produccion/<clave>` (renderiza a `videos/`, crea o sustituye la fila de `calendario.csv` y pone `publicable`) y comprueba el mp4 final con 2-3 fotogramas extraídos con ffmpeg.
-   - Si algo es ≤ 3, pon `animacion-rehacer` con notas concretas. Pero si la pieza es para **hoy o mañana**, arréglala tú mismo y publícala.
-4. `git add produccion videos calendario.csv` y luego commit y push. **Antes de que acabe tu ejecución, las piezas de hoy y mañana tienen que estar en `publicable`.**
-5. Mira la última ejecución del workflow "publicar reels" (`env -u GH_TOKEN gh api repos/<repo>/actions/runs?per_page=5`) y `publicados.txt`. Si algo de hoy falló por algo arreglable, arréglalo y relanza con workflow_dispatch. Si es el token de Instagram, avisa: el dueño debe regenerarlo y actualizar el secret `IG_TOKEN`.
-
-## Transición
-Hay vídeos del formato antiguo ya generados en `calendario.csv` hasta el 12-12. Se quedan como **reserva**. Cuando una pieza nueva pasa a `publicable`, `herramientas.py publicar` sustituye su fila y su vídeo, y si una pieza nueva no llega a tiempo, se publica el antiguo. A partir del 13-12 no hay reserva: el colchón de 3 días es lo que protege.
+## Privacidad (obligatorio)
+- De las capturas del dueño se copia **solo la estética**. Todos los datos son inventados: nombres, citas, horas, sitios, direcciones, calles, ciudades. Usa cosas como "Reunión con el cliente", "Café Aurora", "Calle de las Flores" o "Gimnasio".
+- Los **mapas se inventan siempre**. Ninguna calle, barrio, comercio ni ciudad real.
+- Nunca se imprime, pide ni guarda el token de Instagram. Vive solo en los secrets de GitHub.
 
 ## Peticiones del dueño
-El equipo de guion, antes de nada, revisa la carpeta `peticiones/`. Cada `.md` con `estado: pendiente` es una decisión del dueño (aprobada en Renna Office) y manda sobre esta guía.
-- Se aplican de la más antigua a la más nueva, de forma duradera: en esta guía y, si hace falta, en `anim/`, probando una hoja antes. Nunca se toca nada ya publicado.
-- Las horas siempre son en punto, entre las 07:00 y las 21:00 de Madrid.
-- Al terminar, su encabezado pasa a `estado: aplicada` (o a `no-aplicable` si falta material o es imposible; nunca se aplica a medias), con `aplicada: AAAA-MM-DD` y `resultado: <una frase>`. Se hace commit con "aplicada petición <nombre>".
-
-## Hasta cuándo
-La campaña termina el **31-12-2026**. No se preparan piezas con fecha posterior.
-
-Datos sensibles: nunca imprimas ni pidas el token de Instagram. Solo está en los secrets de GitHub.
+Si en `peticiones/` hay un `.md` con `estado: pendiente`, se aplica antes que nada, de forma duradera. Después se marca `estado: aplicada` con la fecha.
