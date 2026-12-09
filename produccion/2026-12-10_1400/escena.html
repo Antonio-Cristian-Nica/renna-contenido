@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-10 14:00 · «¿Qué ceno hoy?» · formato 8 (Comidas y cocina). Música: langease.mp3 desde 16,51 s (BEATS reales del guion -> B(n)).
+     Base: produccion/modelo-pro (nivel mínimo). Fondo claro con manchas crema/lavanda/azul que respiran, interfaz oscura de renna,
+     acento único amarillo #F7C531 como subrayado de rotulador (nunca texto amarillo sobre claro). Sin 3D. Datos inventados. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/vendor/TextPlugin.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#F3F5FA; color:#0B0B0B; }
+  .bl { position:absolute; border-radius:50%; filter:blur(120px); }
+  #b1 { width:900px; height:900px; left:-300px; top:-200px; background:#FBEFC8; }
+  #b2 { width:1000px; height:1000px; right:-420px; top:700px; background:#D8D2FF; }
+  #b3 { width:800px; height:800px; left:-200px; bottom:-300px; background:#BCD3FF; }
+  #fondo { position:absolute; inset:0; }
+
+  /* tipografía cinética */
+  .pal { position:absolute; left:60px; width:880px; top:860px; text-align:center; font:600 176px/1 "Inter Display"; letter-spacing:-6px; color:#0B0B0B; opacity:0; white-space:nowrap; }
+  .sub { position:absolute; left:60px; width:880px; text-align:center; font:600 84px/1.04 "Inter Display"; letter-spacing:-3px; color:#0B0B0B; opacity:0; z-index:20; white-space:nowrap; }
+  .sub em, .mkw { font-style:normal; position:relative; display:inline-block; isolation:isolate; }
+  /* marcador amarillo: 34 % de la altura del texto, pegado a la línea base, detrás del texto */
+  .mk { position:absolute; left:-6px; right:-6px; bottom:0.07em; height:0.34em; background:#F7C531; border-radius:0.06em; z-index:-1;
+        transform-origin:0 50%; }
+
+  #cam { position:absolute; inset:0; perspective:2400px; z-index:10; }
+  #movil { left:270px; top:560px; transform-origin:50% 40%; opacity:0; }
+  #movil .iphone, .iphone { box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 90px 140px rgba(40,50,90,.30), 0 30px 50px rgba(40,50,90,.18); }
+
+  /* --- pantalla: Comidas / Menú con IA --- */
+  .vw { position:absolute; inset:0; padding:104px 26px 0; }
+  .ceja { display:flex; justify-content:space-between; font:500 21px Inter; color:#9A9A9A; }
+  .tit { font:700 56px/1.05 "Inter Display"; letter-spacing:-1.2px; margin:16px 0 26px; }
+  .pantalla .segmento > div { font:600 22px Inter; }
+  .pantalla .segmento { height:68px; }
+  #cardIA { padding:30px 30px 28px; margin-top:6px; }
+  #cardIA .cab { display:flex; gap:16px; align-items:flex-start; }
+  #cardIA .ti { font:600 34px Inter; letter-spacing:-.5px; }
+  #cardIA .me { font:400 21px Inter; color:#9A9A9A; margin-top:6px; white-space:nowrap; letter-spacing:-.2px; }
+  #cardIA .tx { font:400 24px/1.42 Inter; color:#C4C4C4; margin:22px 0 26px; }
+  #cardIA .btn { height:74px; font:600 24px Inter; }
+  #cardIA .pie { font:500 20px Inter; color:#8A8A8A; margin-top:18px; text-align:center; }
+  #dedo { position:absolute; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.28); border:3px solid rgba(255,255,255,.85);
+          box-shadow:0 8px 24px rgba(0,0,0,.45); z-index:70; opacity:0; }
+  #onda { position:absolute; width:70px; height:70px; border-radius:50%; border:4px solid #F7C531; z-index:69; opacity:0; }
+
+  /* --- pantalla: modo cocina --- */
+  #vCocina { opacity:0; padding:104px 28px 0; }
+  .mc-top { font:500 21px Inter; color:#A0A0A0; display:flex; gap:16px; align-items:center; white-space:nowrap; }
+  .mc-top b { font:400 26px Inter; color:#D0D0D0; }
+  .pasos { display:flex; gap:8px; margin:22px 0 18px; }
+  .pasos i { position:relative; flex:1; height:8px; border-radius:4px; background:#2A2A2A; overflow:hidden; }
+  .pasos i.ok { background:#F7C531; }
+  .pasos i u { position:absolute; inset:0; background:#F7C531; transform-origin:0 50%; transform:scaleX(0); }
+  .mc-n { font:500 21px Inter; color:#9A9A9A; }
+  #paso { font:700 46px/1.12 "Inter Display"; letter-spacing:-.8px; margin:14px 0 24px; }
+  .chips { display:flex; gap:12px; }
+  .chip { display:flex; align-items:center; gap:10px; height:56px; padding:0 22px; border-radius:16px; font:600 23px Inter; }
+  .chip.fuego { background:rgba(229,72,77,.15); color:#FF8A8D; }
+  .chip.min { background:rgba(247,197,49,.15); color:#F7C531; }
+  #echa { margin-top:26px; padding:26px 30px; }
+  #echa .h { font:500 22px Inter; color:#9A9A9A; }
+  #echa .r { display:flex; justify-content:space-between; font:500 28px Inter; margin-top:14px; }
+  .consejo { display:flex; gap:14px; font:400 22px/1.4 Inter; color:#9A9A9A; margin-top:6px; padding:0 6px; }
+  #crono { position:absolute; left:22px; right:22px; top:792px; height:118px; border-radius:36px; background:#171717; border:1px solid rgba(255,255,255,.07);
+           display:flex; align-items:center; padding:0 20px 0 24px; gap:16px; }
+  #crono .num { font:700 52px/1 Inter; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+  #crono .num span { display:inline-block; }
+  #crono .es { font:500 20px Inter; color:#9A9A9A; margin-top:6px; white-space:nowrap; }
+  #crono .exp { margin-left:auto; width:58px; height:58px; border-radius:50%; background:#2A2A2A; display:grid; place-items:center; }
+  #crono .play { position:relative; width:78px; height:78px; border-radius:50%; background:#F2F2F0; display:grid; place-items:center; }
+  #crono .play svg { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+  .mc-bot { position:absolute; left:22px; right:22px; top:930px; display:flex; gap:14px; }
+  .mc-bot .btn { height:76px; font:600 24px Inter; }
+
+  /* --- carrusel de cenas --- */
+  #carril { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:12; }
+  .cena { position:absolute; top:760px; width:560px; height:300px; border-radius:36px; background:#151515; color:#F5F5F5; padding:34px 38px;
+          box-shadow:0 40px 80px rgba(40,50,90,.28); font-family:Inter; opacity:0;
+          background-image: radial-gradient(120% 70% at 50% 115%, rgba(70,80,105,.30), rgba(0,0,0,0) 60%); }
+  .cena .top { display:flex; justify-content:space-between; align-items:center; }
+  .cena .dia { display:inline-block; padding:8px 18px; border-radius:14px; background:#F7C531; color:#0B0B0B; font:600 24px Inter; }
+  .cena .pl { font:600 44px/1.1 Inter; letter-spacing:-.8px; margin-top:30px; }
+  .cena .mt { font:400 24px Inter; color:#9A9A9A; margin-top:12px; }
+  #puntos { position:absolute; left:60px; width:880px; top:1120px; display:flex; justify-content:center; gap:14px; z-index:12; opacity:0; }
+  #puntos i { width:12px; height:12px; border-radius:6px; background:#C9CCD6; }
+
+  /* --- lista de la compra --- */
+  #compra { position:absolute; left:160px; top:560px; width:760px; border-radius:40px; background:#151515; color:#F5F5F5; padding:38px 40px 26px;
+            box-shadow:0 40px 80px rgba(40,50,90,.28); z-index:13; opacity:0; font-family:Inter;
+            background-image: radial-gradient(120% 60% at 50% 115%, rgba(70,80,105,.30), rgba(0,0,0,0) 60%); }
+  #compra .cab { display:flex; justify-content:space-between; align-items:baseline; }
+  #compra .cab b { font:600 40px Inter; letter-spacing:-.5px; }
+  #nComp { font:700 40px Inter; color:#F7C531; font-variant-numeric:tabular-nums; }
+  #compra .pp { font:400 22px Inter; color:#9A9A9A; margin:6px 0 22px; }
+  .fl { display:flex; align-items:center; gap:22px; padding:20px 26px; background:#1F1F1F; border-radius:24px; margin-bottom:12px; border:1px solid rgba(255,255,255,.05); }
+  .fl .ck { position:relative; width:34px; height:34px; border-radius:50%; border:2.5px solid #555; flex:none; }
+  .fl .ck i { position:absolute; inset:-2.5px; border-radius:50%; background:#F7C531; display:grid; place-items:center; transform:scale(0); }
+  .fl .no { position:relative; font:500 30px Inter; flex:1; }
+  .fl .no s { position:absolute; left:-4px; right:-4px; top:52%; height:3px; background:#7A7A7A; transform-origin:0 50%; transform:scaleX(0); }
+  .fl .ca { font:400 26px Inter; color:#9A9A9A; }
+
+  /* --- clímax y cierre --- */
+  #clim { position:absolute; inset:0; z-index:30; }
+  #c1 { top:760px; } #c2 { top:950px; }
+  #mk3 { position:absolute; height:61px; background:#F7C531; border-radius:10px; z-index:29; }
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; }
+  #marca .wordmark { color:#0B0B0B; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#0B0B0B; color:#F5F5F5; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#7A8090; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#F7C531; z-index:45; opacity:0; }
+</style></head>
+<body><div id="stage">
+  <div id="fondo"><div class="bl" id="b1"></div><div class="bl" id="b2"></div><div class="bl" id="b3"></div></div>
+
+  <!-- 1 · gancho -->
+  <div class="pal" id="w1">¿Qué</div>
+  <div class="pal" id="w2">ceno</div>
+  <div class="pal" id="w3"><span class="mkw" id="hoy">hoy?<i class="mk" id="mk0"></i></span></div>
+  <div class="pal" id="t1" style="top:700px;font-size:150px;letter-spacing:-5px">¿Qué ceno</div>
+
+  <div class="sub" id="s1" style="top:300px">Renna te propone<br><em>la semana.<i class="mk" id="mk1"></i></em></div>
+  <div class="sub" id="s2" style="top:300px">Y la compra,<br><em>hecha.<i class="mk" id="mk2"></i></em></div>
+  <div class="sub" id="s3" style="top:300px">Y te guía<br><em>paso a paso.<i class="mk" id="mk4"></i></em></div>
+
+  <div id="cam"></div>
+
+  <div id="carril"></div>
+  <div id="puntos"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div id="compra">
+    <div class="cab"><b>Compra</b><span id="nComp">0</span></div>
+    <div class="pp">Para 5 cenas · 2 personas</div>
+    <div id="filas"></div>
+  </div>
+
+  <div id="mk3"></div>
+  <div id="clim">
+    <div class="pal" id="c1">La cena,</div>
+    <div class="pal" id="c2"><span class="mkw" id="res">resuelta.</span></div>
+  </div>
+
+  <div id="punto"></div>
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), U = renna.ui;
+Promise.all([document.fonts.load("600 170px 'Inter Display'"), document.fonts.load("700 200px 'Inter Display'"), document.fonts.load("500 22px Inter"),
+             document.fonts.load("600 36px Inter"), document.fonts.load("700 52px Inter"), document.fonts.load("400 22px Inter")])
+  .then(() => document.fonts.ready).then(construir);
+function construir() {
+const BEATS = [0.00,0.51,1.02,1.53,2.04,2.55,3.04,3.55,4.06,4.57,5.04,5.57,6.08,6.59,7.10,7.62,8.13,8.64,9.15,9.64,10.12,10.66,11.19,11.70,12.19,12.70,13.19,13.68,14.19,14.58];
+const B = (n) => { const i = Math.floor(n), f = n - i; return BEATS[i] + f * ((BEATS[i+1] ?? BEATS[i] + 0.5) - BEATS[i]); };
+
+const llama = (c, t) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}"><path d="M12 3c.6 3.2 4.8 5.6 4.8 10.4A4.8 4.8 0 0 1 12 18.2a4.8 4.8 0 0 1-4.8-4.8c0-2.2 1.2-3.7 2.3-4.9.3 1.6 1 2.6 2 3.1C11.2 9 11 6 12 3z" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const bombilla = `<svg viewBox="0 0 24 24" width="26" height="26" style="flex:none;margin-top:3px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="#F7C531" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+// ── móvil con las dos pantallas (menú con IA / modo cocina) ──
+$("#cam").innerHTML = U.movil("movil");
+$("#movil .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="vw" id="vMenu">
+    <div class="ceja"><span>Comidas y compra</span><span>Tus gustos ›</span></div>
+    <div class="tit">Comidas</div>
+    <div class="segmento"><div class="on">Receta de hoy</div><div>Compra · 0</div></div>
+    <div class="segmento"><div>Comida · 14:30</div><div class="on">Cena · 21:00</div></div>
+    <div class="card" id="cardIA">
+      <div class="cab"><div style="margin-top:4px">${U.icono("chispa", "#F7C531", 34)}</div>
+        <div><div class="ti">Menú con IA</div><div class="me">Mediterránea · 25 min · 2 personas</div></div></div>
+      <div class="tx">Te propongo las cenas de la semana según tus gustos y tu día.</div>
+      <div class="btn" id="btnIA">Proponer mi semana</div>
+      <div class="pie">Luego lo cambias a tu gusto</div>
+    </div>
+    ${U.tabs("comidas")}
+  </div>
+  <div class="vw" id="vCocina">
+    <div class="mc-top"><b>✕</b>Modo cocina · Crema de calabaza</div>
+    <div class="pasos"><i class="ok"></i><i class="ok"></i><i><u id="p3"></u></i><i></i><i></i></div>
+    <div class="mc-n">Paso 3 de 5</div>
+    <div id="paso">Dora la calabaza con la cebolla</div>
+    <div class="chips"><div class="chip fuego" id="ch1">${llama("#FF8A8D", 22)}Fuego medio</div><div class="chip min" id="ch2">${U.icono("reloj", "#F7C531", 22)}8 min</div></div>
+    <div class="card" id="echa"><div class="h">Echa</div><div class="r"><span>Cebolla</span><span>1 ud</span></div></div>
+    <div class="consejo">${bombilla}<span>Remueve de vez en cuando para que no se pegue</span></div>
+  </div>
+  <div id="crono" style="opacity:0">
+    <svg width="64" height="64" viewBox="0 0 64 64" style="flex:none;transform:rotate(-90deg)"><circle cx="32" cy="32" r="27" fill="none" stroke="#2A2A2A" stroke-width="6"/>
+      <circle id="anillo" cx="32" cy="32" r="27" fill="none" stroke="#F7C531" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="0"/></svg>
+    <div><div class="num"><span id="tm">08:00</span></div><div class="es">Paso 3 · <span id="est">en pausa</span></div></div>
+    <div class="exp"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6" fill="none" stroke="#DADADA" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="play"><svg id="icPlay" viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="#0B0B0B"/></svg>
+      <svg id="icPausa" viewBox="0 0 24 24" width="30" height="30" style="opacity:0"><rect x="6" y="5" width="4" height="14" rx="1" fill="#0B0B0B"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#0B0B0B"/></svg></div>
+  </div>
+  <div class="mc-bot" id="mcBot" style="opacity:0"><div class="btn oscuro" style="flex:0 0 150px">Atrás</div><div class="btn" style="flex:1">Siguiente paso</div></div>
+  <div id="onda"></div><div id="dedo"></div>
+`);
+
+// ── carrusel de cenas (datos inventados) ──
+const cenas = [["Lun", "Crema de calabaza", "25 min"], ["Mar", "Pasta al pesto", "15 min"], ["Mié", "Pollo al curri con arroz", "30 min"],
+               ["Jue", "Tortilla de patata", "20 min"], ["Vie", "Salmón al horno", "25 min"]];
+$("#carril").innerHTML = cenas.map(([d, p, m], i) => `<div class="cena" id="k${i}" style="left:${220 + i * 600}px">
+  <div class="top"><span class="dia">${d}</span>${U.icono("cubiertos", "#8A8A8A", 30)}</div>
+  <div class="pl">${p}</div><div class="mt">${m} · 2 raciones</div></div>`).join("");
+
+// ── lista de la compra ──
+const compra = [["Calabaza", "1 ud"], ["Pasta corta", "500 g"], ["Pechuga de pollo", "600 g"], ["Huevos", "6 ud"], ["Lomos de salmón", "2 ud"]];
+$("#filas").innerHTML = compra.map(([n, c], i) => `<div class="fl" id="f${i}"><div class="ck"><i><svg viewBox="0 0 24 24" width="22" height="22"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#0B0B0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+  <div class="no">${n}<s></s></div><div class="ca">${c}</div></div>`).join("");
+
+// posiciones medidas antes de animar (dedo sobre el botón, marcador del clímax, punto de la marca)
+const pan = $("#movil .pantalla").getBoundingClientRect(), bt = $("#btnIA").getBoundingClientRect();
+const bx = bt.left - pan.left + bt.width * 0.86 - 35, by = bt.top - pan.top + bt.height / 2 - 35;
+gsap.set("#dedo, #onda", { left: bx, top: by });
+const rr = $("#res").getBoundingClientRect();
+gsap.set("#mk3", { left: rr.left - 8, width: rr.width + 6, top: rr.top + rr.height * 0.93 - 61 });
+const mkFinX = rr.right - 2 - 17, mkFinY = rr.top + rr.height * 0.93 - 30.5 - 17;
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+gsap.set("#movil", { opacity: 0, x: 1300 });
+gsap.set(".mk", { scaleX: 0, scaleY: 1, rotation: -0.6, transformOrigin: "0% 50%" });
+gsap.set("#mk3", { scaleX: 0, scaleY: 1, rotation: -0.4, transformOrigin: "0% 50%" });
+const marcar = (mk, t, d = 0.3) => TL.fromTo(mk, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: d, immediateRender: false }, t);
+
+// fondo vivo: las manchas respiran todo el vídeo
+TL.to("#b1", { x: 160, y: 120, duration: 15.3, ease: "sine.inOut" }, 0)
+  .to("#b2", { x: -200, y: -160, duration: 15.3, ease: "sine.inOut" }, 0)
+  .to("#b3", { x: 140, y: -100, duration: 15.3, ease: "sine.inOut" }, 0)
+  .to("#fondo", { scale: 1.04, duration: 2.1, ease: "none" }, 0)
+  .to("#fondo", { scale: 1.0, duration: 8, ease: "sine.inOut" }, 2.1);
+
+// ── 1 · gancho: ¿Qué / ceno / hoy? ──
+TL.fromTo("#w1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22 }, 0)
+  .to("#w1", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, B(1) - 0.12)
+  .fromTo("#w2", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(1))
+  .to("#w2", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, B(2) - 0.12)
+  .fromTo("#w3", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(2));
+marcar("#mk0", B(2) + 0.15);
+// temblor de duda: rotación ±3°, tres vaivenes
+[3, -3, 3, -3, 2, 0].forEach((r, i) => TL.to("#hoy", { rotation: r, duration: 0.05, ease: "sine.inOut" }, B(2) + 0.12 + i * 0.05));
+// b3 · se recompone en titular: "¿Qué ceno" baja desenfocada a la línea 1 y "hoy?" sube a la línea 2
+TL.fromTo("#t1", { opacity: 0, y: -220, filter: "blur(24px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4 }, B(3))
+  .to("#w3", { scale: 150 / 176, y: -18, duration: 0.4 }, B(3))
+  // latigazo del titular hacia la izquierda
+  .to("#t1, #w3", { x: -1400, filter: "blur(30px)", duration: 0.42, ease: "latigo" }, B(4) - 0.1);
+
+// ── 2 · menú con IA ──
+TL.fromTo("#movil", { opacity: 1, x: 1300, y: 0, rotationX: 0, rotationY: -35, rotationZ: 6, filter: "blur(26px)", scale: 1.15 },
+                    { x: 0, rotationY: -10, rotationZ: 0, filter: "blur(0px)", scale: 0.98, duration: 0.6, ease: "latigo", immediateRender: false }, B(4) - 0.1)
+  .fromTo("#s1", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(5));
+marcar("#mk1", B(5) + 0.15);
+TL.fromTo("#dedo", { opacity: 0, x: 260, y: 320, scale: 1.2 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.42 }, B(5))
+  .to("#dedo", { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, B(6) - 0.04)
+  .to("#btnIA", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, B(6) - 0.04)
+  .to("#btnIA", { backgroundColor: "#F7C531", color: "#0B0B0B", duration: 0.12 }, B(6))
+  .fromTo("#onda", { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 3.4, duration: 0.4, ease: "power2.out", immediateRender: false }, B(6))
+  .to("#dedo", { opacity: 0, y: 60, duration: 0.25 }, B(6) + 0.2)
+  .to("#movil", { scale: 1.08, rotationY: 6, duration: 0.5, ease: "power2.inOut" }, B(6))
+  // el móvil se aleja y de su centro nace la semana
+  .to("#movil", { scale: 0.7, y: 120, rotationY: 0, rotationX: 18, opacity: 0, filter: "blur(18px)", duration: 0.5, ease: "power3.in" }, B(7) - 0.15);
+
+// ── 3 · la semana en carrusel (una cena por beat) ──
+const ACT = { scale: 1, opacity: 1, filter: "blur(0px)" }, VEC = { scale: 0.82, opacity: 0.55, filter: "blur(6px)" };
+TL.fromTo("#k0", { opacity: 0, scale: 0.5, y: 230, filter: "blur(20px)" }, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(7) - 0.15)
+  .fromTo("#k1", { opacity: 0, scale: 0.7, filter: "blur(14px)" }, { ...VEC, duration: 0.4, immediateRender: false }, B(7) - 0.05)
+  .fromTo("#k0 .dia", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, B(7) + 0.1)
+  .fromTo("#puntos", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, B(7))
+  .to("#puntos i:nth-child(1)", { width: 36, backgroundColor: "#F7C531", duration: 0.25 }, B(7))
+  .fromTo("#carril", { rotationZ: -1.5, scale: 1 }, { rotationZ: 0, scale: 1.03, duration: 2.0, ease: "sine.inOut", immediateRender: false }, B(7));
+const pasosC = [B(8), B(9), B(10), B(10) + 0.25];
+pasosC.forEach((t, j) => {
+  const n = j + 1;
+  TL.to("#carril", { x: -600 * n, duration: 0.28, ease: "latigo" }, t)
+    .to("#carril", { filter: "blur(10px)", duration: 0.12, ease: "power1.in" }, t)
+    .to("#carril", { filter: "blur(0px)", duration: 0.16, ease: "power1.out" }, t + 0.12)
+    .to(`#k${n}`, { ...ACT, duration: 0.28 }, t)
+    .to(`#k${n - 1}`, { ...VEC, duration: 0.28 }, t)
+    .fromTo(`#k${n} .dia`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + 0.12)
+    .to(`#puntos i:nth-child(${n})`, { width: 12, backgroundColor: "#C9CCD6", duration: 0.2 }, t)
+    .to(`#puntos i:nth-child(${n + 1})`, { width: 36, backgroundColor: "#F7C531", duration: 0.25 }, t);
+  if (n + 1 < 5) TL.fromTo(`#k${n + 1}`, { opacity: 0, scale: 0.7, filter: "blur(14px)" }, { ...VEC, duration: 0.3, immediateRender: false }, t + 0.05);
+  if (j < 3) TL.to(`#k${n}`, { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, t + 0.28);
+});
+// las 5 se recogen en una pila y se funden en la compra
+const tR = B(11) - 0.2;
+for (let i = 0; i < 5; i++) {
+  TL.to(`#k${i}`, { x: 2400 - 600 * i, y: -(4 - i) * 10, scale: 0.95 - (4 - i) * 0.015, opacity: i === 4 ? 1 : 0.9, filter: "blur(0px)", duration: 0.35, ease: "latigo" }, tR);
+}
+TL.to(".cena", { opacity: 0, filter: "blur(16px)", scale: 1.05, duration: 0.25, ease: "power2.in" }, tR + 0.3)
+  .to("#puntos", { opacity: 0, filter: "blur(10px)", duration: 0.25 }, tR)
+  .to("#s1", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, tR);
+
+// ── 4 · la compra se hace sola ──
+TL.fromTo("#compra", { opacity: 0, scale: 0.74, x: -40, y: 60, filter: "blur(18px)" }, { opacity: 1, scale: 1, x: 0, y: 0, filter: "blur(0px)", duration: 0.45, immediateRender: false }, tR + 0.3)
+  .fromTo("#s2", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(11));
+marcar("#mk2", B(11) + 0.15);
+TL.fromTo(".fl", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, immediateRender: false }, B(11))
+  .fromTo("#compra", { rotationY: -4, transformPerspective: 2400 }, { rotationY: 3, scale: 1.06, duration: 2.0, ease: "sine.inOut", immediateRender: false }, B(11) + 0.45);
+const cont = { v: 0 };
+TL.to(cont, { v: 24, duration: 0.45, ease: "power2.out", onUpdate: () => { $("#nComp").textContent = Math.round(cont.v); } }, B(11));
+[0, 1, 2].forEach((i) => {
+  const t = B(12 + i);
+  TL.fromTo(`#f${i} .ck i`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t)
+    .to(`#f${i} .no, #f${i} .ca`, { color: "#7A7A7A", duration: 0.2 }, t)
+    .fromTo(`#f${i} .no s`, { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, t + 0.04);
+});
+TL.to("#compra", { y: -1500, filter: "blur(26px)", duration: 0.4, ease: "latigo" }, B(15) - 0.15)
+  .set("#compra", { opacity: 0 }, B(15) + 0.25)
+  .to("#s2", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(15) - 0.2);
+
+// ── 5 · modo cocina ──
+TL.set("#vMenu", { opacity: 0 }, B(15) - 0.2)
+  .set("#vCocina, #crono, #mcBot", { opacity: 1 }, B(15) - 0.2)
+  .fromTo("#movil", { opacity: 1, x: 0, y: 1300, rotationX: 30, rotationY: -8, rotationZ: 0, scale: 1, filter: "blur(24px)" },
+                    { y: 0, rotationX: 6, rotationY: -8, filter: "blur(0px)", duration: 0.6, ease: "latigo", immediateRender: false }, B(15) - 0.15)
+  .to("#movil", { rotationY: 6, rotationX: 3, duration: 1.4, ease: "sine.inOut" }, B(15) + 0.45)
+  .fromTo("#s3", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(16));
+marcar("#mk4", B(16) + 0.15);
+const sp = new SplitText("#paso", { type: "words" });
+gsap.set(sp.words, { opacity: 0 }); gsap.set("#ch1, #ch2", { scale: 0, transformOrigin: "0% 50%" });
+TL.fromTo(sp.words, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, immediateRender: false }, B(16))
+  .fromTo("#ch1, #ch2", { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(3)", stagger: 0.08, immediateRender: false }, B(17))
+  .to("#s3", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(18) - 0.1)
+  .to("#p3", { scaleX: 1, duration: 0.35 }, B(18))
+  .to("#icPlay", { opacity: 0, scale: 0.6, duration: 0.12 }, B(18))
+  .fromTo("#icPausa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.18, immediateRender: false }, B(18) + 0.06)
+  .set("#est", { text: "en marcha" }, B(18))
+  .to("#anillo", { attr: { "stroke-dashoffset": 169.65 * 0.06 }, duration: B(20) - B(18), ease: "none" }, B(18))
+  .to("#movil", { scale: 1.35, y: -260, rotationY: 0, rotationX: 0, duration: 1.0, ease: "power2.inOut" }, B(18));
+[["07:59", B(19)], ["07:58", B(19) + 0.25], ["07:57", B(19) + 0.5]].forEach(([v, t]) => {
+  TL.to("#tm", { y: -10, opacity: 0, duration: 0.07, ease: "power1.in" }, t - 0.07)
+    .set("#tm", { text: v }, t)
+    .fromTo("#tm", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.1, immediateRender: false }, t);
+});
+// el contenido del menú se reinicia (el móvil no vuelve a mostrarlo)
+TL.to("#movil", { y: 900, filter: "blur(20px)", opacity: 0, duration: 0.38, ease: "power3.in" }, B(20) - 0.25);
+
+// ── 6 · clímax en el silencio: La cena, / resuelta. ──
+TL.fromTo("#c1", { opacity: 0, scale: 1.3, filter: "blur(26px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(20))
+  .fromTo("#c2", { opacity: 0, scale: 1.3, filter: "blur(26px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25 }, 10.52)
+  .fromTo("#mk3", { scaleX: 0, scaleY: 1.15, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, immediateRender: false }, 10.67)
+  .to("#mk3", { scaleY: 1, duration: 0.15, ease: "power2.out" }, 10.97)
+  .to("#b1", { backgroundColor: "#F9E3A0", duration: 0.5 }, B(20))
+  .fromTo("#clim", { scale: 1 }, { scale: 1.02, duration: 0.6, ease: "none", immediateRender: false }, 10.74)
+  .to("#b1", { backgroundColor: "#FBEFC8", duration: 0.8 }, 11.40)
+  .to("#c1, #c2", { opacity: 0, y: -40, filter: "blur(16px)", duration: 0.28, stagger: 0.05, ease: "power2.in" }, 11.32)
+  // el marcador se recoge hacia su extremo derecho y se queda en un punto
+  .to("#mk3", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.15, ease: "power2.in" }, 11.40)
+  .fromTo("#punto", { opacity: 0, x: mkFinX, y: mkFinY, scale: 0.4, backgroundColor: "#F7C531" }, { opacity: 1, scale: 1, duration: 0.1, immediateRender: false }, 11.42);
+
+// ── 7 · el punto se hace marca (viaja en arco y se vuelve teal) ──
+TL.to("#punto", { x: dotX, duration: 0.35, ease: "latigo" }, 11.45)
+  .to("#punto", { y: dotY, duration: 0.35, ease: "power2.inOut" }, 11.45)
+  .to("#punto", { backgroundColor: "#24B6A9", duration: 0.3, ease: "none" }, 11.48);
+
+// ── 8 · cierre de marca ──
+const sw = new SplitText("#wm", { type: "chars" });
+TL.fromTo(sw.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.05, immediateRender: true }, 11.80)
+  .fromTo("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(24))
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(25))
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(26))
+  .to("#punto", { scale: 1.15, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 13.68)
+  .to({}, { duration: 0.5 }, 14.8);
+window.DUR = 15.3;
+window.listo = true;
+}
+</script>
+</body></html>

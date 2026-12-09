@@ -1,0 +1,71 @@
+
+## 2026-12-09 · revisor
+
+Comprobado: beats de `money_trees` contra musica.json (B0-B20 reales; el 17,62 del final no está en el json, es B20 + 1 beat, pero la energía cae a 0,02 en el segundo 17, así que el corte es un final de frase válido); golpes 6,36 / 8,87 / 10,10 / 10,96 / 11,77 bien usados. Duración 17,62 s. Zona segura correcta (titulares 300-550, cierre 820-1280). Cierre con los 4 textos exactos de modelo-pro. Datos inventados (Lumo, Charla, Pikko, Vista+, «Piso 3º», «Estudio · tema 4»); las horas 10:00-12:00 de `enfoque.jpg` no se usan. Formato 9 y función Enfoque son nuevos: no repiten ni la demo en 4 pasos de hoy (imprevistos + widget) ni Comidas de mañana 14:00. Paleta (oscura y morada) contraria a la de las 14:00 (clara y amarilla), y la pista también rota. Todo viable con el kit (`movil`, `.interruptor`, `.dia-chip`, `.noti-ios`, `icono("escudo"/"candado")`, `tabs("enfoque")`), sin 3D.
+
+### Primera puntuación
+
+| criterio | nota |
+|---|---|
+| Gancho del primer segundo | 4 |
+| Claridad sin sonido | 4 |
+| Conexión real con función de Renna | 5 |
+| Potencial de descarga | **3** |
+| Originalidad frente a lo publicado | 5 |
+| Encaje con referencias | 4 |
+| Viabilidad técnica | 4 |
+
+**Por qué el 3 (y el fallo de coherencia):**
+- El clímax pasaba a las 20:51 del mismo jueves: el bloqueo «hasta las 21:00» protegía 9 minutos, justo después de haber perdido la tarde.
+- El remate no demostraba la promesa («ya no pierdes la tarde»), solo que la app bloquea.
+- Además, el horario de 19:00 a 21:00 recién activado a las 20:48 no cuadraba con una pantalla que dice «Ahora toca: Estudio».
+
+### Cambios hechos en guion.md
+1. **Escena 6 al día siguiente.** Barra de estado «19:02» y ceja nueva «Viernes, 19:02» (y≈260; «19:02» en blanco). Es la misma hora del gancho: ayer se perdió la tarde y hoy, a esa hora, Lumo no abre. Ahora horario, ceja, pantalla de enfoque y titular cuadran, y el bloqueo cubre la tarde entera.
+2. **Titular clímax movido al golpe real 12,82** (antes, B15 = 12,61, que no es golpe). Baja a y=330-550 para dejar sitio a la ceja.
+3. **Escena 2, legibilidad.** El móvil pasa a escala 1,12 y en el lienzo las notificaciones tienen título ≥ 26 px y cuerpo ≥ 24 px. Como mucho 4 notificaciones nítidas a la vez y ningún texto por debajo de y=1500.
+4. **Escena 3:** barra de estado «20:48» (sigue siendo el mismo jueves).
+5. **Privacidad:** glifos de Lumo y Pikko en blanco sobre grafito, sin rojo ni anillo de historias que recuerde a marcas reales.
+6. **Línea `texto:` del encabezado** actualizada con «Hasta que lo automatizas.» y «Viernes, 19:02.».
+
+### Puntuación final
+
+| criterio | nota |
+|---|---|
+| Gancho del primer segundo | 4 |
+| Claridad sin sonido | 4 |
+| Conexión real con función de Renna | 5 |
+| Potencial de descarga | 4 |
+| Originalidad frente a lo publicado | 5 |
+| Encaje con referencias | 4 |
+| Viabilidad técnica | 4 |
+
+Todo ≥ 4 → **guion-ok**.
+
+**Avisos para edición:**
+- La Escena 6 es la más cargada (pantalla de inicio → zoom → choque → ceja → titular, en 2,7 s). Que no aparezcan dos cosas nuevas en el mismo instante.
+- El knob del interruptor tiene que ser un `<span>` real.
+- Ojo con el `immediateRender: false` en los `fromTo` de la pila de notificaciones.
+
+## 2026-12-09 · animación
+
+Montada `escena.html` siguiendo el guion beat a beat (BT/B(n) de money_trees, DUR 17,62 s), sin 3D, con el contrato de siempre (window.TL en pausa, window.DUR, window.listo). Nada de rAF/setTimeout/Math.random; todos los fromTo posteriores con immediateRender:false.
+- **Gancho:** «Iba a mirar» / «una cosa.» (morado) con escala+blur; reloj «Eran las 19:02» que rueda a pasos con blur hasta «Son las 20:47» con sacudón; el reloj gigante vuela y se convierte en el reloj de la pantalla de bloqueo (destino medido con getBoundingClientRect a B4).
+- **Caos:** pantalla de bloqueo negra con brillo morado, 5 notificaciones de cristal oscuro (Lumo, Charla, Pikko, Lumo, Vista+) con glifos propios en blanco sobre grafito; pila que empuja, profundidad de campo en las de abajo (máx. 3 nítidas + 1 desenfocada), píldora «+37». Título 24 px y cuerpo 22 px dentro del móvil (≈27/25 px en lienzo).
+- **Interruptor:** latigazo lateral a Enfoque recreado de enfoque.jpg en oscuro; knob como `<span>` real que se desliza en B7,5 con pulso de brillo del escudo, «Apagado → Encendido» y texto nuevo.
+- **Horario:** scroll a «Horario fijo», cámara a 1,25; chips L-V al medio beat con destello; Desde/Hasta ruedan a 19:00/21:00 en B11.
+- **Apps bajo llave:** 3 iconos de 170 px salen del móvil, se aspiran y aparece un candado propio (anilla animable) que se cierra en B13 con onda; «Apps fuera · 3 apps».
+- **Clímax:** «Viernes, 19:02», pantalla de inicio inventada (3 apps con candado mini), cursor pulsa Lumo, zoom tipo iOS y choque contra la pantalla de enfoque («Ahora toca: / Estudio · tema 4 / Hasta las 21:00 / Volver»); titular al golpe 12,82 palabra a palabra; empuje de cámara.
+- **Cierre:** el escudo vuela al punto del wordmark y se vuelve teal; textos exactos de modelo-pro en oscuro (wordmark claro, píldora clara), brillo teal leve detrás; pulso del punto en B20.
+
+Desviaciones conscientes:
+- No hay Inter Display 300 en `anim/fuentes`: el reloj fino usa **Geist 300** (ya está en renna.css).
+- Los titulares se ajustan solos para no pasar de 880 px («De lunes a viernes,» baja de 104 px a ~96 px).
+- En la escena 4 el móvil queda a escala 1,25 (no 1,14) y más abajo, para que chips y horas se lean y la tarjeta quede en y≈840-1200.
+- El candado mini va en las 3 apps bloqueadas (no solo en Lumo), para que cuadre con «Tus 3 apps».
+- En la escena 5, el móvil de fondo se queda al 20 % y con blur de 10 px, para que el candado y su texto no se peguen a la interfaz.
+- Se añadió una franja que tapa el contenido bajo la barra de estado al hacer scroll.
+
+Dudas para montaje y encargado:
+- Entre 14,0 y 14,1 el escudo-proxy arranca despacio (ease `latigo`). Si se nota parado, se puede adelantar 0,1 s.
+- El cursor es un círculo semitransparente con borde y sombra: sobre el knob blanco se distingue, pero es discreto.
