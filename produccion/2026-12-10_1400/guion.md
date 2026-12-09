@@ -5,7 +5,7 @@ formato: 8 · Comidas y cocina (gancho cinético → menú con IA → semana en 
 funcion: Comidas: menú con IA + lista de la compra + modo cocina con temporizador
 musica: langease.mp3
 inicio_musica: 16.51
-texto: ¿Qué ceno hoy? Renna te propone la semana, te hace la compra y te guía en la cocina. La cena, resuelta.
+texto: ¿Qué ceno hoy? Renna te propone la semana, te prepara la lista de la compra y te guía en la cocina. La cena, resuelta.
 descripcion: La pregunta de todos los días, contestada antes de que te entre el hambre. Renna te propone las cenas de la semana según tus gustos, te prepara la lista de la compra y te guía paso a paso en la cocina, con temporizador.
 ---
 

@@ -86,7 +86,7 @@
   .hi .lk { position:absolute; right:-8px; top:-8px; width:34px; height:34px; border-radius:50%; background:#AC58E2; display:grid; place-items:center; box-shadow:0 0 0 3px #050505; }
   #dock { position:absolute; left:22px; right:22px; bottom:26px; height:126px; border-radius:42px; background:rgba(40,40,44,.75); border:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-around; align-items:center; }
   #dock .ap { width:90px; height:90px; border-radius:22px; }
-  #zoom { position:absolute; z-index:40; border-radius:24px; background:linear-gradient(160deg,#2F2F33,#1B1B1D); opacity:0; display:grid; place-items:center; }
+  #zoom { position:absolute; z-index:40; border-radius:24px; background-color:#26262A; opacity:0; display:grid; place-items:center; }
   #fs { z-index:45; opacity:0; background:#050505; text-align:center; }
   #fs .glow { position:absolute; left:-40px; top:-200px; width:600px; height:600px; border-radius:50%; background:#AC58E2; filter:blur(130px); opacity:.30; }
   #fsEsc { position:absolute; left:198px; top:190px; width:120px; height:120px; filter:drop-shadow(0 0 30px rgba(172,88,226,.65)); }
@@ -116,7 +116,7 @@
   #marca .wordmark { color:#F5F5F5; font-size:200px; }
   #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; color:#F5F5F5; z-index:40; opacity:0; }
   #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#F5F5F5; color:#0B0B0B; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
-  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#8A8A8A; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#9A9A9A; z-index:40; opacity:0; }
   #prox { position:absolute; left:0; top:0; z-index:45; opacity:0; }
   #prox svg { position:absolute; inset:0; width:100%; height:100%; }
   #prox .dot { position:absolute; inset:0; border-radius:50%; background:#24B6A9; opacity:0; }
@@ -405,6 +405,8 @@ TL.to("#candado, #fuera", { opacity: 0, scale: 0.85, filter: "blur(16px)", durat
   .set("#zoom", { opacity: 1 }, B(14) + 0.04)
   .to("#zoom", { left: 0, top: 0, width: 516, height: 1126, borderRadius: 76, duration: 0.3, ease: "power3.inOut" }, B(14) + 0.04)
   .to("#zoom svg", { opacity: 0, duration: 0.2 }, B(14) + 0.1)
+  // acabado: el icono se funde a negro mientras se abre, para enlazar con la pantalla de enfoque sin un plano gris vacío
+  .to("#zoom", { backgroundColor: "#050505", duration: 0.26, ease: "power1.out" }, B(14) + 0.06)
   .set("#fs", { opacity: 1 }, B(14.5))
   .set("#zoom", { opacity: 0 }, B(14.5) + 0.05)
   .fromTo("#fs", { scale: 1.06 }, { scale: 0.96, duration: 0.1, ease: "power2.out", immediateRender: false }, B(14.5))
