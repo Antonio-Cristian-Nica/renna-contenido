@@ -51,6 +51,10 @@ El dueño lo ha dejado claro: *"profesionalismo por favor"*. Un vídeo que parez
 6. **Aire.** Pocas cosas en pantalla a la vez, y transiciones con intención (una cosa se convierte en la siguiente).
 7. **Un único mensaje por vídeo**, entendible sin sonido.
 8. **Gancho en el primer segundo.** Duración de 12 a 18 s. Cierre siempre con la marca.
+9. **Efectos de sonido en todo lo importante** (petición del dueño). Cada latigazo lleva su whoosh; cada clic, su clic; cada etiqueta, su pop; cada check, su campanita; lo que se escribe, su tecleo; la notificación, su ding; el logo, su brillo.
+   - Suenan exactamente en el mismo instante que la animación.
+   - Sin saturar: 1 o 2 efectos por segundo como mucho, y a menor volumen que la música salvo en los golpes clave.
+   - Referencia: `window.SFX` en `produccion/modelo-pro/escena.html`.
 
 ## El equipo y el flujo (una sesión diaria; cada papel es un agente)
 La sesión de la mañana hace de jefa de equipo. Lanza a cada agente con su papel (herramienta Agent) y les pasa este manual. Cada pieza vive en `produccion/AAAA-MM-DD_HHMM/` con estos archivos: `idea.md`, `guion.md`, `escena.html`, `estado`, `notas.md`.
@@ -105,8 +109,9 @@ descripcion: <texto del post: 1-3 frases humanas, sin hashtags (se añaden solos
   - cuadra cada evento con los beats (`B(n)` como en `modelo-pro`);
   - ajusta las transiciones, los latigazos y el desenfoque de movimiento;
   - controla duración (12-18 s), zona segura y que no aparezca nada antes de tiempo.
-- **Música y acabado:**
+- **Música, sonido y acabado:**
   - elige la pista y el punto de entrada (`inicio_musica`);
+  - diseña los efectos de sonido (`window.SFX`), cosidos a cada movimiento;
   - pule textos, ortografía, tamaños y contraste;
   - comprueba que los datos son inventados;
   - pule el cierre de marca.
@@ -119,6 +124,7 @@ descripcion: <texto del post: 1-3 frases humanas, sin hashtags (se añaden solos
   - ¿Entiendo qué pasa sin sonido?
   - ¿Hay algún momento en que me aburro o me pierdo?
   - ¿Algo se ve cutre, cortado, ilegible, solapado o fuera de ritmo?
+  - ¿Suena bien? ¿Hay efectos donde tiene que haberlos y ninguno de más? (Abre el mp4 de prueba o revisa `window.SFX` contra la película.)
   - ¿Me dan ganas de probar la app?
   - ¿Es tan bueno como las referencias?
 - Si algo falla, devuelve notas concretas a edición (`animacion-rehacer` + `notas.md`) y vuelve a mirar. **Repite hasta que esté convencido.** No se aprueba por cansancio.
@@ -160,9 +166,18 @@ descripcion: <texto del post: 1-3 frases humanas, sin hashtags (se añaden solos
   Fuentes: Inter e Inter Display (como la app). Marca nueva: "Renna." con punto teal y "Reordena tu vida."
 - **3D:** Three.js en `anim/vendor/three` (importmap como en `produccion/NO-modelo-3d-de-juguete`, que sirve solo para ver la técnica).
   - Para que parezca premium: MeshPhysicalMaterial con transmission o clearcoat (cristal), RoomEnvironment, luz suave, colores apagados, desenfoque de fondo y cámara lenta.
-- **Música:** `anim/musica/` y `musica.json`. La tabla da duración, bpm, beats, golpes y ambiente; las pistas largas ya están cortadas.
-  - Rota las pistas.
+- **Música:** `anim/musica/` y `musica.json`. La tabla da duración, bpm, beats, golpes y ambiente; las pistas largas ya están cortadas. Para añadir pistas nuevas: `python3 anim/musica/analizar.py`.
+  - **Tres familias** (indicadas en "ambiente"):
+    - **producto** (Apple Music concept, Dropbox, LangEase, Money Trees, GTA): la principal.
+    - **navidad** (navidad_1..4): úsala de vez en cuando, en piezas con **temática navideña**, y solo hasta el 6 de enero. Ideas: cenas, regalos, vacaciones, propósitos, "sobrevivir a diciembre"…
+    - **chill** (chill_1..4): para piezas calmadas (ritual del domingo, enfoque, cocinar, la noche).
+  - Rota las pistas: no uses la misma en dos vídeos seguidos. Más o menos 1 de cada 4 vídeos de navidad o chill.
   - Cuadra el final del vídeo con un final de frase musical.
+- **Efectos de sonido:** `anim/sfx/*.wav` (los genera `anim/sfx/generar_sfx.py`).
+  - Lista: whoosh, whoosh_corto, whoosh_grave, swoosh_entra, swoosh_sale, clic, toque, pop, pop_agudo, check, ding, notificacion, tecla, tecleo, impacto, riser, brillo, tick y glitch.
+  - Se declaran en la escena: `window.SFX = [{ t: segundos, s: "whoosh", v: 0.8 }, ...]`.
+  - `render.js` los mezcla con la música y baja la música un poco cuando suenan.
+  - Puedes generar efectos nuevos añadiéndolos a `generar_sfx.py`.
 - **Zona segura de Reels:**
   - el texto importante va entre y=250 e y=1500, y entre x=60 y x=940;
   - abajo y a la derecha tapa la interfaz de Instagram.
