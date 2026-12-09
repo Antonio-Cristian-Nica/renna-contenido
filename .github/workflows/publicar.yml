@@ -1,8 +1,9 @@
 name: publicar reels
 on:
   schedule:
-    # cada hora de 6 a 20 UTC: publica lo que ya toque (9:00, 14:00, 20:00 Madrid), valido en invierno y verano
-    - cron: "1 6-20 * * *"
+    # ~25 min antes de cada hora (vale en invierno y verano): prepara el vídeo y publica a la hora en punto.
+    # (el reloj de GitHub es poco fiable; la tarea programada de Claude lo lanza además a las 13:35 y 19:35)
+    - cron: "35 11-19 * * *"
   workflow_dispatch:
     inputs:
       solo:
