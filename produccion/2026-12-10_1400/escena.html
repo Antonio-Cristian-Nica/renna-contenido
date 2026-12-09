@@ -399,6 +399,31 @@ TL.fromTo(sw.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { o
   .to("#punto", { scale: 1.15, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 13.68)
   .to({}, { duration: 0.5 }, 14.8);
 window.DUR = 15.3;
+// efectos de sonido (anim/sfx): cosidos a los mismos instantes que la animación; repetitivos más bajos
+window.SFX = [
+  // 1 · gancho: una palabra por beat, temblor de duda, latigazo del titular (entra el móvil)
+  { t: B(0), s: "whoosh_corto", v: 0.4 }, { t: B(1), s: "whoosh_corto", v: 0.4 }, { t: B(2), s: "whoosh_corto", v: 0.45 },
+  { t: B(2) + 0.12, s: "glitch", v: 0.3 },
+  { t: B(4) - 0.1, s: "whoosh", v: 0.8 },
+  // 2 · pulsación de «Menú con IA»
+  { t: B(6) - 0.04, s: "clic", v: 0.85 },
+  // 3 · carrusel: una cena por beat; apilado con latigazo
+  { t: B(7) - 0.08, s: "pop", v: 0.55 },
+  { t: B(8), s: "pop", v: 0.45 }, { t: B(9), s: "pop", v: 0.45 }, { t: B(10), s: "pop", v: 0.45 }, { t: B(11), s: "pop", v: 0.45 },
+  { t: B(12) - 0.25, s: "whoosh", v: 0.55 },
+  // 4 · compra: contador 0→24 y dos checks
+  { t: B(12) + 0.14, s: "tecla", v: 0.35 },
+  { t: B(13), s: "check", v: 0.5 }, { t: B(14), s: "check", v: 0.5 },
+  // 5 · modo cocina: latigazo de compra/móvil, paso escrito, chips, ▶ y temporizador
+  { t: B(15) - 0.15, s: "whoosh", v: 0.75 },
+  { t: B(16), s: "tecleo", v: 0.3 }, { t: B(17), s: "pop_agudo", v: 0.35 },
+  { t: B(18), s: "toque", v: 0.8 }, { t: B(19), s: "tick", v: 0.45 },
+  // 6 · subida al clímax, latigazo del móvil y golpe en «La cena,» (el silencio de la pista queda limpio)
+  { t: B(20) - 1.5, s: "riser", v: 0.3 }, { t: 9.82, s: "whoosh_corto", v: 0.5 }, { t: B(20), s: "impacto", v: 0.75 },
+  // 7-8 · el punto se hace marca y cierre
+  { t: 11.42, s: "swoosh_sale", v: 0.45 }, { t: 11.78, s: "brillo", v: 0.6 },
+  { t: B(25), s: "pop", v: 0.6 },
+];
 window.listo = true;
 }
 </script>
