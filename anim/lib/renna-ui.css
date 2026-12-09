@@ -1,0 +1,96 @@
+/* Kit de interfaz de la app renna (diseño iOS actual, dic 2026) para recrear pantallas dentro de los vídeos.
+   Referencia visual: anim/app_capturas/*.jpg (capturas reales a 471 px de ancho; aquí todo va x1.1).
+   Uso: <div class="iphone"><div class="pantalla"> ... </div></div>  (el móvil mide 540x1150; la pantalla 516x1126)
+   Los datos que se muestren SIEMPRE son inventados (nombres, citas, horas): nunca datos reales del dueño. */
+@font-face { font-family: "Inter"; font-weight: 400; src: url(../fuentes/Inter-Regular.otf); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url(../fuentes/Inter-Medium.otf); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url(../fuentes/Inter-SemiBold.otf); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(../fuentes/Inter-Bold.otf); }
+@font-face { font-family: "Inter Display"; font-weight: 600; src: url(../fuentes/InterDisplay-SemiBold.otf); }
+@font-face { font-family: "Inter Display"; font-weight: 700; src: url(../fuentes/InterDisplay-Bold.otf); }
+@font-face { font-family: "Inter Display"; font-weight: 800; src: url(../fuentes/InterDisplay-ExtraBold.otf); }
+
+:root {
+  --app-fondo: #0B0B0B; --app-card: #1C1C1C; --app-card2: #262626; --app-borde: rgba(255,255,255,.07);
+  --app-texto: #F5F5F5; --app-gris: #9A9A9A; --app-gris2: #6E6E6E;
+  --app-morado: #AC58E2; --app-naranja: #F2A03D; --app-azul: #4CABE1; --app-verde: #8DBF4A; --app-rojo: #E05A68; --app-teal: #24B6A9;
+  /* bloques del calendario (fondo / barra) */
+  --b-azul: #1B2F3A; --b-naranja: #3C2B19; --b-verde: #2A331E; --b-rojo: #3C1F21; --b-morado: #2F2140;
+}
+
+/* --- móvil --- */
+.iphone { position: absolute; width: 540px; height: 1150px; border-radius: 88px; background: #2a2a29; padding: 12px;
+  box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 60px 120px rgba(0,0,0,.65), 0 20px 40px rgba(0,0,0,.5); transform-style: preserve-3d; }
+.pantalla { position: relative; width: 516px; height: 1126px; border-radius: 76px; background: var(--app-fondo); overflow: hidden;
+  font-family: "Inter", sans-serif; color: var(--app-texto); -webkit-font-smoothing: antialiased; }
+.isla { position: absolute; left: 50%; top: 20px; width: 150px; height: 44px; margin-left: -75px; border-radius: 30px; background: #000; z-index: 50; }
+.barra-estado { position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 49; background: linear-gradient(var(--app-fondo) 72%, rgba(11,11,11,0)); }
+.barra-estado .h { position: absolute; left: 62px; top: 30px; font: 600 23px Inter; }
+.barra-estado .d { position: absolute; right: 52px; top: 32px; font: 600 18px Inter; letter-spacing: 2px; }
+.vista { position: absolute; inset: 0; padding: 100px 22px 0; }
+
+/* --- texto --- */
+.ceja-app { font: 500 18px Inter; color: var(--app-gris); }
+.titulo-app { font: 700 50px/1.08 "Inter Display"; letter-spacing: -1px; margin: 14px 0 22px; }
+.sub { font: 400 18px Inter; color: var(--app-gris); }
+
+/* --- tarjetas --- */
+.card { position: relative; background: var(--app-card); border-radius: 30px; border: 1px solid var(--app-borde); padding: 30px 34px; margin-bottom: 18px; overflow: hidden;
+  background-image: radial-gradient(120% 70% at 50% 110%, rgba(70,80,105,.28), rgba(0,0,0,0) 60%); }
+.card .t { font: 600 25px Inter; }
+.card .s { font: 400 17px Inter; color: var(--app-gris); margin-top: 4px; }
+.numero { font: 700 104px/1 "Inter Display"; letter-spacing: -2px; }
+.numero small { font: 600 38px Inter; color: var(--app-gris); letter-spacing: 0; margin: 0 6px 0 2px; }
+
+/* --- botones y controles --- */
+.btn { display: flex; align-items: center; justify-content: center; gap: 12px; height: 66px; border-radius: 40px; background: #F2F2F0; color: #0B0B0B; font: 600 22px Inter; }
+.btn.oscuro { background: #2A2A2A; color: var(--app-texto); }
+.segmento { display: flex; height: 64px; border-radius: 34px; background: #1E1E1E; border: 1px solid var(--app-borde); padding: 5px; margin-bottom: 14px; }
+.segmento > div { flex: 1; display: grid; place-items: center; border-radius: 30px; font: 600 21px Inter; color: #A8A8A8; }
+.segmento > .on { background: #F2F2F0; color: #0B0B0B; }
+.interruptor { position: relative; width: 66px; height: 40px; border-radius: 22px; background: #3A3A3A; }
+.interruptor::after { content: ""; position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: #F4F4F4; }
+.interruptor.on { background: var(--app-morado); }
+.interruptor.on::after { left: 30px; }
+.dia-chip { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 600 17px Inter; background: #2A2A2A; color: #9a9a9a; }
+.dia-chip.on { background: var(--app-morado); color: #fff; }
+.fila-lista { display: flex; justify-content: space-between; align-items: center; padding: 22px 34px; background: var(--app-card); border-radius: 30px; border: 1px solid var(--app-borde); margin-bottom: 14px; }
+
+/* botón flotante "Tengo un imprevisto" */
+.imprevisto { position: absolute; right: 22px; bottom: 140px; height: 78px; padding: 0 34px 0 28px; border-radius: 44px; background: #F2F2F0; color: #0B0B0B;
+  display: flex; align-items: center; gap: 18px; font: 500 22px Inter; box-shadow: 0 18px 40px rgba(0,0,0,.55); z-index: 40; }
+
+/* barra de pestañas flotante */
+.tabs { position: absolute; left: 26px; right: 26px; bottom: 28px; height: 84px; border-radius: 42px; background: rgba(38,38,38,.9); border: 1px solid rgba(255,255,255,.1);
+  display: flex; padding: 6px; z-index: 45; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.tabs > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 36px; font: 600 14px Inter; color: #EDEDED; }
+.tabs > .on { background: #121212; }
+.tabs svg { width: 30px; height: 30px; }
+
+/* vista día (bloques por horas) */
+.horas { position: absolute; left: 0; right: 0; }
+.horas .hl { position: absolute; left: 0; right: 0; height: 1px; background: #262626; }
+.horas .hl span { position: absolute; left: 4px; top: -11px; font: 500 16px Inter; color: #8c8c8c; background: var(--app-fondo); padding-right: 6px; }
+.bloque { position: absolute; left: 68px; right: 0; border-radius: 14px; padding: 10px 16px; font: 500 19px Inter; color: #EDEDED; border-left: 5px solid; }
+.bloque i { display: block; font: normal 400 15px Inter; color: #B8B8B8; margin-top: 3px; }
+.bloque.azul { background: var(--b-azul); border-color: var(--app-azul); }
+.bloque.naranja { background: var(--b-naranja); border-color: var(--app-naranja); }
+.bloque.verde { background: var(--b-verde); border-color: var(--app-verde); }
+.bloque.rojo { background: var(--b-rojo); border-color: var(--app-rojo); }
+.bloque.morado { background: var(--b-morado); border-color: var(--app-morado); }
+.etiqueta { position: absolute; right: 12px; top: 10px; font: 600 14px Inter; padding: 4px 10px; border-radius: 10px; background: rgba(36,182,169,.18); color: var(--app-teal); }
+
+/* notificación de iOS */
+.noti-ios { position: absolute; left: 14px; right: 14px; top: 70px; border-radius: 34px; background: rgba(50,50,50,.92); padding: 20px 22px; display: flex; gap: 16px; align-items: center; z-index: 60;
+  box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.noti-ios .ic { width: 60px; height: 60px; border-radius: 15px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+.noti-ios .ic b { font: 600 12px Inter; color: #E5484D; }
+.noti-ios .ic span { font: 400 30px/1 Inter; color: #111; }
+.noti-ios .tx { flex: 1; }
+.noti-ios .tx b { display: block; font: 600 20px Inter; }
+.noti-ios .tx span { font: 400 18px Inter; color: #D0D0D0; }
+.noti-ios .ah { position: absolute; right: 22px; top: 20px; font: 400 15px Inter; color: #A0A0A0; }
+
+/* marca nueva: "Renna." con punto teal */
+.wordmark { font: 700 170px/1 "Inter Display"; letter-spacing: -6px; color: #F5F5F5; }
+.wordmark .punto { color: var(--app-teal); }
