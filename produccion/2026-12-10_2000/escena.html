@@ -461,6 +461,35 @@ TL.fromTo(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { o
   .to("#prox", { scale: 1.25, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(20))
   .to({}, { duration: 0.01 }, 17.61);
 window.DUR = 17.62;
+// efectos de sonido (anim/sfx): cosidos a los mismos instantes que la línea de tiempo de arriba
+window.SFX = [
+  // 1 · gancho: palabras, reloj que corre de 19:02 a 20:26 y golpe en 20:47
+  { t: B(0), s: "whoosh_corto", v: 0.4 }, { t: B(1), s: "whoosh_corto", v: 0.4 }, { t: B(2), s: "whoosh_corto", v: 0.45 },
+  { t: B(2.5), s: "tick", v: 0.5 }, { t: B(3), s: "impacto", v: 0.75 },
+  // 2 · el móvil entra con latigazo y caen las notificaciones (bajitas)
+  { t: B(4) - 0.55, s: "whoosh", v: 0.7 },
+  { t: B(4), s: "notificacion", v: 0.42 }, { t: B(4.5), s: "notificacion", v: 0.38 }, { t: B(5), s: "notificacion", v: 0.35 },
+  { t: B(5.25), s: "notificacion", v: 0.32 }, { t: B(5.5), s: "notificacion", v: 0.3 },
+  // 3 · latigazo a Enfoque y clic del interruptor
+  { t: B(6) - 0.1, s: "whoosh", v: 0.85 },
+  { t: B(7.5) - 0.02, s: "clic", v: 0.9 },
+  // 4 · horario: latigazo a los chips, L…V se encienden, latigazo a Desde/Hasta, 19:00 y 21:00 encajan
+  { t: B(8) - 0.12, s: "whoosh", v: 0.6 },
+  { t: B(8.5), s: "pop", v: 0.5 }, { t: B(9), s: "pop", v: 0.52 }, { t: B(9.5), s: "pop", v: 0.54 }, { t: B(10), s: "pop", v: 0.56 }, { t: B(10.5), s: "pop", v: 0.6 },
+  { t: B(11) - 0.3, s: "whoosh_corto", v: 0.5 },
+  { t: B(11) + 0.2, s: "tecla", v: 0.6 }, { t: B(11) + 0.25, s: "tick", v: 0.5 },
+  // 5 · apps fuera, bajo llave: entran las apps, el candado se cierra
+  { t: B(12), s: "swoosh_entra", v: 0.35 },
+  { t: B(13) - 0.02, s: "clic", v: 0.75 }, { t: B(13), s: "impacto", v: 0.85 },
+  // 6 · clímax: vuelve el inicio, toque en Rizo, choque con la pantalla de enfoque, entra el titular
+  { t: B(13.5) - 0.1, s: "whoosh_corto", v: 0.4 },
+  { t: B(14) - 0.07, s: "toque", v: 0.7 },
+  { t: B(14.5), s: "glitch", v: 0.5 },
+  { t: 12.82, s: "whoosh_corto", v: 0.35 },
+  // 7 · marca: el escudo vuela y se hace el punto, App Store
+  { t: B(17) - 0.3, s: "swoosh_sale", v: 0.5 }, { t: B(17), s: "brillo", v: 0.6 },
+  { t: B(19), s: "pop", v: 0.6 },
+];
 window.listo = true;
 }
 </script>
