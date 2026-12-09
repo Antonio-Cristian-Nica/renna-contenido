@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../anim/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="../../anim/vendor/CustomWiggle.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<style>
+  .fila { position:absolute; left:-200px; white-space:nowrap; font:400 330px/1 Anton; letter-spacing:-4px; text-transform:uppercase; }
+  .hueca { color:transparent; -webkit-text-stroke:3px rgba(244,244,242,.35); }
+  .llena { color:#F4F4F2; }
+  #hook { top:300px; font:800 82px Geist; letter-spacing:-1.5px; z-index:5; }
+  #hook span { background:#0B0B0A; padding:6px 22px; border-radius:14px; }
+  #flash { position:absolute; inset:0; z-index:6; opacity:0; }
+  .palabra { position:absolute; left:0; right:0; top:760px; text-align:center; font:900 150px Unbounded; letter-spacing:-7px; z-index:7; opacity:0; }
+  #caos { position:absolute; inset:0; z-index:8; }
+  .trozo { position:absolute; font:700 64px "Space Grotesk"; padding:14px 30px; border-radius:60px; white-space:nowrap; }
+  #cabeza { top:300px; font:800 74px Geist; padding:0 60px; z-index:9; opacity:0; letter-spacing:-1px; }
+  #orden { position:absolute; inset:0; z-index:10; background:#F3E9D7; color:#0B0B0A; clip-path:circle(0% at 50% 50%); }
+  .linea { position:absolute; left:100px; right:140px; height:150px; border-radius:36px; display:flex; align-items:center; gap:36px; padding:0 40px; }
+  .linea b { font:500 52px "Geist Mono"; }
+  .linea span { font:800 58px Geist; letter-spacing:-2px; white-space:nowrap; }
+  #frase1 { top:330px; font:800 70px Geist; letter-spacing:-3px; color:#0B0B0A; }
+  #frase2 { top:1330px; font:italic 400 150px "Instrument Serif"; color:#0B0B0A; letter-spacing:-3px; }
+</style></head>
+<body><div id="stage">
+  <div class="fila llena" id="f1" style="top:180px">diciembre diciembre diciembre</div>
+  <div class="fila hueca" id="f2" style="top:520px">diciembre diciembre diciembre</div>
+  <div class="fila llena" id="f3" style="top:860px">diciembre diciembre diciembre</div>
+  <div class="fila hueca" id="f4" style="top:1200px">diciembre diciembre diciembre</div>
+  <div class="centro" id="hook"><span>diciembre en 4 palabras:</span></div>
+  <div id="flash"></div>
+  <div class="palabra" id="p1">exámenes</div>
+  <div class="palabra" id="p2">cenas</div>
+  <div class="palabra" id="p3">regalos</div>
+  <div class="palabra" id="p4">viajes</div>
+  <div class="centro" id="cabeza">y tu cabeza intentando cuadrarlo todo:</div>
+  <div id="caos"></div>
+  <div id="orden">
+    <div class="centro" id="frase1">o le das a cada cosa su hora</div>
+    <div class="linea" id="l1" style="top:520px;background:#D7FF3C"><b>--:--</b><span>examen estadística</span></div>
+    <div class="linea" id="l2" style="top:700px;background:#9B8CFF"><b>--:--</b><span>regalos (por fin)</span></div>
+    <div class="linea" id="l3" style="top:880px;background:#FF5A3C"><b>--:--</b><span>sal ya: tren 18:40</span></div>
+    <div class="linea" id="l4" style="top:1060px;background:#6FD3FF"><b>--:--</b><span>cena de navidad</span></div>
+    <div class="centro" id="frase2">y respiras.</div>
+  </div>
+</div>
+<script>
+const TL = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+CustomWiggle.create("tiembla", { wiggles: 14, type: "easeOut" });
+
+// 1 · hook: filas de "diciembre" corriendo en sentidos opuestos
+["#f1", "#f2", "#f3", "#f4"].forEach((s, i) =>
+  TL.fromTo(s, { x: i % 2 ? -900 : 0 }, { x: i % 2 ? 0 : -900, duration: 3.4, ease: "none" }, 0));
+TL.from("#hook span", { y: 60, opacity: 0, scale: 0.9, duration: 0.5, ease: "back.out(2)" }, 0.15);
+
+// 2 · cuatro palabras, cada una con su golpe de color
+const golpes = [["#p1", "#D7FF3C"], ["#p2", "#FF5A3C"], ["#p3", "#9B8CFF"], ["#p4", "#6FD3FF"]];
+golpes.forEach(([sel, color], i) => {
+  const t0 = 1.5 + i * 0.5;
+  TL.set("#flash", { backgroundColor: color, opacity: 1 }, t0)
+    .set(sel, { opacity: 1, color: "#0B0B0A" }, t0)
+    .fromTo(sel, { scale: 2.2, rotate: i % 2 ? 6 : -6 },
+                 { scale: 1, rotate: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, t0)
+    .set(sel, { opacity: 0 }, t0 + 0.5);
+});
+TL.set("#flash", { opacity: 0 }, 3.5);
+TL.set(".fila", { opacity: 0 }, 3.5).set("#hook", { opacity: 0 }, 1.5);
+
+// 3 · el caos: trozos de pendientes que caen y se amontonan temblando
+const trozos = ["examen jueves", "¿regalo para quién?", "cena empresa", "billete tren", "entregar práctica",
+  "llamar a mamá", "comprar turrón", "¿a qué hora salía?", "estudiar tema 4", "maleta", "amigo invisible", "pagar cena"];
+const colores = ["#D7FF3C", "#FF5A3C", "#9B8CFF", "#6FD3FF", "#F4F4F2"];
+const r = renna.rng(7);
+trozos.forEach((txt, i) => {
+  const el = document.createElement("div"); el.className = "trozo"; el.textContent = txt;
+  el.style.background = colores[i % colores.length]; el.style.color = "#0B0B0A";
+  el.style.left = (50 + r() * 300) + "px"; el.style.opacity = 0; el.style.top = (520 + r() * 900) + "px";
+  document.getElementById("caos").appendChild(el);
+  const rot = (r() - 0.5) * 40;
+  TL.fromTo(el, { y: -2000, rotate: rot * 3, opacity: 1 }, { y: 0, rotate: rot, duration: 0.55, ease: "bounce.out", immediateRender: false }, 3.55 + i * 0.09);
+});
+TL.to("#cabeza", { opacity: 1, duration: 0.3 }, 3.55)
+  .to(".trozo", { x: 18, duration: 1, ease: "tiembla" }, 4.9)
+  .to("#cabeza", { scrambleText: { text: "y tu cabeza: ERROR", chars: "#%&@!?*", speed: 0.6 }, duration: 0.7, ease: "none" }, 5.0);
+
+// 4 · el orden: un círculo crema lo tapa todo y aparece el día ordenado
+TL.to("#orden", { clipPath: "circle(150% at 50% 50%)", duration: 0.8, ease: "power4.inOut" }, 6.1)
+  .from("#frase1", { y: 40, opacity: 0, duration: 0.5 }, 6.6)
+  .from(".linea", { x: 1100, duration: 0.6, stagger: 0.14, ease: "expo.out" }, 6.8)
+  .to(".linea b", { scrambleText: { text: (i) => ["09:00", "13:30", "18:10", "21:00"][i], chars: "0123456789" }, duration: 0.6, stagger: 0.14 }, 6.8)
+  .from("#frase2", { y: 80, opacity: 0, duration: 0.7, ease: "back.out(1.6)" }, 7.9)
+  .to("#frase2", { duration: 1.2 });
+
+renna.cierre(TL);
+window.TL = TL;
+</script>
+</body></html>

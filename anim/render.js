@@ -3,7 +3,7 @@
 
    uso:
      node anim/render.js <escena.html> <salida.mp4> --musica toolkit/musica/x.mp3 [--inicio 0] [--fps 30]
-     node anim/render.js <escena.html> --fotos <carpeta> [--tiempos 0.5,2,4.5]   (solo fotogramas sueltos, para revisar)
+     node anim/render.js <escena.html> --fotos <carpeta> [--tiempos 0.5,2,4.5 | --cada 0.25]   (solo fotogramas sueltos, para revisar)
 
    La escena debe definir window.TL (gsap.timeline en pausa) y, si quiere, window.DUR y window.renderAt(t).
    Comprueba al cargar: fuentes listas, sin errores de JavaScript, duración entre 7 y 20 s. */
@@ -67,7 +67,9 @@ function servidor() {
   if (fotos) {
     fs.mkdirSync(fotos, { recursive: true });
     const tiempos = (opt("tiempos") || "").split(",").filter(Boolean).map(Number);
-    const ts = tiempos.length ? tiempos : Array.from({ length: 12 }, (_, i) => +(DUR * (i + 0.5) / 12).toFixed(2));
+    const cada = +opt("cada", 0);
+    const ts = cada ? Array.from({ length: Math.floor(DUR / cada) + 1 }, (_, i) => +(i * cada).toFixed(2))
+             : tiempos.length ? tiempos : Array.from({ length: 12 }, (_, i) => +(DUR * (i + 0.5) / 12).toFixed(2));
     for (const t of ts) { await seek(t); await page.screenshot({ path: path.join(fotos, `t${t.toFixed(2).padStart(5, "0")}.jpg`), type: "jpeg", quality: 85 }); }
     console.log("fotogramas en", fotos, ts.join(", "));
     await browser.close(); process.exit(0);
