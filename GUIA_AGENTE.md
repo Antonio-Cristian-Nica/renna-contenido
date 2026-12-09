@@ -71,6 +71,7 @@ La sesión de la mañana hace de jefa de equipo. Lanza a cada agente con su pape
 - **Antes de proponer, leen la memoria:**
   - `calendario.csv` y todas las `produccion/*/guion.md` (qué funciones y formatos ya salieron);
   - `estadisticas.json` (qué reels retuvieron más: `ig_reels_avg_watch_time`, `views`, `saved` y `shares`). Si existe, manda: se hace más de lo que funciona.
+  - `estadisticas_formato_antiguo.json`: la referencia del formato viejo (ya borrado de Instagram). El formato nuevo tiene que superarla.
 
 **2 · Guion (1 agente)**
 - Elige la mejor idea y escribe `guion.md`: escena por escena, con tiempos en beats de la canción elegida.
