@@ -60,7 +60,7 @@
   #paso { font:700 46px/1.12 "Inter Display"; letter-spacing:-.8px; margin:14px 0 24px; }
   .chips { display:flex; gap:12px; }
   .chip { display:flex; align-items:center; gap:10px; height:56px; padding:0 22px; border-radius:16px; font:600 23px Inter; }
-  .chip.fuego { background:rgba(229,72,77,.15); color:#FF8A8D; }
+  .chip.fuego { background:rgba(255,255,255,.08); color:#E6E6E6; }
   .chip.min { background:rgba(247,197,49,.15); color:#F7C531; }
   #echa { margin-top:26px; padding:26px 30px; }
   #echa .h { font:500 22px Inter; color:#9A9A9A; }
@@ -190,7 +190,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
     <div class="pasos"><i class="ok"></i><i class="ok"></i><i><u id="p3"></u></i><i></i><i></i></div>
     <div class="mc-n">Paso 3 de 5</div>
     <div id="paso">Dora la calabaza con la cebolla</div>
-    <div class="chips"><div class="chip fuego" id="ch1">${llama("#FF8A8D", 22)}Fuego medio</div><div class="chip min" id="ch2">${U.icono("reloj", "#F7C531", 22)}8 min</div></div>
+    <div class="chips"><div class="chip fuego" id="ch1">${llama("#F7C531", 22)}Fuego medio</div><div class="chip min" id="ch2">${U.icono("reloj", "#F7C531", 22)}8 min</div></div>
     <div class="card" id="echa"><div class="h">Echa</div><div class="r"><span>Cebolla</span><span>1 ud</span></div></div>
     <div class="consejo">${bombilla}<span>Remueve de vez en cuando para que no se pegue</span></div>
   </div>
@@ -288,9 +288,9 @@ const pasosC = [B(8), B(9), B(10), B(11)];   // montaje: «Vie» tiene su beat e
 pasosC.forEach((t, j) => {
   const n = j + 1;
   TL.to("#carril", { x: -PASO * n, duration: 0.28, ease: "latigo" }, t)
-    .to("#carril", { filter: "blur(10px)", duration: 0.12, ease: "power1.in" }, t)
-    .to("#carril", { filter: "blur(0px)", duration: 0.16, ease: "power1.out" }, t + 0.12)
-    .to(`#k${n}`, { ...ACT, duration: 0.28 }, t)
+    .to("#carril", { filter: "blur(10px)", duration: 0.07, ease: "power1.in" }, t)
+    .to("#carril", { filter: "blur(0px)", duration: 0.11, ease: "power1.out" }, t + 0.07)
+    .to(`#k${n}`, { ...ACT, duration: 0.2, ease: "power2.out" }, t)   // encargado: nítida antes (~0,3 s legible por cena)
     .to(`#k${n - 1}`, { ...VEC, duration: 0.28 }, t)
     .fromTo(`#k${n} .dia`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + 0.12)
     .to(`#puntos i:nth-child(${n})`, { width: 14, backgroundColor: "#C9CCD6", duration: 0.2 }, t)

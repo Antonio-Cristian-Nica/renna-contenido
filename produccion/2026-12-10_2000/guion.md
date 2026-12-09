@@ -118,10 +118,10 @@ Cada bloque arranca en un cambio de compás o en un golpe fuerte.
 
 | beat | seg. | app (icono grafito con glifo) | texto exacto |
 |---|---|---|---|
-| B4 | 3,44 | **Lumo** (▶) | «Lumo · Tienes 12 vídeos nuevos» |
+| B4 | 3,44 | **Rizo** (▶) | «Rizo · Tienes 12 vídeos nuevos» |
 | B4,5 | 3,86 | **Charla** (bocadillo) | «Charla · Grupo "Piso 3º": 48 mensajes» |
 | B5 | 4,27 | **Pikko** (círculo) | «Pikko · 3 amigos han subido historias» |
-| B5,25 | 4,48 | **Lumo** | «Lumo · En directo ahora» |
+| B5,25 | 4,48 | **Rizo** | «Rizo · En directo ahora» |
 | B5,5 | 4,69 | **Vista+** (rombo) | «Vista+ · Sigue viendo: episodio 4» |
 
 - Apps y textos **inventados**, sin logos ni colores de marcas reales. Iconos de 64 px en degradado grafito (#2B2B2E → #1B1B1D) con un glifo blanco al 80 %.
@@ -207,7 +207,7 @@ Cada bloque arranca en un cambio de compás o en un golpe fuerte.
 - El móvil se aleja y se desenfoca, para dar profundidad de campo: escala 0,9, blur 6 px, opacidad 0,5, y +80.
 
 **B12 (10,10, golpe) · las 3 apps salen del móvil**
-- Los iconos inventados (**Lumo, Charla, Pikko**) salen hacia el espectador, delante del móvil.
+- Los iconos inventados (**Rizo, Charla, Pikko**) salen hacia el espectador, delante del móvil.
 - Son de 170 px, grafito con glifo, con un borde de cristal fino rgba(255,255,255,.12) y una sombra suave.
 - Quedan en un arco en y≈900: x 250, 540 y 830, con rotaciones −8°, 0° y +8°.
 - Entran con blur 20 → 0 y escala 0,4 → 1, con 0,08 s de stagger.
@@ -231,12 +231,12 @@ Cada bloque arranca en un cambio de compás o en un golpe fuerte.
 **B13,5 (11,37)**
 - El candado y el texto salen con blur.
 - El móvil vuelve al frente y nítido: escala 1,0, `rotationY −6`, top≈560.
-- Ahora muestra una **pantalla de inicio oscura** inventada: rejilla 4×3 de iconos grafito, con Lumo arriba a la izquierda y un candado mini morado en su esquina. Hora **«19:02»** en la barra de estado.
+- Ahora muestra una **pantalla de inicio oscura** inventada: rejilla 4×3 de iconos grafito, con Rizo arriba a la izquierda y un candado mini morado en su esquina. Hora **«19:02»** en la barra de estado.
 - **Salto al día siguiente (revisor, coherencia y remate):** arriba, en y≈260, entra una ceja **«Viernes, 19:02»** (Inter 500, 34 px; «Viernes,» en #8A8A8A y «19:02» en blanco), con blur 12 → 0 en 0,3 s. Es la MISMA hora del gancho: ayer a las 19:02 se perdió la tarde; hoy, a las 19:02, el bloqueo ya está puesto. Se queda hasta la salida de la escena.
 - Así el horario (L-V 19:00-21:00), la ceja («Viernes, 19:02»), la pantalla de enfoque («Hasta las 21:00») y el titular («hasta las 21:00.») cuadran entre sí, y el bloqueo protege la tarde entera, no 9 minutos.
 
-**B14 (11,77) · el cursor pulsa Lumo**
-- El cursor entra y pulsa el icono de Lumo (escala 0,8, yoyo).
+**B14 (11,77) · el cursor pulsa Rizo**
+- El cursor entra y pulsa el icono de Rizo (escala 0,8, yoyo).
 - El icono se expande a pantalla completa (zoom tipo iOS, 0,3 s).
 
 **B14,5 (12,19) · pantalla de enfoque**
@@ -285,8 +285,8 @@ Cada bloque arranca en un cambio de compás o en un golpe fuerte.
 
 ## Notas para edición
 - **Privacidad:**
-  - apps (Lumo, Charla, Pikko, Vista+), grupo «Piso 3º», «Estudio · tema 4» y horas: todo inventado;
-  - los glifos de Lumo (▶) y Pikko (círculo) van en blanco sobre grafito: nada de rojo, ni anillo degradado de historias, ni nada que recuerde a YouTube o Instagram;
+  - apps (Rizo, Charla, Pikko, Vista+), grupo «Piso 3º», «Estudio · tema 4» y horas: todo inventado;
+  - los glifos de Rizo (▶) y Pikko (círculo) van en blanco sobre grafito: nada de rojo, ni anillo degradado de historias, ni nada que recuerde a YouTube o Instagram;
   - ninguna marca real ni nada que se le parezca en icono o color;
   - de `enfoque.jpg` solo se copia la estética (sus horas 10:00-12:00 no se usan).
 - **Nada aparece antes de tiempo:**

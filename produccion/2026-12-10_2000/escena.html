@@ -164,7 +164,7 @@ Promise.all([document.fonts.load("800 150px 'Inter Display'"), document.fonts.lo
 // glifos propios de las apps inventadas (blanco al 80 %, sin parecido con marcas reales)
 const W8 = "rgba(255,255,255,.82)";
 const G = {
-  lumo: `<path d="M9 6.5v11l9-5.5z" fill="${W8}"/>`,
+  rizo: `<path d="M9 6.5v11l9-5.5z" fill="${W8}"/>`,
   charla: `<path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5z" fill="${W8}"/>`,
   pikko: `<circle cx="12" cy="12" r="6.5" fill="${W8}"/>`,
   vista: `<path d="M12 4.5 19.5 12 12 19.5 4.5 12z" fill="${W8}"/>`,
@@ -187,9 +187,9 @@ const B = (n) => { const i = Math.floor(n), f = n - i; return +(BT[i] + (BT[i + 
 
 $("#cam").innerHTML = U.movil("movil");
 $("#movil .barra-estado .h").textContent = "";
-const NOT = [["lumo", "Lumo", "Tienes 12 vídeos nuevos"], ["charla", "Charla", "Grupo «Piso 3º»: 48 mensajes"], ["pikko", "Pikko", "3 amigos han subido historias"],
-             ["lumo", "Lumo", "En directo ahora"], ["vista", "Vista+", "Sigue viendo: episodio 4"]];
-const HOME = [["lumo", "Lumo", 1], ["charla", "Charla", 1], ["pikko", "Pikko", 1], ["vista", "Vista+", 0], ["notas", "Notas", 0], ["camara", "Cámara", 0],
+const NOT = [["rizo", "Rizo", "Tienes 12 vídeos nuevos"], ["charla", "Charla", "Grupo «Piso 3º»: 48 mensajes"], ["pikko", "Pikko", "3 amigos han subido historias"],
+             ["rizo", "Rizo", "En directo ahora"], ["vista", "Vista+", "Sigue viendo: episodio 4"]];
+const HOME = [["rizo", "Rizo", 1], ["charla", "Charla", 1], ["pikko", "Pikko", 1], ["vista", "Vista+", 0], ["notas", "Notas", 0], ["camara", "Cámara", 0],
               ["musica", "Música", 0], ["reloj", "Reloj", 0], ["correo", "Correo", 0], ["sol", "Tiempo", 0], ["libro", "Apuntes", 0], ["ajustes", "Ajustes", 0]];
 $("#movil .pantalla").insertAdjacentHTML("beforeend", `
   <div class="capa" id="lock"><div class="glow"></div>
@@ -222,7 +222,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
     ${HOME.map(([k, l, b], i) => `<div class="hi" id="h${i}" style="left:${32 + (i % 4) * 120}px;top:${140 + Math.floor(i / 4) * 150}px"><div class="ap">${gl(k, 50)}${b ? `<div class="lk">${lockMini}</div>` : ""}</div><i>${l}</i></div>`).join("")}
     <div id="dock"><div class="ap">${gl("tel", 44)}</div><div class="ap">${gl("charla", 44)}</div><div class="ap">${gl("camara", 44)}</div><div class="ap">${gl("musica", 44)}</div></div>
   </div>
-  <div id="zoom">${gl("lumo", 50)}</div>
+  <div id="zoom">${gl("rizo", 50)}</div>
   <div class="capa" id="fs"><div class="glow"></div>
     <div id="fsEsc">${U.icono("escudo", "#AC58E2", 120)}</div>
     <div class="a">Ahora toca:</div><div class="b">Estudio · tema 4</div><div class="c">Hasta las 21:00</div>
@@ -230,7 +230,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
   </div>
   <div class="curO" id="curO1"></div><div class="curO" id="curO2"></div><div id="cur"></div>
 `);
-[["#g1", "lumo"], ["#g2", "charla"], ["#g3", "pikko"]].forEach(([s, k]) => $(s).innerHTML = gl(k, 84));
+[["#g1", "rizo"], ["#g2", "charla"], ["#g3", "pikko"]].forEach(([s, k]) => $(s).innerHTML = gl(k, 84));
 
 // medidas en el plano de la pantalla (antes de cualquier transformación)
 const PR = $("#movil .pantalla").getBoundingClientRect();
@@ -370,8 +370,11 @@ TL.to("#enfScroll", { y: -SCR, duration: 0.45, ease: "power3.inOut" }, B(8) - 0.
 });
 
 // ── 5 · apps fuera, bajo llave ──
-saleT("#t2", B(11.5));
-TL.to("#movil", { scale: 0.9, x: 0, y: 250, rotationX: 4, rotationY: -4, filter: "blur(10px)", opacity: 0.2, duration: 0.45 }, B(11.5));
+// encargado: 19:00/21:00 tienen que leerse nítidos (antes duraban ~0,15 s); pulso morado al encajar y salida en B11,75
+TL.fromTo(".horas2 .campo", { boxShadow: "0 0 0px 0px rgba(172,88,226,0)" }, { boxShadow: "0 0 22px 4px rgba(172,88,226,.55)", duration: 0.18, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, B(11) + 0.26)
+  .to("#desde, #hasta", { color: "#FFFFFF", duration: 0.15 }, B(11) + 0.26);
+saleT("#t2", B(11.75) - 0.06);
+TL.to("#movil", { scale: 0.9, x: 0, y: 250, rotationX: 4, rotationY: -4, filter: "blur(10px)", opacity: 0.2, duration: 0.32, ease: "power2.in" }, B(11.75) - 0.06);
 entraT("#t3", B(12));
 const GP = [[250, -8], [540, 0], [830, 8]];
 ["#g1", "#g2", "#g3"].forEach((g, i) => {
@@ -407,13 +410,16 @@ TL.to("#candado, #fuera", { opacity: 0, scale: 0.85, filter: "blur(16px)", durat
   .to("#zoom svg", { opacity: 0, duration: 0.2 }, B(14) + 0.1)
   // acabado: el icono se funde a negro mientras se abre, para enlazar con la pantalla de enfoque sin un plano gris vacío
   .to("#zoom", { backgroundColor: "#050505", duration: 0.26, ease: "power1.out" }, B(14) + 0.06)
-  .set("#fs", { opacity: 1 }, B(14.5))
+  // encargado: nada de pantalla negra vacía (antes ~0,4 s). El inicio se abre como iOS (iconos se agrandan y se desenfocan)
+  // y la pantalla de enfoque ya está dentro del zoom cuando llega el choque de B14,5
+  .to("#home .hi, #dock", { opacity: 0, scale: 1.22, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, B(14) + 0.02)
+  .fromTo("#fs", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out", immediateRender: false }, B(14) + 0.18)
   .set("#zoom", { opacity: 0 }, B(14.5) + 0.05)
   .fromTo("#fs", { scale: 1.06 }, { scale: 0.96, duration: 0.1, ease: "power2.out", immediateRender: false }, B(14.5))
   .to("#fs", { scale: 1, duration: 0.3, ease: "back.out(2)" }, B(14.5) + 0.1)
   .to("#fs", { x: 10, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, B(14.5) + 0.02)
-  .fromTo("#fsEsc", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, B(14.5) + 0.04)
-  .from("#fs .a, #fs .b, #fs .c, #fs .btn", { opacity: 0, y: 14, duration: 0.3, stagger: 0.04 }, B(14.5) + 0.1);
+  .fromTo("#fsEsc", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, B(14) + 0.2)
+  .from("#fs .a, #fs .b, #fs .c, #fs .btn", { opacity: 0, y: 14, duration: 0.26, stagger: 0.04 }, B(14) + 0.26);
 const st = new SplitText("#t4", { type: "words" });
 gsap.set("#t4", { opacity: 1 }); gsap.set(st.words, { opacity: 0 });
 TL.fromTo(st.words, { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, stagger: 0.045, immediateRender: false }, 12.82)

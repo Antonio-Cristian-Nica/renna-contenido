@@ -87,3 +87,15 @@ Beats comprobados contra `musica.json` (langease − 16,51): el array `BEATS` co
 - **Datos:** todos inventados. Nada de lubina, lentejas, aceite de oliva, 15:48, 37/11 ni «Omnívora»; horas 14:30/21:00 distintas de la captura; sin marcas ni tiendas; barra de estado 9:41 del kit.
 - **Cierre:** textos idénticos a modelo-pro («Renna» + punto teal #24B6A9, «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone»), mismas posiciones. Comprobado a tamaño completo en 13,75.
 - Revisado con `pelicula` (4 hojas) y fotogramas a tamaño completo en 0,25 · 5,9-6,45 (cada 0,05-0,15) · 11,5 · 13,75. Estado: animado.
+
+## 2026-12-09 · encargado (1.ª pasada)
+
+Visto con `pelicula` (4 hojas) y fotogramas a tamaño completo (0,5 · 3,25 · 4,75-5,75 · 6,75 · 7,75 · 8,0 · 9,5 · 10,0). Gancho, menú, compra, modo cocina, clímax y cierre: a nivel modelo-pro. Dos notas concretas:
+- **Carrusel 4,0-6,1:** cada cena sólo está nítida ~0,2 s por beat (blur del carril 0,12+0,16 y la tarjeta activa tarda 0,28 en enfocar); en la hoja, la mitad de los fotogramas del carrusel salen desenfocados y el espectador no llega a leer el plato. Acortar el latigazo: blur 0,07 + 0,11 y enfoque de la activa en 0,2 → ~0,3 s nítida por cena.
+- **Chip «Fuego medio» en coral (#FF8A8D sobre rojo):** mete un segundo color de acento en un vídeo amarillo. Pasarlo a neutro (fondo blanco 8 %, texto #E6E6E6) con la llama en amarillo.
+Lo corrijo yo mismo en `escena.html`.
+
+## 2026-12-09 · encargado: aprobado
+
+Corregido y vuelto a mirar (4 hojas + fotogramas sueltos): carrusel con las 5 cenas nítidas en todos los fotogramas muestreados (latigazo blur 0,07+0,11, enfoque de la activa 0,2 s); chip «Fuego medio» neutro con llama amarilla, el vídeo queda con un único acento (amarillo) más el teal de la marca en el cierre.
+Valoración: gancho claro y propio en el primer segundo («¿Qué ceno hoy?» palabra a palabra con marcador), historia que se entiende sin sonido (menú → semana → compra → paso a paso → «La cena, resuelta.»), interfaz protagonista con cámara viva y transiciones que se convierten unas en otras, clímax quieto en el silencio y cierre idéntico a modelo-pro. A la altura del nivel mínimo. Puntos débiles menores: mitad inferior de la pantalla del menú vacía (fiel a la app); 8,0 s el modo cocina se ve un instante sin el título del paso antes de que se escriba.
