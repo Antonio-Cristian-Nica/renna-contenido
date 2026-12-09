@@ -1,0 +1,32 @@
+/* Base común de todas las animaciones de renna (1080x1920, 9:16).
+   Cada escena enlaza este archivo y pone su contenido dentro de <div id="stage">. */
+@font-face { font-family: "Geist"; font-weight: 300; src: url(../fuentes/geist-sans-latin-300-normal.woff2); }
+@font-face { font-family: "Geist"; font-weight: 500; src: url(../fuentes/geist-sans-latin-500-normal.woff2); }
+@font-face { font-family: "Geist"; font-weight: 800; src: url(../fuentes/geist-sans-latin-800-normal.woff2); }
+@font-face { font-family: "Geist Mono"; font-weight: 500; src: url(../fuentes/geist-mono-latin-500-normal.woff2); }
+@font-face { font-family: "Unbounded"; font-weight: 400; src: url(../fuentes/unbounded-latin-400-normal.woff2); }
+@font-face { font-family: "Unbounded"; font-weight: 700; src: url(../fuentes/unbounded-latin-700-normal.woff2); }
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url(../fuentes/unbounded-latin-900-normal.woff2); }
+@font-face { font-family: "Anton"; src: url(../fuentes/anton-latin-400-normal.woff2); }
+@font-face { font-family: "Archivo Black"; src: url(../fuentes/archivo-black-latin-400-normal.woff2); }
+@font-face { font-family: "Instrument Serif"; src: url(../fuentes/instrument-serif-latin-400-normal.woff2); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(../fuentes/instrument-serif-latin-400-italic.woff2); }
+@font-face { font-family: "Space Grotesk"; font-weight: 400; src: url(../fuentes/space-grotesk-latin-400-normal.woff2); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(../fuentes/space-grotesk-latin-700-normal.woff2); }
+@font-face { font-family: "Bricolage"; font-weight: 200 800; src: url(../fuentes/bricolage-grotesque-latin-wght-normal.woff2); }
+
+:root {
+  /* colores de marca: el cierre siempre usa estos */
+  --negro: #0B0B0A; --blanco: #F4F4F2; --teal: #22B8A7;
+  /* acentos libres para las escenas (se pueden cambiar por escena) */
+  --lima: #D7FF3C; --coral: #FF5A3C; --lila: #9B8CFF; --cielo: #6FD3FF; --crema: #F3E9D7;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--negro); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--negro);
+  color: var(--blanco); font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
+.abs { position: absolute; }
+.centro { position: absolute; left: 0; right: 0; text-align: center; }
+/* Zona segura de Reels: arriba 250 px y abajo 420 px los tapa la interfaz de Instagram,
+   y a la derecha 140 px los botones. El texto importante va entre y=250 y y=1500, x=60..940. */
+.guia-segura { position: absolute; left: 60px; top: 250px; width: 880px; height: 1250px; outline: 2px dashed rgba(255,0,0,.6); pointer-events: none; }
