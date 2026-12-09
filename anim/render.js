@@ -21,14 +21,33 @@ const fotos = opt("fotos");
 const FPS = +opt("fps", 30), W = 1080, H = 1920;
 if (!fs.existsSync(escena) || (!salida && !fotos)) { console.error("uso: node anim/render.js escena.html salida.mp4 --musica x.mp3"); process.exit(2); }
 
+// servidor local (los módulos ES y Three.js no cargan desde file://): sirve la raíz del repo
+const RAIZ = path.resolve(__dirname, "..");
+const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".woff2": "font/woff2", ".otf": "font/otf", ".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp", ".glb": "model/gltf-binary", ".hdr": "application/octet-stream" };
+function servidor() {
+  return new Promise((ok) => {
+    const srv = require("http").createServer((req, res) => {
+      const f = path.join(RAIZ, decodeURIComponent(req.url.split("?")[0]));
+      if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { "Content-Type": TIPOS[path.extname(f).toLowerCase()] || "application/octet-stream" });
+      fs.createReadStream(f).pipe(res);
+    });
+    srv.listen(0, "127.0.0.1", () => ok(srv));
+  });
+}
+
 (async () => {
-  const browser = await chromium.launch();
+  const srv = await servidor();
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const errores = [];
   page.on("pageerror", (e) => errores.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errores.push(m.text()); });
-  await page.goto("file://" + escena);
-  await page.waitForFunction(() => window.TL && document.fonts.status === "loaded", null, { timeout: 20000 })
+  if (!escena.startsWith(RAIZ)) { console.error("la escena tiene que estar dentro del repo"); process.exit(2); }
+  await page.goto(`http://127.0.0.1:${srv.address().port}/` + path.relative(RAIZ, escena).split(path.sep).join("/"));
+  // window.listo: opcional; si la escena carga cosas asíncronas (texturas, modelos 3D) que lo ponga a true al terminar
+  await page.waitForFunction(() => window.TL && document.fonts.status === "loaded" && window.listo !== false, null, { timeout: 60000 })
     .catch(() => { errores.push("la escena no define window.TL o no cargan las fuentes"); });
   await page.evaluate(() => document.fonts.ready);
   if (errores.length) { console.error("ERRORES en la escena:\n" + errores.join("\n")); await browser.close(); process.exit(1); }
@@ -51,7 +70,7 @@ if (!fs.existsSync(escena) || (!salida && !fotos)) { console.error("uso: node an
     const ts = tiempos.length ? tiempos : Array.from({ length: 12 }, (_, i) => +(DUR * (i + 0.5) / 12).toFixed(2));
     for (const t of ts) { await seek(t); await page.screenshot({ path: path.join(fotos, `t${t.toFixed(2).padStart(5, "0")}.jpg`), type: "jpeg", quality: 85 }); }
     console.log("fotogramas en", fotos, ts.join(", "));
-    await browser.close(); return;
+    await browser.close(); process.exit(0);
   }
 
   // 1) vídeo sin audio desde los fotogramas; 2) se le añade la música en otra pasada

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- VÍDEO MODELO 3D. Idea: "tu día son bloques; llega un imprevisto, se desmonta, renna lo vuelve a montar y te avisa en vivo".
+     Three.js (anim/vendor/three) + GSAP: TODA la animación va en window.TL (tweens sobre objetos 3D) y window.renderAt(t) solo dibuja.
+     Texturas de texto con canvas 2D (fuentes Inter). Datos inventados. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script type="importmap">{"imports":{"three":"../../anim/vendor/three/build/three.module.js","three/addons/":"../../anim/vendor/three/addons/"}}</script>
+<style>
+  #stage { background:#08080A; }
+  .mancha { position:absolute; width:1000px; height:1000px; border-radius:50%; filter:blur(160px); opacity:0; }
+  #m1 { left:-350px; top:250px; background:#24B6A9; }
+  #m2 { right:-400px; top:1000px; background:#6B4CF4; }
+  #lienzo { position:absolute; inset:0; z-index:5; }
+  #grano { position:absolute; inset:0; opacity:.04; background-image:radial-gradient(#fff 1px, transparent 1px); background-size:4px 4px; z-index:6; }
+  .tit { position:absolute; left:0; right:0; top:290px; text-align:center; z-index:20; }
+  .tit .ceja { font:500 30px Inter; color:#24B6A9; margin-bottom:16px; }
+  .tit .gr { font:800 112px/0.98 "Inter Display"; letter-spacing:-4.5px; color:#F5F5F5; }
+  .tit .gr em { font-style:normal; }
+  #marca { position:absolute; left:0; right:0; top:1010px; text-align:center; z-index:15; }
+  #lema { top:1200px; font:700 70px/1.05 "Inter Display"; letter-spacing:-2.5px; z-index:15; opacity:0; }
+  #pill { position:absolute; left:50%; top:1310px; transform:translateX(-50%); padding:24px 50px; border-radius:60px; background:#F2F2F0; color:#0B0B0B; font:600 40px Inter; white-space:nowrap; z-index:15; opacity:0; }
+  #gratis { top:1420px; font:500 30px Inter; color:#9a9a9a; z-index:15; opacity:0; }
+  #flash { position:absolute; inset:0; background:#E05A68; opacity:0; z-index:7; mix-blend-mode:screen; }
+</style></head>
+<body><div id="stage">
+  <div class="mancha" id="m1"></div><div class="mancha" id="m2"></div>
+  <canvas id="lienzo" width="1080" height="1920"></canvas>
+  <div id="flash"></div><div id="grano"></div>
+  <div class="tit" id="t1"><div class="ceja">Tu agenda, de verdad</div><div class="gr">Tu día,<br><em style="color:#24B6A9">en bloques.</em></div></div>
+  <div class="tit" id="t2"><div class="ceja" style="color:#E05A68">17:00 · nueva</div><div class="gr">Y llega un<br><em style="color:#E05A68">imprevisto.</em></div></div>
+  <div class="tit" id="t3"><div class="ceja" style="color:#F7C531">0 importantes borrados</div><div class="gr">Renna lo<br><em style="color:#F7C531">reordena.</em></div></div>
+  <div class="tit" id="t4"><div class="ceja">Widget en vivo</div><div class="gr">Y te avisa<br><em style="color:#24B6A9">a tiempo.</em></div></div>
+  <div id="marca"><span class="wordmark" id="wm" style="opacity:0">Renna<span class="punto">.</span></span></div>
+  <div class="centro" id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div class="centro" id="gratis">3 días gratis · para iPhone</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+window.listo = false;
+await document.fonts.load("700 60px Inter"); await document.fonts.load("500 40px Inter"); await document.fonts.load("700 60px 'Inter Display'");
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("lienzo"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+cam.position.set(0, 0.2, 19.5);
+const camRig = new THREE.Group(); camRig.add(cam); scene.add(camRig);
+const luz = new THREE.DirectionalLight(0xffffff, 1.6); luz.position.set(4, 6, 8); scene.add(luz);
+const lt = new THREE.PointLight(0x24B6A9, 60, 30); lt.position.set(-5, 2, 4); scene.add(lt);
+const lv = new THREE.PointLight(0x7B5CFF, 50, 30); lv.position.set(5, -3, 3); scene.add(lv);
+
+// ---- texturas de texto (canvas 2D) ----
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function etiqueta(titulo, horas, tag) {
+  const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 200; const c = cv.getContext("2d");
+  c.fillStyle = "#F5F5F5"; c.font = "700 64px Inter"; c.fillText(titulo, 46, 92);
+  c.fillStyle = "rgba(245,245,245,.72)"; c.font = "500 42px Inter"; c.fillText(horas, 46, 155);
+  if (tag) {
+    const [txt, bg, fg] = tag; c.font = "600 38px Inter"; const w = c.measureText(txt).width + 44;
+    c.fillStyle = bg; rr(c, 1024 - w - 40, 30, w, 62, 16); c.fill(); c.fillStyle = fg; c.fillText(txt, 1024 - w - 18, 74);
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// ---- bloques del día ----
+const BW = 4.6, BH = 0.9, BD = 0.55, GAP = 1.08;
+const geo = new RoundedBoxGeometry(BW, BH, BD, 5, 0.16);
+const dia = new THREE.Group(); scene.add(dia);
+function bloque(color, titulo, h1, h2, tag) {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.18 }));
+  g.add(m);
+  const plano = new THREE.Mesh(new THREE.PlaneGeometry(BW * 0.96, BW * 0.96 * 200 / 1024), new THREE.MeshBasicMaterial({ map: etiqueta(titulo, h1), transparent: true }));
+  plano.position.z = BD / 2 + 0.005; g.add(plano);
+  g.userData = { plano, a: plano.material.map, b: h2 ? etiqueta(titulo, h2, tag) : null };
+  dia.add(g); return g;
+}
+const B = {
+  trabajo: bloque(0x2D6F9A, "Trabajo", "09:00 – 13:00"),
+  comida:  bloque(0xB9742A, "Comida", "14:00 – 15:00"),
+  gym:     bloque(0x5E8A2E, "Gimnasio", "17:00 – 18:00", "18:15 – 19:00", ["Acortado", "rgba(255,170,60,.28)", "#FFC37A"]),
+  estudio: bloque(0x7B3FB0, "Estudio · tema 4", "18:15 – 19:45", "19:15 – 20:45", ["Movido", "rgba(120,160,255,.28)", "#B9CCFF"]),
+  cena:    bloque(0xB9742A, "Cena con amigos", "21:30 – 22:30"),
+  reunion: bloque(0xC63E4C, "Reunión con el cliente", "17:00 – 18:00", "17:00 – 18:00", ["Nuevo", "rgba(255,210,70,.3)", "#FFE08A"]),
+};
+const orden1 = ["trabajo", "comida", "gym", "estudio", "cena"];
+const orden2 = ["trabajo", "comida", "reunion", "gym", "estudio", "cena"];
+const yDe = (i, n) => ((n - 1) / 2 - i) * GAP;
+dia.rotation.set(-0.18, 0.42, 0.04);
+dia.position.y = -1.9;
+orden1.forEach((k, i) => { B[k].position.set(0, yDe(i, 5) + 9, 0); });
+B.reunion.position.set(0.3, 12, 0); B.reunion.rotation.set(0.4, -0.3, 0.5);
+
+// ---- iPhone 3D con la pantalla de bloqueo ----
+function pantallaBloqueo(cuenta) {
+  const cv = document.createElement("canvas"); cv.width = 860; cv.height = 1860; const c = cv.getContext("2d");
+  rr(c, 0, 0, 860, 1860, 120); c.clip();
+  const g = c.createLinearGradient(0, 0, 0, 1860); g.addColorStop(0, "#5A1FE4"); g.addColorStop(0.4, "#5C7FE6"); g.addColorStop(0.7, "#3F5BB5"); g.addColorStop(1, "#1E2A78");
+  c.fillStyle = g; c.fillRect(0, 0, 860, 1860);
+  c.fillStyle = "#000"; rr(c, 300, 36, 260, 76, 38); c.fill(); c.fillStyle = "#24B6A9"; c.beginPath(); c.arc(340, 74, 13, 0, 7); c.fill();
+  c.fillStyle = "rgba(230,236,255,.92)"; c.font = "600 48px Inter"; c.textAlign = "center"; c.fillText("Mié 9 dic", 430, 220);
+  c.save(); c.translate(430, 260); c.scale(0.62, 1.5); c.fillStyle = "rgba(190,215,255,.8)"; c.font = "600 440px 'Inter Display'"; c.textBaseline = "top"; c.fillText("16:41", 0, 0); c.restore();
+  c.fillStyle = "#0F5B4D"; rr(c, 36, 1060, 788, 300, 60); c.fill(); c.strokeStyle = "rgba(120,255,220,.25)"; c.lineWidth = 2; c.stroke();
+  c.textAlign = "left"; c.fillStyle = "#24B6A9"; c.beginPath(); c.arc(86, 1118, 9, 0, 7); c.fill();
+  c.fillStyle = "#D5D5D5"; c.font = "500 30px Inter"; c.fillText("Sal a las 16:45   Sal en " + cuenta, 108, 1128);
+  c.fillStyle = "#fff"; c.font = "700 56px Inter"; c.fillText("→ Café Aurora", 76, 1210);
+  c.fillStyle = "#C4C4C4"; c.font = "400 32px Inter"; c.fillText("Llegas a las 16:55", 76, 1262);
+  c.fillStyle = "#D0D0D0"; c.font = "500 28px Inter"; c.fillText("Después · 17:00 reunión con el cliente", 76, 1322);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const cuentas = ["3:54", "3:53", "3:52", "3:51", "3:50"].map(pantallaBloqueo);
+const movil = new THREE.Group(); scene.add(movil);
+const cuerpo = new THREE.Mesh(new RoundedBoxGeometry(2.5, 5.2, 0.26, 8, 0.36), new THREE.MeshPhysicalMaterial({ color: 0x2a2a2c, metalness: 0.85, roughness: 0.28, clearcoat: 1 }));
+movil.add(cuerpo);
+const vidrio = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3 * 1860 / 860), new THREE.MeshBasicMaterial({ map: cuentas[0], transparent: true }));
+vidrio.position.z = 0.135; movil.add(vidrio);
+movil.position.set(0, -12, 0); movil.rotation.set(0.5, -0.8, 0.2);
+
+// ---- marca 3D: anillos, centro y punto teal ----
+const marca = new THREE.Group(); scene.add(marca);
+const blanco = new THREE.MeshPhysicalMaterial({ color: 0xF5F5F5, metalness: 0.2, roughness: 0.2, clearcoat: 1 });
+const a2 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.13, 32, 128), blanco); marca.add(a2);
+const a1 = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.13, 32, 128), blanco); marca.add(a1);
+const cc = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 48), blanco); marca.add(cc);
+const pt = new THREE.Mesh(new THREE.SphereGeometry(0.28, 48, 48), new THREE.MeshPhysicalMaterial({ color: 0x24B6A9, roughness: 0.25, clearcoat: 1, emissive: 0x0b4d47 }));
+pt.position.set(0.705, 0.705, 0.1); marca.add(pt);
+marca.position.set(0, 0.45, 0); marca.scale.setScalar(0.001);
+
+// ---------- línea de tiempo ----------
+CustomEase.create("suave", "0.22,1,0.36,1");
+const base = { y: -1.9 };
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+const $ = (s) => document.querySelector(s);
+const entra = (sel, at) => TL.fromTo($(sel).querySelectorAll(".ceja, .gr"), { y: 50, opacity: 0, filter: "blur(18px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, stagger: 0.08 }, at);
+const sale = (sel, at) => TL.to($(sel).querySelectorAll(".ceja, .gr"), { y: -40, opacity: 0, filter: "blur(14px)", duration: 0.4, stagger: 0.04, ease: "power2.in" }, at);
+gsap.set(".tit .ceja, .tit .gr", { opacity: 0 });
+
+// 1 · los bloques caen y forman el día
+TL.to("#m1", { opacity: 0.28, duration: 1.2 }, 0).to("#m2", { opacity: 0.18, duration: 1.2 }, 0.2);
+entra("#t1", 0.2);
+orden1.forEach((k, i) => {
+  TL.to(B[k].position, { y: yDe(i, 5), duration: 0.75, ease: "bounce.out" }, 0.3 + i * 0.16)
+    .fromTo(B[k].rotation, { z: (i % 2 ? 0.25 : -0.25) }, { z: 0, duration: 0.8, ease: "back.out(2)" }, 0.3 + i * 0.16);
+});
+TL.to(dia.rotation, { y: 0.15, x: -0.1, duration: 2.6, ease: "sine.inOut" }, 0.4)
+  .to(camRig.position, { z: -1.0, duration: 2.8, ease: "sine.inOut" }, 0.2);
+
+// 2 · cae la reunión y lo revienta todo
+sale("#t1", 2.75);
+entra("#t2", 3.05);
+TL.to("#m1", { backgroundColor: "#E05A68", opacity: 0.3, duration: 0.6 }, 2.8)
+  .to(B.reunion.position, { y: yDe(2, 5) + 0.2, x: 0.2, duration: 0.42, ease: "power3.in" }, 2.85)
+  .to(B.reunion.rotation, { x: 0.1, y: 0.1, z: -0.15, duration: 0.42, ease: "power2.in" }, 2.85)
+  .to("#flash", { opacity: 0.35, duration: 0.05 }, 3.27).to("#flash", { opacity: 0, duration: 0.5 }, 3.32)
+  .to(camRig.position, { x: 0.12, duration: 0.04, repeat: 7, yoyo: true, ease: "none" }, 3.27);
+const rnd = renna.rng(11);
+orden1.forEach((k, i) => {
+  const dx = (rnd() - 0.5) * 5.2, dy = (rnd() - 0.5) * 3.2 + (i < 2 ? 1.2 : -0.6), dz = (rnd() - 0.2) * 3;
+  TL.to(B[k].position, { x: "+=" + dx, y: "+=" + dy, z: "+=" + dz, duration: 1.4, ease: "power3.out" }, 3.27)
+    .to(B[k].rotation, { x: (rnd() - 0.5) * 2.2, y: (rnd() - 0.5) * 2.5, z: (rnd() - 0.5) * 1.8, duration: 1.6, ease: "power2.out" }, 3.27);
+});
+TL.to(B.reunion.position, { y: "+=0.5", z: 1.2, duration: 1.2, ease: "power2.out" }, 3.27)
+  .to(B.reunion.rotation, { x: -0.25, y: 0.35, z: 0.1, duration: 1.2 }, 3.27)
+  .to(dia.rotation, { y: 0.5, duration: 2.2, ease: "sine.inOut" }, 3.3);
+
+// 3 · renna lo vuelve a montar (nuevo orden, horas nuevas)
+sale("#t2", 5.6);
+entra("#t3", 5.9);
+TL.to("#m1", { backgroundColor: "#F7C531", opacity: 0.2, duration: 0.8 }, 5.7);
+orden2.forEach((k, i) => {
+  TL.to(B[k].position, { x: 0, y: yDe(i, 6), z: 0, duration: 1.0, ease: "power4.inOut" }, 5.75 + i * 0.07)
+    .to(B[k].rotation, { x: 0, y: 0, z: 0, duration: 1.0, ease: "power4.inOut" }, 5.75 + i * 0.07);
+});
+TL.to(B.gym.scale, { x: 0.82, duration: 0.5, ease: "back.out(2)" }, 6.9)
+  .to(dia.rotation, { y: -0.35, x: -0.16, duration: 2.6, ease: "sine.inOut" }, 6.0)
+  .to(camRig.position, { z: -0.4, duration: 2.4, ease: "sine.inOut" }, 6.0);
+TL.to(base, { y: -2.45, duration: 1.2, ease: "power2.inOut" }, 5.75);
+const cambio = { v: 0 }; TL.to(cambio, { v: 1, duration: 0.01 }, 7.0);  // a partir de aquí, etiquetas con la hora nueva
+
+// 4 · el día entra en el móvil y aparece el widget en vivo
+sale("#t3", 8.9);
+entra("#t4", 9.2);
+TL.to("#m1", { backgroundColor: "#6B4CF4", opacity: 0.3, duration: 0.8 }, 9.0);
+orden2.forEach((k, i) => {
+  TL.to(B[k].position, { x: 0, y: 0.6, z: 0.4, duration: 0.6, ease: "power3.in" }, 8.9 + i * 0.05)
+    .to(B[k].scale, { x: 0.02, y: 0.02, z: 0.02, duration: 0.6, ease: "power3.in" }, 8.9 + i * 0.05);
+});
+TL.to(dia.scale, { x: 0.0001, y: 0.0001, z: 0.0001, duration: 0.01 }, 9.8)
+  .to(movil.position, { y: -1.75, duration: 1.1, ease: "power3.out" }, 9.3)
+  .to(movil.rotation, { x: 0.1, y: 0.35, z: -0.05, duration: 1.4 }, 9.3)
+  .to(movil.rotation, { y: -0.3, x: 0.06, duration: 2.4, ease: "sine.inOut" }, 10.4)
+  .to(camRig.position, { z: -3.0, duration: 3, ease: "sine.inOut" }, 9.0);
+const tick = { v: 0 }; TL.to(tick, { v: 4, duration: 3.2, ease: "none" }, 9.6);
+
+// cierre: el móvil se va, la marca 3D se monta
+sale("#t4", 12.0);
+TL.to(movil.position, { y: -12, duration: 0.8, ease: "power3.in" }, 12.0)
+  .to(movil.rotation, { x: 0.8, duration: 0.8, ease: "power3.in" }, 12.0)
+  .to("#m1", { backgroundColor: "#24B6A9", opacity: 0.25, duration: 0.8 }, 12.1)
+  .to(marca.scale, { x: 0.78, y: 0.78, z: 0.78, duration: 0.9, ease: "back.out(1.6)" }, 12.45)
+  .fromTo(a2.rotation, { x: 1.4, y: 0.6 }, { x: 0, y: 0, duration: 1.4, ease: "power3.out" }, 12.45)
+  .fromTo(a1.rotation, { x: -1.2, y: -1.0 }, { x: 0, y: 0, duration: 1.4, ease: "power3.out" }, 12.55)
+  .fromTo(pt.position, { x: 3, y: 3, z: 2 }, { x: 0.705, y: 0.705, z: 0.1, duration: 0.9, ease: "back.out(1.8)" }, 13.0)
+  .fromTo(marca.rotation, { y: -0.8 }, { y: 0.18, duration: 3.6, ease: "power2.out" }, 12.45)
+  .to("#wm", { opacity: 1, duration: 0.01 }, 13.2);
+const sp = new SplitText("#wm", { type: "chars" });
+TL.from(sp.chars, { y: 110, opacity: 0, filter: "blur(16px)", duration: 0.7, stagger: 0.05 }, 13.2)
+  .fromTo("#lema", { opacity: 0, y: 30, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6 }, 13.75)
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, 14.1)
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 14.35)
+  .to({}, { duration: 1.6 }, 14.8);
+
+// ---------- render determinista ----------
+window.renderAt = (t) => {
+  for (const k in B) { const u = B[k].userData; if (u.b) u.plano.material.map = cambio.v > 0.5 ? u.b : u.a; }
+  vidrio.material.map = cuentas[Math.min(4, Math.floor(tick.v))];
+  // pequeño flote continuo (depende solo de t)
+  dia.position.y = base.y + Math.sin(t * 1.3) * 0.06;
+  marca.position.y = 0.45 + Math.sin(t * 1.6) * 0.05;
+  cam.lookAt(0, -0.9, 0);
+  renderer.render(scene, cam);
+};
+window.renderAt(0);
+window.listo = true;
+</script>
+</body></html>
