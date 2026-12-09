@@ -99,3 +99,16 @@ Lo corrijo yo mismo en `escena.html`.
 
 Corregido y vuelto a mirar (4 hojas + fotogramas sueltos): carrusel con las 5 cenas nítidas en todos los fotogramas muestreados (latigazo blur 0,07+0,11, enfoque de la activa 0,2 s); chip «Fuego medio» neutro con llama amarilla, el vídeo queda con un único acento (amarillo) más el teal de la marca en el cierre.
 Valoración: gancho claro y propio en el primer segundo («¿Qué ceno hoy?» palabra a palabra con marcador), historia que se entiende sin sonido (menú → semana → compra → paso a paso → «La cena, resuelta.»), interfaz protagonista con cámara viva y transiciones que se convierten unas en otras, clímax quieto en el silencio y cierre idéntico a modelo-pro. A la altura del nivel mínimo. Puntos débiles menores: mitad inferior de la pantalla del menú vacía (fiel a la app); 8,0 s el modo cocina se ve un instante sin el título del paso antes de que se escriba.
+
+## 2026-12-09 · sonido: efectos añadidos
+
+`window.SFX` (anim/sfx) tras `window.DUR`, cosido a los tiempos de la línea de tiempo, sin tocar la animación (24 efectos, ≤ 2 por segundo salvo el gancho, volúmenes 0,3-0,85; repetitivos más bajos):
+- Gancho: whoosh_corto en «¿Qué» 0,00 · «ceno» 0,51 · «hoy?» 1,02; glitch 0,3 en el temblor 1,14; whoosh 0,8 en el latigazo del titular / entrada del móvil 1,94.
+- Menú: clic 0,85 en la pulsación del botón 3,00.
+- Carrusel: pop por cena 3,47 · 4,06 · 4,57 · 5,04 · 5,57 (0,45-0,55); whoosh 0,55 en el apilado 5,83.
+- Compra: tecla 0,35 al arrancar el contador 6,22; check 0,5 en 6,59 y 7,10.
+- Modo cocina: whoosh 0,75 en el latigazo compra→móvil 7,47; tecleo 0,3 en el paso escrito 8,13; pop_agudo en los chips 8,64; toque 0,8 en ▶ 9,15; tick en 07:59 9,64.
+- Clímax: riser 0,3 8,62→10,12, whoosh_corto en la salida del móvil 9,82, impacto 0,75 en «La cena,» 10,12 (el silencio 10,74-11,30 queda limpio).
+- Marca: swoosh_sale 11,42 (el marcador se hace punto), brillo 11,78 (punto teal / «Renna»), pop en «Ya en el App Store» 12,70.
+- En los pasos del carril no hay whoosh aparte del pop (habría 4 efectos/s).
+Render final `publicar`: 15,3 s vídeo y audio, 60 fps, 14,9 MB; volumedetect media −17,8 dB, máximo −1,6 dB (no satura). Estado: publicable, en calendario.csv.
