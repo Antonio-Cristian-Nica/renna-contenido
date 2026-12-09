@@ -69,3 +69,17 @@ Desviaciones conscientes:
 Dudas para montaje y encargado:
 - Entre 14,0 y 14,1 el escudo-proxy arranca despacio (ease `latigo`). Si se nota parado, se puede adelantar 0,1 s.
 - El cursor es un círculo semitransparente con borde y sombra: sobre el knob blanco se distingue, pero es discreto.
+
+## 2026-12-09 · montaje
+
+Respuesta a las notas de la jefa (película revisada hoja a hoja y fotogramas sueltos en 6,30 / 6,40 / 11,45 / 11,80 / 14,00-14,20):
+- **Cámara que acerca lo que importa.** Nuevo ayudante `cam()`/`camT()` que encuadra un punto de la pantalla a una escala dada (en los planos con titular, el borde superior del móvil se queda fijo en y≈600, bajo el texto, así nunca se pisan).
+  - Notificaciones (B4-B6): móvil a ×1,5 → ×1,64, centrado en la pila; títulos ≈ 36 px y cuerpo ≈ 34 px en lienzo. Golpe de cámara (#cam ×1,014) en cada notificación que cae.
+  - Enfoque: latigazo a plano medio (×1,3) en B6; en B7 la cámara entra en la tarjeta del interruptor (×1,95 → ×2,03). «Modo automático», «Apagado/Encendido» y «Las redes campan a sus anchas.» se leen sin esfuerzo.
+  - Horario: en B8 scroll + cámara a los chips (×1,9) que va siguiendo de L a V hasta B10,5; en B11-0,3 latigazo con desenfoque a Desde/Hasta (×2,12) para que el rodillo 19:00/21:00 caiga en B11 a pantalla grande.
+  - Clímax: inicio a ×1,38; con el zoom de iOS la cámara se mete a ×1,55 → ×1,63 en la pantalla de enfoque. El bloque escudo/«Ahora toca»/«Estudio · tema 4»/«Hasta las 21:00» sube 110 px dentro de la pantalla para quedar en y≈800-1250 (zona segura).
+- **«Hasta que / lo automatizas.»**: ya no hay beats parados: B6 latigazo, B6,5 titular, B6,5-B7 deriva lateral, B7 empuje a la tarjeta + llega el cursor, clic en el golpe 6,36 (knob + onda + empujón de cámara ×1,035 + brillo), deriva suave hasta B8.
+- **Cursor**: círculo de toque blanco de 54 px con anillo oscuro y halo morado; al pulsar se hunde (0,78) y suelta una onda morada (`.curO`) que se abre ×2,8. Igual en el toque a Lumo (B14).
+- **Vuelo escudo → punto**: arranca seco (ease `disparo` 0.3,0.75,0.2,1, 0,3 s) desde B17-0,3 y aterriza justo en B17 con las letras, con pulso ×1,45 del punto al aterrizar. El titular «Las redes, fuera hasta las 21:00.» se queda hasta que el escudo despega (≈1,2 s legible entero); palabras con stagger 0,045. Golpe de cámara al entrar el titular en 12,82.
+- Salida de «Tus 3 apps» más corta (0,22 s) para que no se pise con el móvil que vuelve.
+- Duración 17,62 s sin cambios; todos los eventos siguen en beats/golpes de money_trees.

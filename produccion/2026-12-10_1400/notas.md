@@ -66,3 +66,15 @@ Pieza: «¿Qué ceno hoy?» · formato 8 (Comidas y cocina) · langease.mp3 desd
 - Hueco vacío en la pantalla del menú bajo la tarjeta y entre el consejo y el temporizador en modo cocina (fiel a la app, pero se podría subir el temporizador).
 - El anillo del temporizador solo baja un 6 % (como pide el guion): casi imperceptible; valorar exagerarlo.
 - La salida del móvil en la escena 5 (B20−0,25) termina a 10,13, rozando la entrada de «La cena,» en B20.
+
+## 2026-12-09 · montaje
+
+Beats comprobados contra `musica.json` (langease − 16,51): el array `BEATS` coincide. Cambios en `escena.html` tras las notas de la jefa:
+- **Carrusel de cenas protagonista:** tarjetas de 560×300 a **760×420** (radio 44, sombra de modelo-pro), centradas en **y 690-1110** y x 160-920; plato en Inter Display 64 px, meta 32 px, chip de día 30 px; paso del carril 720 px (las vecinas asoman ~130 px desenfocadas); puntos en y 1170. La deriva de cámara (rotZ −1,5°→0, scale 1,03) pasa a un envoltorio `#carrilCam`: antes la escala del carril amplificaba su traslación y la última tarjeta quedaba descentrada ~90 px a la derecha.
+- **Una cena por beat entero:** Lun b7 · Mar b8 · Mié b9 · Jue b10 · **Vie b11** (antes b10+0,25). En b12−0,25 las otras cuatro vuelan a apilarse detrás de «Salmón al horno», que no se mueve y se lee quieta ~0,4 s, con su pulso; después la pila se funde en la compra.
+- **Compra desplazada un beat:** titular, filas y contador en b12; checks en **b13 y b14** (Calabaza, Pasta corta). Quedan 3 filas sin marcar, sigue siendo una lista real. La salida (b15−0,15) no cambia.
+- **Temporizador vivo:** en pausa el anillo está vacío; en b18 (▶→❚❚) se carga entero en 0,4 s, **late con brillo amarillo (drop-shadow 16 px, escala 1,22) en b18 y b19** y después se vacía de forma continua (~16 %). Sólo cambia a 07:59 en b19: se quitan 07:58 y 07:57, que caían fuera de beat. El push-in dura 0,62 s.
+- **Salida del móvil sin pisar «La cena,»:** latigazo hacia abajo de 9,82 a 10,10 (blur 24) y «La cena,» entra limpia en b20 (10,12).
+- **Paso del móvil a «Lun»:** el móvil sale más rápido (0,36 s, blur 26) y la tarjeta nace en b7−0,08, así no se ve texto encima de texto.
+- **Legibilidad:** ningún texto por debajo de 22 px en el lienzo. Compra: «Para 5 cenas…» 26 px y cantidades 28 px. Móvil: ceja, meta del Menú con IA, pie, «Paso 3 de 5», cabecera del modo cocina y «Paso 3 · en marcha» suben a 22 px.
+- Revisado con `pelicula` (4 hojas) y fotogramas a tamaño completo en 3,5 · 3,75 · 4,5 · 5,75 · 6,0 · 6,25 · 6,75 · 9,25 · 9,75 · 10,0 · 10,5. Duración 15,3 s y zona segura sin cambios. Pendiente leve: el fundido de la pila a la compra (6,1-6,4) se ve algo turbio un instante. Es intencionado (la semana se convierte en la compra), pero acabado puede afinarlo.

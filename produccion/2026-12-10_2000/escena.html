@@ -89,14 +89,18 @@
   #zoom { position:absolute; z-index:40; border-radius:24px; background:linear-gradient(160deg,#2F2F33,#1B1B1D); opacity:0; display:grid; place-items:center; }
   #fs { z-index:45; opacity:0; background:#050505; text-align:center; }
   #fs .glow { position:absolute; left:-40px; top:-200px; width:600px; height:600px; border-radius:50%; background:#AC58E2; filter:blur(130px); opacity:.30; }
-  #fsEsc { position:absolute; left:198px; top:300px; width:120px; height:120px; filter:drop-shadow(0 0 30px rgba(172,88,226,.65)); }
-  #fs .a { position:absolute; left:0; right:0; top:470px; font:500 26px Inter; color:#8A8A8A; }
-  #fs .b { position:absolute; left:0; right:0; top:512px; font:700 46px "Inter Display"; letter-spacing:-.8px; color:#F5F5F5; }
-  #fs .c { position:absolute; left:0; right:0; top:578px; font:500 24px Inter; color:#8A8A8A; }
+  #fsEsc { position:absolute; left:198px; top:190px; width:120px; height:120px; filter:drop-shadow(0 0 30px rgba(172,88,226,.65)); }
+  #fs .a { position:absolute; left:0; right:0; top:360px; font:500 26px Inter; color:#8A8A8A; }
+  #fs .b { position:absolute; left:0; right:0; top:402px; font:700 46px "Inter Display"; letter-spacing:-.8px; color:#F5F5F5; }
+  #fs .c { position:absolute; left:0; right:0; top:468px; font:500 24px Inter; color:#8A8A8A; }
   #fs .btn { position:absolute; left:60px; right:60px; bottom:120px; }
 
-  #cur { position:absolute; left:0; top:0; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:rgba(255,255,255,.72); z-index:70; opacity:0;
-         border:2px solid rgba(255,255,255,.95); box-shadow:0 8px 22px rgba(0,0,0,.7), 0 0 0 3px rgba(0,0,0,.35); }
+  /* círculo de toque: dedo blanco con anillo y onda morada al pulsar (se lee bien sobre oscuro y sobre el knob blanco) */
+  #cur { position:absolute; left:0; top:0; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; z-index:70; opacity:0;
+         background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.95) 0 38%, rgba(255,255,255,.55) 39% 62%, rgba(255,255,255,0) 63%);
+         border:3px solid rgba(255,255,255,.95); box-shadow:0 0 0 4px rgba(10,10,10,.55), 0 0 26px 6px rgba(172,88,226,.55), 0 10px 26px rgba(0,0,0,.6); }
+  .curO { position:absolute; left:0; top:0; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; z-index:69; opacity:0;
+          border:4px solid #C68CEF; box-shadow:0 0 18px rgba(172,88,226,.7); }
   #tapa { position:absolute; left:0; right:0; top:0; height:104px; z-index:5; background:linear-gradient(#0B0B0B 70%, rgba(11,11,11,0)); }
 
   /* 5 · apps bajo llave */
@@ -224,7 +228,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
     <div class="a">Ahora toca:</div><div class="b">Estudio · tema 4</div><div class="c">Hasta las 21:00</div>
     <div class="btn oscuro">Volver</div>
   </div>
-  <div id="cur"></div>
+  <div class="curO" id="curO1"></div><div class="curO" id="curO2"></div><div id="cur"></div>
 `);
 [["#g1", "lumo"], ["#g2", "charla"], ["#g3", "pikko"]].forEach(([s, k]) => $(s).innerHTML = gl(k, 84));
 
@@ -232,6 +236,15 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
 const PR = $("#movil .pantalla").getBoundingClientRect();
 const loc = (s) => { const r = $(s).getBoundingClientRect(); return { x: r.left - PR.left + r.width / 2, y: r.top - PR.top + r.height / 2, w: r.width, h: r.height, l: r.left - PR.left, t: r.top - PR.top }; };
 const SW = loc("#sw1"), LU = loc("#h0 .ap");
+const CM = loc("#cModo"), DL = loc("#d0"), DV = loc("#d4"), DD = loc("#d6"), HR = loc(".horas2"), FB = loc("#fs .b"), FE = loc("#fsEsc");
+const SCR = 420;   // scroll de la escena 4
+// cámara: encuadra el punto (px,py) de la pantalla, a escala s, en el punto (cx,cy) del lienzo
+// (#movil: left 270, top 430, 540 de ancho, origen 50% 0%; la pantalla está 12 px dentro del marco)
+const cam = (px, py, s, cx = 540, cy = 900, ex = {}) => Object.assign({ scale: s, x: +(cx - 540 - (px + 12 - 270) * s).toFixed(1), y: +(cy - 430 - (py + 12) * s).toFixed(1) }, ex);
+// plano bajo titular: el borde de arriba del móvil se queda en y=top (el origen es 50% 0%, así que escalar no lo mueve)
+const camT = (px, s, top = 600, dx = 0) => ({ scale: s, x: +(dx - (px + 12 - 270) * s).toFixed(1), y: top - 430 });
+const FBY = (FE.t + FB.y + 60) / 2;   // centro del bloque escudo + «Ahora toca / Estudio / Hasta las 21:00»
+const HM = cam(258, 330, 1.38, 540, 870), F0 = camT(258, 1.55, 610), F1 = camT(258, 1.63, 596);
 // titulares: que quepan en 880 px
 $$(".tit").forEach((el) => { el.style.whiteSpace = "nowrap"; el.innerHTML = `<span style="display:inline-block">${el.innerHTML}</span>`; const sp0 = el.firstChild;
   let f = parseFloat(getComputedStyle(el).fontSize); while (sp0.getBoundingClientRect().width > 880 && f > 60) { f -= 2; el.style.fontSize = f + "px"; } el.innerHTML = sp0.innerHTML; });
@@ -271,10 +284,12 @@ TL.to("#rlT", { text: "20:47", duration: 0.01, ease: "none" }, B(3))
   .to("#m1", { opacity: 0.3, duration: 0.4 }, B(3));
 
 // ── 2 · el móvil entra y las notificaciones se amontonan ──
-TL.fromTo("#movil", { opacity: 1, y: 1300, rotationY: -22, rotationX: 10, scale: 1.12, filter: "blur(26px)" },
-                    { opacity: 1, y: 0, rotationY: -8, rotationX: 4, filter: "blur(0px)", duration: 0.55, ease: "latigo", immediateRender: false }, B(4) - 0.55)
+// montaje: cámara cerca de las notificaciones (texto ≈ 36 px en lienzo), y sigue empujando mientras se amontonan
+const N0 = cam(258, 430, 1.5, 540, 880), N1 = cam(258, 470, 1.64, 540, 880);
+TL.fromTo("#movil", { opacity: 1, x: N0.x, y: N0.y + 1300, rotationY: -22, rotationX: 10, scale: 1.4, filter: "blur(26px)" },
+                    Object.assign({}, N0, { opacity: 1, rotationY: -6, rotationX: 4, filter: "blur(0px)", duration: 0.55, ease: "latigo", immediateRender: false }), B(4) - 0.55)
   .set("#lsReloj", { opacity: 0 }, 0)
-  .to("#movil", { scale: 1.19, rotationY: -4, duration: B(6) - B(4), ease: "sine.inOut" }, B(4));
+  .to("#movil", Object.assign({}, N1, { rotationY: -2, rotationX: 2, duration: B(6) - B(4) - 0.1, ease: "sine.inOut" }), B(4));
 // el reloj gigante vuela y se convierte en el reloj de la pantalla de bloqueo
 TL.seek(B(4) + 0.02); const lr = $("#lsReloj").getBoundingClientRect();
 TL.seek(B(3.5) - 0.05); const gr = $("#rlT").getBoundingClientRect(), gg = $("#relojG").getBoundingClientRect();
@@ -295,19 +310,30 @@ T.forEach((t, k) => {
     TL.to("#n" + j, { y: SL[s], opacity: OP[s], filter: `blur(${BL[s]}px)`, duration: 0.4 }, t);
   }
 });
+// montaje: cada notificación que cae da un pequeño golpe de cámara en su beat
+T.forEach((t, k) => TL.fromTo("#cam", { scale: 1 }, { scale: 1.014, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t + 0.05));
 TL.fromTo("#mas", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, B(5.5));
 
 // ── 3 · latigazo a Enfoque y el interruptor ──
+// montaje: latigazo a un plano medio de Enfoque (se lee «Enfoque» y la tarjeta), en B7 la cámara se mete en la tarjeta
+// del interruptor (×1,95), el clic cae en el golpe 6,36 con onda y empujón, y la cámara sigue respirando hasta B8.
+const E0 = camT(258, 1.3, 610), E1 = camT(CM.x + 6, 1.95, 600, -12), E2 = camT(CM.x + 14, 2.03, 592, -12);
 TL.to("#lock", { x: -700, filter: "blur(30px)", duration: 0.35, ease: "latigo" }, B(6) - 0.1)
-  .to("#movil", { rotationY: 10, y: 190, scale: 0.98, duration: 0.45, ease: "latigo" }, B(6) - 0.1)
+  .to("#movil", Object.assign({}, E0, { rotationY: 6, rotationX: 3, duration: 0.42, ease: "latigo" }), B(6) - 0.1)
+  .fromTo("#movil", { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(6) - 0.1)
   .set("#enf", { opacity: 1 }, B(6) - 0.1)
   .fromTo("#enf", { x: 700, filter: "blur(30px)" }, { x: 0, filter: "blur(0px)", duration: 0.4, ease: "latigo", immediateRender: false }, B(6) - 0.1)
   .set("#lock", { opacity: 0 }, B(6) + 0.3)
   .to("#movil .barra-estado .h", { text: "20:48", duration: 0.01 }, B(6))
-  .to("#movil", { rotationY: -6, duration: 1.6, ease: "sine.inOut" }, B(6) + 0.35);
+  .to("#movil", { rotationY: -3, x: E0.x - 14, duration: B(7) - B(6) - 0.32, ease: "sine.inOut" }, B(6) + 0.32)
+  .to("#movil", Object.assign({}, E1, { rotationY: -2, rotationX: 2, duration: 0.42, ease: "power3.inOut" }), B(7) - 0.06)
+  .to("#movil", Object.assign({}, E2, { rotationY: 2, rotationX: 1, duration: B(8) - B(7.5) - 0.2, ease: "sine.inOut" }), B(7.5) + 0.1);
 entraT("#t1", B(6.5));
-TL.fromTo("#cur", { opacity: 0, x: SW.x + 150, y: SW.y + 360 }, { opacity: 1, x: SW.x + 16, y: SW.y + 14, duration: 0.4, ease: "power3.out", immediateRender: false }, B(7))
-  .to("#cur", { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1 }, B(7.5) - 0.06)
+TL.fromTo("#cur", { opacity: 0, x: SW.x + 120, y: SW.y + 240, scale: 1.3 }, { opacity: 1, x: SW.x + 14, y: SW.y + 4, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, B(7) + 0.04)
+  .to("#cur", { scale: 0.78, duration: 0.07, ease: "power2.in" }, B(7.5) - 0.07)
+  .to("#cur", { scale: 1, duration: 0.25, ease: "back.out(3)" }, B(7.5))
+  .fromTo("#curO1", { opacity: 0.95, x: SW.x + 14, y: SW.y + 4, scale: 0.6 }, { opacity: 0, scale: 2.8, duration: 0.55, ease: "power2.out", immediateRender: false }, B(7.5))
+  .fromTo("#cam", { scale: 1 }, { scale: 1.035, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(7.5))
   .to("#k1", { x: 28, duration: 0.22, ease: "back.out(2)" }, B(7.5))
   .to("#sw1", { backgroundColor: "#AC58E2", duration: 0.2 }, B(7.5))
   .fromTo("#escW", { boxShadow: "0 0 0px 0px rgba(172,88,226,0)", backgroundColor: "rgba(172,88,226,0)" },
@@ -315,15 +341,21 @@ TL.fromTo("#cur", { opacity: 0, x: SW.x + 150, y: SW.y + 360 }, { opacity: 1, x:
   .to("#apag, #tx1", { opacity: 0, duration: 0.2 }, B(7.5))
   .to("#enc, #tx2", { opacity: 1, duration: 0.2 }, B(7.5) + 0.05)
   .to("#m1", { opacity: 0.4, duration: 0.15, yoyo: true, repeat: 1 }, B(7.5))
-  .to("#movil", { scale: 1.02, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, B(7.5))
-  .to("#cur", { opacity: 0, x: SW.x + 90, y: SW.y + 160, duration: 0.3 }, B(7.5) + 0.25);
+  .to("#cur", { opacity: 0, x: SW.x + 70, y: SW.y + 120, duration: 0.3 }, B(7.5) + 0.3);
 
 // ── 4 · el horario ──
+// montaje: la cámara se queda pegada a los chips (×2) y los sigue de L a V; en B11 baja a Desde/Hasta (×2,2) con latigazo
+const chipsY = DL.y - SCR;
+const RC = (DL.x + DD.x) / 2;
+const H0 = camT(RC - 36, 1.9, 600), H1 = camT(RC + 18, 1.97, 592), H2 = camT(HR.x, 2.12, 596);
 saleT("#t1", B(8) - 0.2);
 entraT("#t2", B(8));
-TL.to("#enfScroll", { y: -420, duration: 0.45 }, B(8))
-  .to("#movil", { scale: 1.25, y: 290, rotationX: 4, rotationY: -4, duration: 0.45 }, B(8))
-  .to("#movil", { y: 270, duration: 1.5, ease: "sine.inOut" }, B(8) + 0.45);
+TL.to("#enfScroll", { y: -SCR, duration: 0.45, ease: "power3.inOut" }, B(8) - 0.12)
+  .to("#movil", Object.assign({}, H0, { rotationX: 2, rotationY: -2, duration: 0.45, ease: "power3.inOut" }), B(8) - 0.12)
+  .fromTo("#movil", { filter: "blur(0px)" }, { filter: "blur(6px)", duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(8) - 0.12)
+  .to("#movil", Object.assign({}, H1, { rotationY: 2, duration: B(10.5) - B(8.5), ease: "sine.inOut" }), B(8.5) - 0.05)
+  .to("#movil", Object.assign({}, H2, { rotationY: 0, rotationX: 1, duration: 0.34, ease: "power3.inOut" }), B(11) - 0.3)
+  .fromTo("#movil", { filter: "blur(0px)" }, { filter: "blur(5px)", duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(11) - 0.3);
 [8.5, 9, 9.5, 10, 10.5].forEach((b, i) => {
   TL.to("#d" + i, { backgroundColor: "#AC58E2", color: "#FFFFFF", duration: 0.1 }, B(b))
     .fromTo("#d" + i, { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, B(b))
@@ -339,7 +371,7 @@ TL.to("#enfScroll", { y: -420, duration: 0.45 }, B(8))
 
 // ── 5 · apps fuera, bajo llave ──
 saleT("#t2", B(11.5));
-TL.to("#movil", { scale: 0.9, y: 250, filter: "blur(10px)", opacity: 0.2, duration: 0.45 }, B(11.5));
+TL.to("#movil", { scale: 0.9, x: 0, y: 250, rotationX: 4, rotationY: -4, filter: "blur(10px)", opacity: 0.2, duration: 0.45 }, B(11.5));
 entraT("#t3", B(12));
 const GP = [[250, -8], [540, 0], [830, 8]];
 ["#g1", "#g2", "#g3"].forEach((g, i) => {
@@ -356,17 +388,20 @@ TL.fromTo("#candado", { opacity: 0, scale: 0.3, filter: "blur(16px) drop-shadow(
   .fromTo("#fuera", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, immediateRender: false }, B(13) + 0.08);
 
 // ── 6 · clímax: al día siguiente intentas abrir una ──
-saleT("#t3", B(13.5) - 0.1);
+TL.to("#t3", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.22, ease: "power2.in" }, B(13.5) - 0.18);
 TL.to("#candado, #fuera", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.3, ease: "power2.in" }, B(13.5) - 0.1)
   .set("#enf", { opacity: 0 }, B(13.5) - 0.1)
   .set("#home", { opacity: 1 }, B(13.5) - 0.1)
   .to("#movil .barra-estado .h", { text: "19:02", duration: 0.01 }, B(13.5) - 0.1)
-  .to("#movil", { scale: 1.0, y: 200, rotationX: 2, rotationY: -6, filter: "blur(0px)", opacity: 1, duration: 0.5 }, B(13.5))
+  .to("#movil", Object.assign({}, HM, { rotationX: 2, rotationY: -5, filter: "blur(0px)", opacity: 1, duration: 0.5 }), B(13.5))
   .fromTo("#cejaV", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, B(13.5))
-  .fromTo("#cur", { opacity: 0, x: LU.x + 190, y: LU.y + 330, scale: 1 }, { opacity: 1, x: LU.x + 6, y: LU.y + 6, duration: 0.32, ease: "power3.out", immediateRender: false }, B(14) - 0.36)
-  .to("#cur", { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1 }, B(14) - 0.05)
+  .fromTo("#cur", { opacity: 0, x: LU.x + 170, y: LU.y + 260, scale: 1.3 }, { opacity: 1, x: LU.x + 6, y: LU.y + 6, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, B(14) - 0.38)
+  .to("#cur", { scale: 0.78, duration: 0.07, ease: "power2.in" }, B(14) - 0.07)
   .to("#h0 .ap", { scale: 0.9, duration: 0.07, yoyo: true, repeat: 1 }, B(14) - 0.05)
-  .to("#cur", { opacity: 0, duration: 0.15 }, B(14) + 0.1)
+  .fromTo("#curO2", { opacity: 0.95, x: LU.x + 6, y: LU.y + 6, scale: 0.6 }, { opacity: 0, scale: 2.6, duration: 0.45, ease: "power2.out", immediateRender: false }, B(14))
+  .to("#cur", { opacity: 0, scale: 1.1, duration: 0.15 }, B(14) + 0.06)
+  // montaje: la cámara entra con el zoom de iOS y se queda cerca del bloque «Ahora toca» (×1,6, texto ≥ 38 px en lienzo)
+  .to("#movil", Object.assign({}, F0, { rotationY: -2, rotationX: 1, duration: 0.42, ease: "power3.inOut" }), B(14) + 0.02)
   .set("#zoom", { opacity: 1 }, B(14) + 0.04)
   .to("#zoom", { left: 0, top: 0, width: 516, height: 1126, borderRadius: 76, duration: 0.3, ease: "power3.inOut" }, B(14) + 0.04)
   .to("#zoom svg", { opacity: 0, duration: 0.2 }, B(14) + 0.1)
@@ -379,27 +414,31 @@ TL.to("#candado, #fuera", { opacity: 0, scale: 0.85, filter: "blur(16px)", durat
   .from("#fs .a, #fs .b, #fs .c, #fs .btn", { opacity: 0, y: 14, duration: 0.3, stagger: 0.04 }, B(14.5) + 0.1);
 const st = new SplitText("#t4", { type: "words" });
 gsap.set("#t4", { opacity: 1 }); gsap.set(st.words, { opacity: 0 });
-TL.fromTo(st.words, { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, stagger: 0.06, immediateRender: false }, 12.82)
-  .to("#movil", { scale: 1.1, rotationY: 0, duration: B(16.75) - 12.82, ease: "sine.inOut" }, 12.82)
+TL.fromTo(st.words, { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, stagger: 0.045, immediateRender: false }, 12.82)
+  .fromTo("#cam", { scale: 1 }, { scale: 1.03, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 12.82)
+  .to("#movil", Object.assign({}, F1, { rotationY: 1, duration: B(17) - 0.3 - 12.82, ease: "sine.inOut" }), 12.82)
   .to("#m1", { opacity: 0.35, duration: 0.6 }, 12.82)
   .to("#fsEsc", { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1 }, B(16));
 
-// cierre: el escudo vuela al sitio del punto y se vuelve teal
-const tSal = B(16.75) - 0.2;
+// cierre: el escudo vuela al sitio del punto y se vuelve teal. Montaje: arranca seco (ease «disparo», 0,3 s) y aterriza en B17,
+// cuando entran las letras; el titular se queda hasta que el escudo despega.
+CustomEase.create("disparo", "0.3,0.75,0.2,1");
+const tSal = B(17) - 0.3;
 TL.seek(tSal - 0.02);
 const er = $("#fsEsc").getBoundingClientRect();
 TL.seek(0);
 const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
 const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
-TL.to(st.words, { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, stagger: 0.02, ease: "power2.in" }, tSal)
-  .to("#cejaV", { opacity: 0, filter: "blur(12px)", duration: 0.3 }, tSal)
+TL.to(st.words, { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.24, stagger: 0.015, ease: "power2.in" }, tSal + 0.02)
+  .to("#cejaV", { opacity: 0, filter: "blur(12px)", duration: 0.24 }, tSal + 0.02)
   .set("#fsEsc", { opacity: 0 }, tSal)
   .fromTo("#prox", { opacity: 1, x: er.left, y: er.top, width: er.width, height: er.height, filter: "blur(0px)" },
-                   { x: dotX, y: dotY, width: 34, height: 34, duration: 0.55, ease: "latigo", immediateRender: false }, tSal)
-  .to("#prox", { filter: "blur(6px)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, tSal + 0.02)
-  .to("#prox svg", { opacity: 0, duration: 0.2 }, tSal + 0.22)
-  .to("#prox .dot", { opacity: 1, duration: 0.2 }, tSal + 0.2)
-  .to("#movil", { y: 1030, opacity: 0, filter: "blur(20px)", duration: 0.5, ease: "power3.in" }, tSal)
+                   { x: dotX, y: dotY, width: 34, height: 34, duration: 0.3, ease: "disparo", immediateRender: false }, tSal)
+  .to("#prox", { filter: "blur(9px)", duration: 0.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, tSal + 0.01)
+  .to("#prox svg", { opacity: 0, duration: 0.14 }, tSal + 0.12)
+  .to("#prox .dot", { opacity: 1, duration: 0.14 }, tSal + 0.1)
+  .fromTo("#prox", { scale: 1 }, { scale: 1.45, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(17))
+  .to("#movil", { y: "+=1100", opacity: 0, filter: "blur(20px)", duration: 0.4, ease: "power3.in" }, tSal)
   .to("#m1", { opacity: 0.15, duration: 0.8 }, tSal + 0.2)
   .to("#m2", { opacity: 0.12, duration: 0.8 }, tSal + 0.3);
 
