@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-11 20:00 · Formato 4 · POV «Cena de empresa a las 21:00» · isla dinámica + navegación.
+     Música: anim/musica/navidad_3.mp3 (117,5 bpm, inicio 0). Todos los eventos en beats reales B(n) (musica.json).
+     Oscuro #0A0A0A con brillo teal #24B6A9 y luces bokeh cálidas muy desenfocadas. Sin 3D (solo 2,5D con CSS).
+     Mapa INVENTADO con renna.ui.mapa(1211, …); calles, restaurante y horas: todo inventado. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/vendor/TextPlugin.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#0A0A0A; color:#F5F5F5; }
+  .teal { color:#24B6A9; }
+  #glow { position:absolute; width:1100px; height:1100px; left:-420px; top:-380px; border-radius:50%; background:#24B6A9; filter:blur(160px); opacity:.13; }
+  #glow2 { position:absolute; width:900px; height:900px; left:300px; top:1300px; border-radius:50%; background:#3A2A1A; filter:blur(170px); opacity:.35; }
+  #bokeh { position:absolute; inset:0; }
+  .bk { position:absolute; border-radius:50%; }
+  #grano { position:absolute; inset:0; opacity:.035; background-image:radial-gradient(#fff 1px, transparent 1px); background-size:4px 4px; z-index:95; pointer-events:none; }
+  #vig { position:absolute; inset:0; z-index:94; pointer-events:none; background:radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+
+  /* 1 · gancho */
+  .pal { position:absolute; left:60px; width:880px; text-align:center; font:600 170px/1 "Inter Display"; letter-spacing:-6px; opacity:0; white-space:nowrap; z-index:20;
+         font-variant-numeric:tabular-nums; }
+  .tit { position:absolute; left:60px; width:880px; top:330px; text-align:center; z-index:30; font:600 84px/1.02 "Inter Display"; letter-spacing:-3px; color:#F5F5F5; opacity:0;
+         font-variant-numeric:tabular-nums; }
+  .tit em { font-style:normal; color:#24B6A9; }
+  #sofa { position:absolute; left:60px; width:880px; top:1110px; text-align:center; font:500 56px "Inter Display"; letter-spacing:-1.5px; color:#8A8F98; z-index:30; opacity:0; }
+
+  /* isla dinámica (la misma pieza a escala de cartel y dentro del móvil) */
+  .isla-g { position:absolute; width:360px; height:104px; border-radius:52px; background:#000; overflow:hidden; color:#F5F5F5;
+            border:2px solid rgba(255,255,255,.16);
+            box-shadow: 0 0 110px rgba(36,182,169,.34), 0 0 0 1px rgba(36,182,169,.22), inset 0 1px 0 rgba(255,255,255,.14), 0 40px 90px rgba(0,0,0,.8); }
+  .isla-g .cmp { position:absolute; left:0; right:0; top:0; height:101px; display:flex; align-items:center; justify-content:space-between; padding:0 40px 0 36px; }
+  .isla-g .cmp i { width:22px; height:22px; border-radius:50%; background:#24B6A9; box-shadow:0 0 18px rgba(36,182,169,.8); }
+  .isla-g .cmp b { font:600 52px/1 "Inter Display"; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+  .isla-g .exp { position:absolute; left:0; top:0; width:880px; height:420px; padding:42px 50px 0; opacity:0; }
+  .isla-g .fila1 { display:flex; justify-content:space-between; align-items:center; font:500 30px Inter; color:#C9CDD3; font-variant-numeric:tabular-nums; }
+  .isla-g .fila1 span { display:flex; align-items:center; gap:16px; }
+  .isla-g .fila1 i { width:18px; height:18px; border-radius:50%; background:#24B6A9; box-shadow:0 0 14px rgba(36,182,169,.8); }
+  .isla-g .grande { position:relative; height:100px; margin-top:20px; }
+  .isla-g .grande > div { position:absolute; left:0; top:0; font:600 96px/1 "Inter Display"; letter-spacing:-3px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .isla-g .rod { display:inline-block; height:96px; overflow:hidden; vertical-align:top; color:#24B6A9; }
+  .isla-g .rod > span { display:block; }
+  .isla-g .rod > span > span { display:block; height:96px; }
+  .isla-g .ahora { opacity:0; }
+  .isla-g .ss { font:400 32px Inter; color:#8A8F98; margin-top:12px; font-variant-numeric:tabular-nums; }
+  .isla-g .bt { margin-top:30px; height:86px; border-radius:43px; background:#F5F5F5; color:#0B0B0B; display:flex; align-items:center; justify-content:center; gap:14px; font:600 34px Inter; }
+  #islaG { left:500px; top:820px; z-index:40; opacity:0; }
+  #islaM { left:258px; top:12px; z-index:60; opacity:0; }
+
+  /* móvil */
+  #cam { position:absolute; inset:0; perspective:2400px; perspective-origin:50% 35%; z-index:10; }
+  #movil { left:270px; top:0; transform-origin:50% 0%; opacity:0; }
+  #movil .iphone, .iphone { box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 80px 160px rgba(0,0,0,.8), 0 0 140px rgba(36,182,169,.10); }
+  #movil .barra-estado { background:none; z-index:58; }
+  #movil .barra-estado .h { font-variant-numeric:tabular-nums; }
+  #movil .isla { opacity:0; }
+  .capa { position:absolute; inset:0; }
+  #wall { background:#050505; overflow:hidden; }
+  #wall .w { position:absolute; border-radius:50%; }
+
+  /* navegación */
+  #nav { opacity:0; background:#141922; overflow:hidden; }
+  #mapwrap { position:absolute; inset:0; perspective:1000px; perspective-origin:50% 40%; }
+  #mapcam { position:absolute; left:0; top:0; width:516px; height:1126px; transform-origin:258px 430px; }
+  #mappan { position:absolute; left:0; top:0; }
+  #niebla { position:absolute; left:0; right:0; top:0; height:520px; z-index:5;
+            background:linear-gradient(#141922 0%, rgba(20,25,34,.85) 30%, rgba(20,25,34,0) 100%); }
+  #nieblaB { position:absolute; left:0; right:0; top:0; height:440px; z-index:4; backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+             -webkit-mask-image:linear-gradient(#000 40%, transparent); mask-image:linear-gradient(#000 40%, transparent); }
+
+  .crd { position:absolute; left:60px; width:880px; border-radius:46px; background:rgba(18,19,22,.97); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.09);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 90px rgba(0,0,0,.7); color:#F5F5F5; opacity:0; z-index:35; font-variant-numeric:tabular-nums; }
+  .giro { top:612px; height:168px; display:flex; align-items:center; gap:30px; padding:0 40px; }
+  .giro .sq { flex:none; width:104px; height:104px; border-radius:28px; background:#24B6A9; display:grid; place-items:center; box-shadow:0 0 40px rgba(36,182,169,.35); }
+  .giro .d { font:700 62px/1 Inter; letter-spacing:-1.5px; }
+  .giro .s { font:500 30px Inter; color:#A9AFB8; margin-top:10px; white-space:nowrap; }
+  #nBot { top:1296px; height:156px; }
+  #nBot .a { position:absolute; inset:0; display:flex; align-items:center; padding:0 40px; gap:34px; }
+  #nBot .n { font:700 96px/1 "Inter Display"; letter-spacing:-3px; width:118px; text-align:right; }
+  #nBot .n small { font:500 36px Inter; color:#A9AFB8; letter-spacing:0; }
+  #nBot .min { font:500 36px Inter; color:#A9AFB8; margin-left:-22px; align-self:flex-end; margin-bottom:44px; }
+  #nBot .col b { display:block; font:600 40px Inter; letter-spacing:-.5px; }
+  #nBot .col span { display:block; font:400 30px Inter; color:#A9AFB8; margin-top:6px; }
+  #nBot .chev { margin-left:auto; width:76px; height:76px; border-radius:50%; background:#2A2B2F; display:grid; place-items:center; }
+  #nBot .b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:26px; opacity:0; }
+  #nBot .b .ck { width:76px; height:76px; border-radius:50%; background:#24B6A9; display:grid; place-items:center; box-shadow:0 0 40px rgba(36,182,169,.5); }
+  #nBot .b .tx { font:600 56px "Inter Display"; letter-spacing:-1.5px; }
+  #nBot .b .tx span { display:inline-block; }
+
+  /* dedo */
+  #dedo { position:absolute; left:0; top:0; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%; background:rgba(255,255,255,.85); z-index:70; opacity:0;
+          box-shadow:0 0 0 3px rgba(255,255,255,.35), 0 14px 30px rgba(0,0,0,.6); }
+  #anillo { position:absolute; left:0; top:0; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%; border:4px solid #24B6A9; z-index:69; opacity:0;
+            box-shadow:0 0 22px rgba(36,182,169,.7); }
+
+  /* 4 · llegada */
+  #hora { position:absolute; left:60px; width:880px; top:735px; text-align:center; font:600 240px/1 "Inter Display"; letter-spacing:-8px; z-index:40; opacity:0;
+          font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #hora span { display:inline-block; }
+  #llegas { position:absolute; left:60px; width:880px; top:676px; text-align:center; font:500 40px Inter; color:#8A8F98; z-index:40; opacity:0; }
+  #sobran { position:absolute; left:60px; width:880px; top:1060px; text-align:center; font:600 84px/1.02 "Inter Display"; letter-spacing:-3px; z-index:40; opacity:0; white-space:nowrap; }
+  #sobran em { font-style:normal; color:transparent; -webkit-background-clip:text; background-clip:text;
+               background-image:linear-gradient(100deg, #24B6A9 0%, #24B6A9 40%, #CFFAF4 50%, #24B6A9 60%, #24B6A9 100%); background-size:300% 100%; background-position:100% 0; }
+
+  /* cierre */
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; opacity:0; }
+  #marca .wordmark { color:#F5F5F5; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; color:#F5F5F5; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#F5F5F5; color:#0B0B0B; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#9A9A9A; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#24B6A9; z-index:45; opacity:0; box-shadow:0 0 30px rgba(36,182,169,.6); }
+</style></head>
+<body><div id="stage">
+  <div id="glow"></div><div id="glow2"></div>
+  <div id="bokeh"></div>
+
+  <div class="pal" id="w1" style="top:775px">POV:</div>
+  <div class="pal" id="w2" style="top:650px;font-size:150px;line-height:1">Cena de<br>empresa</div>
+  <div class="pal" id="w3" style="top:725px;font-size:150px">a las <span class="teal">21:00.</span></div>
+
+  <div class="tit" id="t0">Cena de empresa<br><em>a las 21:00.</em></div>
+  <div class="tit" id="t1" style="top:255px">Renna te dice<br><em>cuándo salir.</em></div>
+  <div class="tit" id="t2" style="top:270px">Y te lleva<br><em>calle a calle.</em></div>
+  <div class="tit" id="t3" style="color:#8A8F98">Cena a las 21:00.</div>
+  <div id="sofa">y sigues en el sofá.</div>
+
+  <div id="cam"></div>
+
+  <div class="crd giro" id="g1"><div class="sq" data-f="der"></div><div><div class="d">350 m</div><div class="s">Gira a la derecha · Calle del Olmo</div></div></div>
+  <div class="crd giro" id="g2"><div class="sq" data-f="izq"></div><div><div class="d">120 m</div><div class="s">Gira a la izquierda · Av. de los Tilos</div></div></div>
+  <div class="crd giro" id="g3"><div class="sq" data-f="ban"></div><div><div class="d">50 m</div><div class="s">Restaurante La Pérgola · a la derecha</div></div></div>
+  <div class="crd" id="nBot">
+    <div class="a"><div class="n" id="cnt">13</div><div class="min">min</div>
+      <div class="col"><b>Llegas 20:58</b><span>4,6 km</span></div>
+      <div class="chev"><svg width="30" height="30" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="#F5F5F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="b"><div class="ck" id="ck"><svg width="40" height="40" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tx">Llegas <span id="llH">20:58</span></div></div>
+  </div>
+
+  <div class="isla-g" id="islaG"></div>
+  <div id="anillo"></div><div id="dedo"></div>
+
+  <div id="llegas">Llegas</div>
+  <div id="hora"><span id="hA">20</span><span id="hC">:</span><span id="hB">58</span></div>
+  <div id="sobran">Te sobran <em>2 minutos.</em></div>
+
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+  <div id="punto"></div>
+  <div id="vig"></div><div id="grano"></div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], U = renna.ui;
+Promise.all([document.fonts.load("600 170px 'Inter Display'"), document.fonts.load("700 96px 'Inter Display'"), document.fonts.load("500 30px Inter"),
+  document.fonts.load("600 34px Inter"), document.fonts.load("700 62px Inter"), document.fonts.load("400 32px Inter")])
+  .then(() => document.fonts.ready).then(construir);
+
+const FL = {
+  der: `<svg width="58" height="58" viewBox="0 0 24 24"><path d="M7 20v-7a3 3 0 0 1 3-3h9m-4-4 4 4-4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  izq: `<svg width="58" height="58" viewBox="0 0 24 24"><path d="M17 20v-7a3 3 0 0 0-3-3H5m4-4-4 4 4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ban: `<svg width="54" height="54" viewBox="0 0 24 24"><path d="M6 21V4m0 1h11l-2.5 4L17 13H6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const islaHTML = () => `
+  <div class="cmp"><i></i><b class="hc">20:45</b></div>
+  <div class="exp">
+    <div class="fila1 e1"><span><i></i>Cena de empresa</span><span>20:45</span></div>
+    <div class="grande e2"><div class="salen">Sal en <span class="rod"><span>${[4, 3, 2, 1].map((n) => `<span>${n}</span>`).join("")}</span></span> min</div>
+      <div class="ahora">Sal <span class="teal">ahora</span></div></div>
+    <div class="ss e3">Sal a las 20:45 · 13 min en coche</div>
+    <div class="bt e4">${U.icono("flecha", "#0B0B0B", 30).replace('d="m9 5', 'd="m9 5')}Empezar trayecto</div>
+  </div>`;
+
+function construir() {
+const BT = [0.07,0.51,1.0,1.51,2.02,2.55,3.07,3.58,4.09,4.62,5.13,5.64,6.15,6.69,7.22,7.71,8.24,8.75,9.26,9.8,10.31,10.84,11.35,11.87,12.38,12.91,13.42,13.93,14.44,14.95,15.49,16.0,16.53,17.04];
+const B = (n) => { const i = Math.floor(n), f = n - i; return +(BT[i] + ((BT[i + 1] ?? BT[i] + 0.51) - BT[i]) * f).toFixed(3); };
+
+// ── bokeh: guirnalda desenfocada en diagonal (cálida, una teal) ──
+const BK = [[860, 230, 170, "#F2C48D", .16, 50], [700, 400, 80, "#E8B070", .20, 28], [960, 560, 120, "#F2C48D", .12, 40], [610, 150, 60, "#E8B070", .18, 30],
+            [150, 1380, 180, "#E8B070", .14, 60], [300, 1560, 96, "#F2C48D", .20, 34], [60, 1690, 130, "#24B6A9", .14, 46], [880, 1520, 110, "#F2C48D", .10, 44]];
+$("#bokeh").innerHTML = BK.map(([x, y, d, c, o, b], i) => `<div class="bk" id="bk${i}" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:${c};opacity:${(o * 1.5).toFixed(2)};filter:blur(${b}px)"></div>`).join("");
+
+// ── móvil ──
+$("#cam").innerHTML = U.movil("movil");
+$("#movil .barra-estado .h").textContent = "20:41";
+$("#movil .barra-estado .d").innerHTML = `<svg width="92" height="22" viewBox="0 0 92 22"><g fill="#F5F5F5"><rect x="0" y="13" width="4" height="7" rx="1"/><rect x="6" y="10" width="4" height="10" rx="1"/><rect x="12" y="6" width="4" height="14" rx="1"/><rect x="18" y="2" width="4" height="18" rx="1"/>
+  <path d="M38 19.5 33 14a7 7 0 0 1 10 0zM30 11a11 11 0 0 1 16 0l-2 2a8 8 0 0 0-12 0z"/></g><rect x="56" y="4" width="30" height="15" rx="4" fill="none" stroke="#F5F5F5" stroke-opacity=".5" stroke-width="1.6"/><rect x="58.5" y="6.5" width="21" height="10" rx="2" fill="#F5F5F5"/><rect x="87.5" y="9" width="2" height="5" rx="1" fill="#F5F5F5" fill-opacity=".5"/></svg>`;
+const WB = [[380, 420, 260, "#E8B070", .30, 40], [120, 700, 200, "#F2C48D", .22, 36], [430, 900, 160, "#F2C48D", .24, 30], [200, 1020, 240, "#24B6A9", .14, 50], [60, 260, 120, "#E8B070", .20, 26]];
+$("#movil .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="capa" id="wall">${WB.map(([x, y, d, c, o, b]) => `<div class="w" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:${c};opacity:${o};filter:blur(${b}px)"></div>`).join("")}</div>
+  <div class="capa" id="nav"><div id="mapwrap"><div id="mapcam"><div id="mappan"></div></div></div><div id="nieblaB"></div><div id="niebla"></div></div>
+  <div class="isla-g" id="islaM"></div>`);
+$("#islaG").innerHTML = islaHTML(); $("#islaM").innerHTML = islaHTML();
+$$(".giro .sq").forEach((e) => e.innerHTML = FL[e.dataset.f]);
+
+// ── mapa inventado (semilla 1211). Se usa la cuadrícula del kit y se traza una ruta propia por sus calles ──
+const MW = 1400, MH = 3000, K = 0.8;
+$("#mappan").innerHTML = U.mapa(1211, MW, MH);
+const svg = $("#mappan svg");
+svg.setAttribute("width", MW * K); svg.setAttribute("height", MH * K);
+["#ruta", "#destino"].forEach((s) => svg.querySelector(s).remove());
+[...svg.querySelectorAll("circle")].forEach((c) => c.remove());   // origen del kit
+const xs = [...new Set([...svg.querySelectorAll("rect[x]")].map((r) => +(+r.getAttribute("x") - 7).toFixed(2)))].filter((v) => !isNaN(v)).sort((a, b) => a - b);
+const ys = [...new Set([...svg.querySelectorAll("rect[y]")].map((r) => +(+r.getAttribute("y") - 7).toFixed(2)))].filter((v) => !isNaN(v)).sort((a, b) => a - b);
+const xi = (v) => xs.reduce((b, x, i) => Math.abs(x - v) < Math.abs(xs[b] - v) ? i : b, 0);
+const yi = (v) => ys.reduce((b, y, i) => Math.abs(y - v) < Math.abs(ys[b] - v) ? i : b, 0);
+const i0 = xi(470), j0 = yi(2350);
+const P = [[xs[i0], ys[j0]], [xs[i0], ys[j0 - 3]], [xs[i0 + 2], ys[j0 - 3]], [xs[i0 + 2], ys[j0 - 8]], [xs[i0 + 3], ys[j0 - 8]]];
+const dRuta = "M" + P.map((p) => p.join(" ")).join(" L");
+const NS = "http://www.w3.org/2000/svg";
+const lbl = (x, y, t, rot, size = 30) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" text-anchor="middle" font-family="Inter" font-weight="500" font-size="${size}" fill="#93A0B6"
+   stroke="#1E2430" stroke-width="7" paint-order="stroke" letter-spacing=".3">${t}</text>`;
+const [pd] = [P[4]];
+svg.insertAdjacentHTML("beforeend", `
+  ${lbl(P[1][0] + (P[2][0] - P[1][0]) * 0.22, P[1][1] - 22, "Calle del Olmo", 0, 28)}
+  ${lbl(P[2][0] - 20, (P[2][1] * 0.35 + P[3][1] * 0.65), "Av. de los Tilos", -90)}
+  ${lbl(P[2][0] + 120, ys[j0 - 6] - 18, "Plaza de la Luz", 0, 28)}
+  <path d="${dRuta}" stroke="#24B6A9" stroke-opacity=".22" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="rutaG" d="${dRuta}" stroke="#24B6A9" stroke-opacity=".45" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:blur(8px)"/>
+  <path id="rutaT" d="${dRuta}" stroke="#2FD0C1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${P[0][0]}" cy="${P[0][1]}" r="11" fill="#5C6678"/>
+  <g id="dest" style="transform-box:fill-box;transform-origin:50% 50%">
+    <circle cx="${pd[0]}" cy="${pd[1]}" r="30" fill="#24B6A9" stroke="#0B0B0B" stroke-width="5"/>
+    <path d="M${pd[0] - 7} ${pd[1] + 12} V${pd[1] - 13} L${pd[0] + 12} ${pd[1] - 7} L${pd[0] - 7} ${pd[1] - 1}" fill="#0B0B0B"/></g>
+  <circle id="destOnda" cx="${pd[0]}" cy="${pd[1]}" r="30" fill="none" stroke="#24B6A9" stroke-width="5" opacity="0" style="transform-box:fill-box;transform-origin:50% 50%"/>
+  <g id="destL" opacity="0"><rect x="${pd[0] - 215}" y="${pd[1] - 132}" width="430" height="74" rx="37" fill="#151515" stroke="rgba(255,255,255,.14)"/>
+    <text x="${pd[0]}" y="${pd[1] - 83}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="34" fill="#F5F5F5">Restaurante La Pérgola</text></g>
+  <g id="yo"><circle id="yoH" r="34" fill="#24B6A9" opacity=".28"/><circle r="17" fill="#F5F5F5" stroke="#24B6A9" stroke-width="5"/></g>`);
+const ruta = svg.querySelector("#rutaT"), rutaG = svg.querySelector("#rutaG"), LT = ruta.getTotalLength();
+[ruta, rutaG].forEach((p) => { p.style.strokeDasharray = LT; p.style.strokeDashoffset = LT; });
+const AX = 258, AY = 430;   // punto de la pantalla donde la cámara del mapa mantiene el «yo»
+const prog = { p: 0 };
+const pintaRuta = () => {
+  const L = LT * prog.p, pt = ruta.getPointAtLength(L);
+  ruta.style.strokeDashoffset = LT - L; rutaG.style.strokeDashoffset = LT - L;
+  svg.querySelector("#yo").setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+  // la cámara sigue al punto con un poco de retraso lateral hacia el centro de la ruta
+  const cx = pt.x * K, cy = pt.y * K;
+  $("#mappan").style.transform = `translate(${(AX - cx).toFixed(1)}px, ${(AY - cy).toFixed(1)}px)`;
+};
+pintaRuta();
+
+// titulares y palabras: que quepan en 880 px
+$$(".pal, .tit").forEach((el) => { el.style.whiteSpace = "nowrap"; const lines = el.innerHTML.split("<br>");
+  let f = parseFloat(getComputedStyle(el).fontSize);
+  const ancho = () => Math.max(...lines.map((l) => { const s = document.createElement("span"); s.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; s.innerHTML = l; el.appendChild(s); const w = s.getBoundingClientRect().width; s.remove(); return w; }));
+  while (ancho() > 860 && f > 60) { f -= 2; el.style.fontSize = f + "px"; } });
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+gsap.set("#islaG", { xPercent: -50, yPercent: -50 });
+gsap.set("#islaM", { transformOrigin: "50% 0%", xPercent: -50, scale: 0.559, width: 880, height: 420, borderRadius: 64 });
+gsap.set("#islaM .cmp", { opacity: 0 }); gsap.set("#islaM .exp", { opacity: 1 });
+const entraT = (s, at, d = 0.5) => TL.fromTo(s, { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, immediateRender: false }, at);
+const saleT = (s, at) => TL.to(s, { opacity: 0, y: -40, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, at);
+
+// fondo vivo: el brillo respira y las luces derivan (parallax)
+TL.to("#glow", { x: 160, y: 140, scale: 1.1, duration: 16.9, ease: "sine.inOut" }, 0)
+  .to("#bokeh", { x: -70, y: 30, duration: 16.9, ease: "sine.inOut" }, 0);
+BK.forEach((b, i) => TL.to("#bk" + i, { x: (i % 2 ? -1 : 1) * (14 + i * 3), y: (i % 3 - 1) * 18, duration: 16.9, ease: "sine.inOut" }, 0));
+
+// ── 1 · gancho ──
+TL.fromTo("#w1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24 }, 0)
+  .to("#w1", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }, B(1) - 0.1)
+  .fromTo("#w2", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, B(1))
+  .to("#w2", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }, B(2) - 0.1)
+  .fromTo("#w3", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, immediateRender: false }, B(2))
+  // B3: las palabras se compactan arriba en el titular (latigazo hacia arriba) y nace la isla
+  .to("#w3", { y: -420, scale: 0.55, opacity: 0, filter: "blur(14px)", duration: 0.32, ease: "latigo" }, B(3) - 0.08)
+  .fromTo("#t0", { opacity: 0, y: 120, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, immediateRender: false }, B(3) - 0.02)
+  .fromTo("#islaG", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(3));
+// B4 (golpe): la isla se estira en actividad en vivo
+TL.to("#islaG", { width: 880, height: 420, borderRadius: 64, duration: 0.45, ease: "back.out(1.4)" }, B(4))
+  .to("#islaG .cmp", { opacity: 0, filter: "blur(8px)", duration: 0.12 }, B(4))
+  .set("#islaG .exp", { opacity: 1 }, B(4) + 0.08)
+  .from("#islaG .e1, #islaG .e2, #islaG .e3, #islaG .e4", { opacity: 0, y: 18, filter: "blur(10px)", duration: 0.35, stagger: 0.06 }, B(4) + 0.1)
+  .fromTo("#islaG", { boxShadow: "0 0 160px rgba(36,182,169,.55), 0 0 0 1px rgba(36,182,169,.35), inset 0 1px 0 rgba(255,255,255,.10), 0 40px 90px rgba(0,0,0,.8)" },
+                    { boxShadow: "0 0 110px rgba(36,182,169,.34), 0 0 0 1px rgba(36,182,169,.22), inset 0 1px 0 rgba(255,255,255,.14), 0 40px 90px rgba(0,0,0,.8)", duration: 0.8, immediateRender: false }, B(4))
+  .to("#glow", { opacity: 0.2, duration: 0.2, yoyo: true, repeat: 1 }, B(4));
+entraT("#sofa", B(5), 0.4);
+TL.to("#islaG", { scale: 1.03, duration: B(6) - B(5.5), ease: "sine.inOut" }, B(5.5))
+  .to("#islaG .e1 i", { scale: 1.5, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(5.5));
+
+// ── 2 · la isla grande entra en el móvil ──
+saleT("#t0", B(6) - 0.15); saleT("#sofa", B(6) - 0.12);
+const M2 = { x: -40, y: 478, scale: 1.4, rotationX: 6, rotationY: -8 };
+TL.fromTo("#movil", { opacity: 1, x: -40, y: 1600, scale: 1.5, rotationX: 18, rotationY: -8, filter: "blur(20px)" },
+                    Object.assign({}, M2, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "latigo", immediateRender: false }), B(6) - 0.05)
+  .set("#movil .barra-estado .h", { text: "20:41" }, 0);
+TL.seek(B(6) + 0.62); const mr = $("#islaM").getBoundingClientRect(); TL.seek(0);
+const gW = 880 * 1.03, gH = 420 * 1.03;
+TL.to("#islaG", { x: (mr.left + mr.width / 2) - 500, y: (mr.top + mr.height / 2) - 820, scale: mr.width / 880, duration: 0.5, ease: "latigo" }, B(6))
+  .fromTo("#islaG", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(6))
+  .set("#islaM", { opacity: 1 }, B(6) + 0.5)
+  .to("#islaG", { opacity: 0, duration: 0.12 }, B(6) + 0.5)
+  .to("#islaM .e1 i", { scale: 1.3, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(7));
+// B8: titular; el móvil baja un poco para dejar aire
+entraT("#t1", B(8));
+TL.fromTo("#cam", { scale: 1 }, { scale: 1.015, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(8))
+  .to("#islaM .rod", { scale: 1.15, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: "50% 60%" }, B(8))
+  .to("#movil", { rotationY: -3, scale: 1.43, duration: B(12) - B(9), ease: "sine.inOut" }, B(9));
+// B10: elipsis de tiempo: 4 → 3 → 2 → 1 y la barra de estado 20:41 → 20:45
+[1, 2, 3].forEach((k) => {
+  TL.to("#islaM .rod > span", { y: -96 * k, duration: 0.11, ease: "power2.inOut" }, B(10) + (k - 1) * 0.12)
+    .fromTo("#islaM .rod", { filter: "blur(0px)" }, { filter: "blur(6px)", duration: 0.055, yoyo: true, repeat: 1, immediateRender: false }, B(10) + (k - 1) * 0.12);
+});
+["20:42", "20:43", "20:44", "20:45"].forEach((h, k) => TL.set("#movil .barra-estado .h", { text: h }, B(10) + k * 0.1));
+// B11: «Sal ahora» y entra el dedo
+TL.to("#islaM .salen", { opacity: 0, filter: "blur(10px)", duration: 0.15 }, B(11) - 0.05)
+  .fromTo("#islaM .ahora", { opacity: 0, scale: 1.06, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, transformOrigin: "0% 50%", ease: "back.out(2)", immediateRender: false }, B(11));
+TL.seek(B(11) + 0.4); const br = $("#islaM .bt").getBoundingClientRect(); TL.seek(0);
+const bx = br.left + br.width * 0.62, by = br.top + br.height * 0.55;
+TL.fromTo("#dedo", { opacity: 0, x: bx + 220, y: by + 420, scale: 1.2, filter: "blur(10px)" }, { opacity: 1, x: bx, y: by, scale: 1, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(11))
+  // B12: toque
+  .to("#dedo", { scale: 0.85, duration: 0.08, ease: "power2.in" }, B(12) - 0.08)
+  .to("#dedo", { scale: 1, duration: 0.25, ease: "back.out(3)" }, B(12))
+  .fromTo("#anillo", { opacity: 0.95, x: bx, y: by, scale: 0.6 }, { opacity: 0, scale: 2.8, duration: 0.55, ease: "power2.out", immediateRender: false }, B(12))
+  .to("#islaM .bt", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, B(12) - 0.06)
+  .to("#islaM .bt", { backgroundColor: "#24B6A9", color: "#FFFFFF", duration: 0.15 }, B(12))
+  .to("#islaM .bt svg path", { stroke: "#FFFFFF", duration: 0.15 }, B(12))
+  .fromTo("#cam", { scale: 1 }, { scale: 1.02, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(12))
+  .to("#dedo", { opacity: 0, x: bx + 60, y: by + 120, duration: 0.3 }, B(12) + 0.15);
+
+// ── 3 · navegación ──
+// B12+0,1: la isla se recoge a compacta (● 20:58, hora de llegada)
+TL.to("#islaM .exp", { opacity: 0, filter: "blur(10px)", duration: 0.16 }, B(12) + 0.1)
+  .to("#islaM", { width: 360, height: 104, borderRadius: 52, duration: 0.32, ease: "power3.inOut" }, B(12) + 0.1)
+  .set("#islaM .hc", { text: "20:58" }, B(12) + 0.1)
+  .to("#islaM .cmp", { opacity: 1, duration: 0.2 }, B(12) + 0.26);
+saleT("#t1", B(12) + 0.1);
+// B13: la cámara entra: el móvil se inclina hacia atrás y la pantalla pasa al mapa
+const M3 = { x: -40, y: 470, scale: 1.45, rotationX: 16, rotationY: 0 };
+TL.to("#movil", Object.assign({}, M3, { duration: 0.5, ease: "power3.inOut" }), B(13) - 0.08)
+  .to("#wall", { opacity: 0, filter: "blur(20px)", duration: 0.4 }, B(13))
+  .fromTo("#nav", { opacity: 0, filter: "blur(20px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(13))
+  .fromTo("#mapcam", { rotationX: 20 }, { rotationX: 42, duration: 0.9, ease: "power3.out", immediateRender: false }, B(13))
+  .set("#movil .barra-estado .h", { text: "20:45" }, B(13))
+  .fromTo("#g1", { opacity: 0, y: -120, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(13))
+  .fromTo("#nBot", { opacity: 0, y: 120, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(13) + 0.05);
+gsap.set("#mapcam", { rotationX: 20 });
+// B14-B19: la ruta se dibuja por tramos cosidos a los beats, el contador baja y la barra de estado avanza
+entraT("#t2", B(14));
+TL.to(prog, { p: 0.35, duration: B(15) - B(14), ease: "power2.inOut", onUpdate: pintaRuta }, B(14))
+  .to(prog, { p: 0.70, duration: B(17) - B(16), ease: "power2.inOut", onUpdate: pintaRuta }, B(16))
+  .to(prog, { p: 1.00, duration: B(19) - B(18), ease: "power2.inOut", onUpdate: pintaRuta }, B(18))
+  .fromTo("#movil", { rotationZ: -2 }, { rotationZ: 2, duration: B(19) - B(14), ease: "sine.inOut", immediateRender: false }, B(14))
+  .to("#mapcam", { rotationZ: -6, duration: B(19) - B(14), ease: "sine.inOut" }, B(14));
+const cnt = { m: 13, h: 45 };
+TL.to(cnt, { m: 1, h: 58, duration: B(19) - B(14), ease: "none", onUpdate: () => {
+  $("#cnt").textContent = Math.round(cnt.m); $("#movil .barra-estado .h").textContent = "20:" + Math.round(cnt.h); } }, B(14));
+// B16 y B18: cambio de tarjeta de giro con latigazo lateral
+[["#g1", "#g2", B(16)], ["#g2", "#g3", B(18)]].forEach(([a, b, t]) => {
+  TL.to(a, { x: -1000, filter: "blur(20px)", opacity: 0, duration: 0.35, ease: "latigo" }, t - 0.12)
+    .fromTo(b, { opacity: 1, x: 1000, filter: "blur(20px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "latigo", immediateRender: false }, t - 0.12);
+});
+// B19 (golpe): llegada
+TL.fromTo("#dest", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, B(19))
+  .fromTo("#destOnda", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 3.4, duration: 0.7, ease: "power2.out", immediateRender: false }, B(19))
+  .to("#destL", { opacity: 1, duration: 0.3 }, B(19) + 0.05)
+  .to("#yo", { opacity: 0, duration: 0.2 }, B(19) - 0.05)
+  .to("#nBot .a", { opacity: 0, filter: "blur(10px)", duration: 0.18 }, B(19) - 0.04)
+  .fromTo("#nBot .b", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, B(19) + 0.04)
+  .fromTo("#ck", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, B(19) + 0.04)
+  .to("#g3", { opacity: 0, y: -40, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(19) + 0.1);
+
+// ── 4 · «Te sobran 2 minutos.» ──
+saleT("#t2", B(20) - 0.05);
+TL.fromTo("#cam", { scale: 1 }, { scale: 1.05, duration: 0.3, immediateRender: false }, B(20))
+  .to("#nBot", { scale: 1.04, duration: 0.3 }, B(20));
+TL.seek(B(21) - 0.02); const lr = $("#llH").getBoundingClientRect(); TL.seek(0);
+const hr = $("#hora").getBoundingClientRect(), hsp = { l: 0, w: 0 };
+// rect natural del texto de la hora
+{ const r1 = $("#hA").getBoundingClientRect(), r2 = $("#hB").getBoundingClientRect(); hsp.l = r1.left; hsp.w = r2.right - r1.left; hsp.t = r1.top; hsp.h = r1.height; }
+const hs = lr.width / hsp.w;
+gsap.set("#hora", { transformOrigin: `${hsp.l - hr.left + hsp.w / 2}px ${hsp.t - hr.top + hsp.h / 2}px` });
+TL.fromTo("#hora", { opacity: 1, x: (lr.left + lr.width / 2) - (hsp.l + hsp.w / 2), y: (lr.top + lr.height / 2) - (hsp.t + hsp.h / 2), scale: hs },
+                   { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.5, ease: "latigo", immediateRender: false }, B(21))
+  .fromTo("#hora", { filter: "blur(0px)" }, { filter: "blur(12px)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(21))
+  .set("#llH", { opacity: 0 }, B(21))
+  .to("#nBot", { y: 700, opacity: 0, filter: "blur(24px)", duration: 0.45, ease: "power3.in" }, B(21))
+  .to("#movil", { y: "+=900", rotationX: 30, opacity: 0, filter: "blur(24px)", duration: 0.5, ease: "power3.in" }, B(21))
+  .to("#islaM", { opacity: 0, duration: 0.2 }, B(21) + 0.2)
+  .fromTo("#hora", { scale: 1.04 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, B(22));
+entraT("#llegas", B(22), 0.4); entraT("#t3", B(22), 0.45);
+TL.fromTo("#sobran", { opacity: 0, scale: 1.2, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(23))
+  .fromTo("#sobran em", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 0.6, ease: "power1.inOut", immediateRender: false }, B(23) + 0.3)
+  .to("#bokeh", { opacity: 1.35, duration: 0.4 }, B(24))
+  .to("#hora, #sobran", { scale: 1.02, duration: B(26) - B(24), ease: "sine.inOut" }, B(24));
+// B26-0,2: todo sale hacia arriba; los dos puntos de la hora se quedan un instante
+TL.to("#t3, #llegas, #sobran, #hA, #hB", { opacity: 0, y: -40, filter: "blur(16px)", duration: 0.3, ease: "power2.in", stagger: 0.02 }, B(26) - 0.2);
+
+// ── 5 · cierre: el punto teal sale de los dos puntos de «20:58» y se hace el punto de «Renna.» ──
+TL.seek(B(26) - 0.01); const cr = $("#hC").getBoundingClientRect(); TL.seek(0);
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
+const cX = cr.left + cr.width / 2 - 17, cY = cr.top + cr.height * 0.66 - 17;
+TL.to("#hC", { color: "#24B6A9", duration: 0.15 }, B(26) - 0.25)
+  .set("#hC", { opacity: 0 }, B(26))
+  .fromTo("#punto", { opacity: 1, x: cX, y: cY, scale: 1.3 }, { opacity: 1, x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo", immediateRender: false }, B(26))
+  .fromTo("#punto", { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.27, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(26))
+  .fromTo("#punto", { scale: 1 }, { scale: 1.4, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(26) + 0.55)
+  .to("#bokeh", { opacity: 1, duration: 0.8 }, B(26))
+  .set("#marca", { opacity: 1 }, B(26));
+const sp = new SplitText("#wm", { type: "chars" });
+gsap.set(sp.chars.slice(0, 5), { opacity: 0 });
+TL.fromTo(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.06, immediateRender: false }, B(26) + 0.08)
+  .fromTo("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, immediateRender: false }, B(27))
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, B(28))
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, B(29))
+  .to("#punto", { scale: 1.3, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(32))
+  .to({}, { duration: 0.01 }, 16.89);
+window.DUR = 16.90;
+
+// efectos de sonido (anim/sfx): cosidos a los mismos instantes que la línea de tiempo
+window.SFX = [
+  { t: B(0), s: "whoosh_corto", v: 0.45 }, { t: B(1), s: "whoosh_corto", v: 0.45 }, { t: B(2), s: "whoosh_corto", v: 0.5 },
+  { t: B(3), s: "swoosh_entra", v: 0.35 },
+  { t: B(4), s: "notificacion", v: 0.7 }, { t: B(4), s: "impacto", v: 0.3 },
+  { t: B(5), s: "pop", v: 0.35 },
+  { t: B(6) - 0.1, s: "whoosh", v: 0.85 },
+  { t: B(8), s: "swoosh_entra", v: 0.35 },
+  { t: B(10), s: "tick", v: 0.45 },
+  { t: B(11), s: "ding", v: 0.5 },
+  { t: B(12) - 0.02, s: "clic", v: 0.9 },
+  { t: B(13), s: "whoosh_grave", v: 0.6 },
+  { t: B(14), s: "riser", v: 0.25 },
+  { t: B(16) - 0.12, s: "whoosh_corto", v: 0.5 }, { t: B(18) - 0.12, s: "whoosh_corto", v: 0.5 },
+  { t: B(19), s: "check", v: 0.6 }, { t: B(19), s: "pop", v: 0.4 },
+  { t: B(21) - 0.1, s: "whoosh", v: 0.85 },
+  { t: B(22), s: "impacto", v: 0.45 },
+  { t: B(23), s: "pop_agudo", v: 0.5 },
+  { t: B(26) - 0.2, s: "whoosh", v: 0.8 },
+  { t: B(26.5), s: "brillo", v: 0.6 },
+  { t: B(28), s: "pop", v: 0.55 },
+];
+window.listo = true;
+}
+</script>
+</body></html>

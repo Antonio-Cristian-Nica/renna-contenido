@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-11 14:00 · «Moodle. Google. Outlook. Tu cabeza.» · formato 7 (Integraciones). Música: dropbox.mp3 desde 0 (BEATS reales -> B(n)).
+     Base: produccion/modelo-pro (nivel mínimo). Fondo claro con manchas teal/lavanda/azul que respiran, interfaz oscura de renna,
+     acento único teal #12A594 (el punto de «dentro.» acaba siendo el de «Renna.»). Logos de anim/logos sin recolorear; Outlook con icono propio
+     neutro (nunca su logo). Sin 3D. Datos inventados. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/vendor/TextPlugin.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#F3F5FA; color:#0B0B0B; }
+  .bl { position:absolute; border-radius:50%; filter:blur(120px); }
+  #b1 { width:900px; height:900px; left:-300px; top:-200px; background:#BDEBE5; }
+  #b2 { width:1000px; height:1000px; right:-420px; top:700px; background:#D8D2FF; }
+  #b3 { width:800px; height:800px; left:-200px; bottom:-300px; background:#BCD3FF; }
+  #fondo { position:absolute; inset:0; }
+
+  /* tipografía cinética */
+  .pal { position:absolute; left:60px; width:880px; top:860px; text-align:center; font:600 170px/1 "Inter Display"; letter-spacing:-6px; color:#0B0B0B; opacity:0; white-space:nowrap; z-index:30; }
+  .sub { position:absolute; left:60px; width:880px; text-align:center; font:600 84px/1.04 "Inter Display"; letter-spacing:-3px; color:#0B0B0B; opacity:0; z-index:20; white-space:nowrap; }
+  .sub em { font-style:normal; }
+  .teal { color:#12A594; } .gris { color:#9AA0AE; }
+
+  /* baldosas de logo (sobrias, tamaño moderado: «se conecta con…», nunca como si fueran de renna) */
+  .bal { position:absolute; left:0; top:0; width:132px; height:132px; border-radius:34px; background:rgba(255,255,255,.92);
+         border:1px solid rgba(20,30,60,.06); box-shadow:0 30px 60px rgba(40,50,90,.18), 0 8px 18px rgba(40,50,90,.08);
+         display:grid; place-items:center; z-index:25; opacity:0; }
+  .bal img { display:block; }
+  .bal.ancha { width:196px; height:112px; border-radius:32px; }
+  .bal .ap { width:84px; height:84px; border-radius:20px; box-shadow:0 0 0 1px rgba(20,30,60,.08); }
+  .bal .ol { width:84px; height:84px; border-radius:18px; background:#2F6BD8; display:grid; place-items:center; }
+
+  #cam { position:absolute; inset:0; perspective:2400px; z-index:10; }
+  #movil { left:270px; top:620px; transform-origin:50% 40%; }
+  #movil .iphone, .iphone { box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 90px 140px rgba(40,50,90,.30), 0 30px 50px rgba(40,50,90,.18); }
+
+  /* --- pantalla «Tu calendario» (conectar_calendarios / tu_calendario / conectar_moodle) --- */
+  .scr { position:absolute; inset:0; padding:0 22px; }
+  .ceja { position:absolute; left:22px; right:22px; top:104px; display:flex; justify-content:center; font:500 20px Inter; color:#A8A8A8; }
+  .ceja b { position:absolute; left:14px; top:-4px; font:400 28px Inter; color:#D0D0D0; }
+  #scrConectar h1 { position:absolute; left:22px; top:146px; font:700 50px/1 "Inter Display"; letter-spacing:-1.2px; }
+  #scrConectar .intro { position:absolute; left:22px; right:30px; top:212px; font:400 21px/1.36 Inter; color:#A3A3A3; }
+  #cards { position:absolute; left:20px; right:20px; top:292px; }
+  #cards .card { padding:24px 26px 26px; margin-bottom:14px; }
+  .fila { display:flex; align-items:center; gap:16px; font:600 23px Inter; }
+  .ic-cal { width:34px; height:34px; display:grid; place-items:center; flex:none; }
+  .lee { font:400 19px/1.35 Inter; color:#A3A3A3; margin-top:12px; }
+  #cards .btn { height:60px; font:600 21px Inter; margin-top:16px; }
+  #cards .btn + .btn { margin-top:12px; }
+  .moo { display:flex; align-items:center; gap:16px; }
+  .moo .tx { flex:1; }
+  .moo .tx b { display:block; font:600 22px Inter; }
+  .moo .tx span { display:block; font:400 18px Inter; color:#A3A3A3; margin-top:4px; white-space:nowrap; }
+  #cards .moo .btn { margin:0; height:50px; width:158px; flex:none; font:600 19px Inter; }
+  #listo { position:absolute; left:22px; right:22px; top:1006px; height:70px; font:600 24px Inter; }
+  .ok { background:#12A594 !important; color:#fff !important; }
+
+  /* --- vista mes (calendario_mes) --- */
+  #scrMes { opacity:0; }
+  #scrMes .ceja { justify-content:space-between; align-items:center; top:96px; }
+  .chipr { display:flex; align-items:center; gap:8px; height:40px; padding:0 16px; border-radius:22px; background:#1E1E1E; border:1px solid rgba(255,255,255,.07); font:500 18px Inter; color:#D8D8D8; }
+  #mesT { position:absolute; left:22px; top:150px; font:700 54px/1.06 "Inter Display"; letter-spacing:-1.2px; }
+  #mesT i { position:absolute; right:-210px; top:28px; font:400 28px Inter; color:#D0D0D0; font-style:normal; letter-spacing:18px; }
+  #seg { position:absolute; left:20px; right:20px; top:290px; height:62px; border-radius:34px; background:#1E1E1E; border:1px solid rgba(255,255,255,.07); }
+  #segPill { position:absolute; left:5px; top:5px; width:calc(50% - 5px); height:50px; border-radius:28px; background:#F2F2F0; }
+  #seg span { position:absolute; top:0; width:50%; height:60px; display:grid; place-items:center; font:600 21px Inter; }
+  #seg .s1 { left:0; color:#0B0B0B; } #seg .s2 { right:0; color:#A8A8A8; }
+  #rej { position:absolute; left:20px; right:20px; top:370px; padding:20px 16px 24px; }
+  #rej .dl, #rej .sem { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; }
+  #rej .dl { font:500 17px Inter; color:#8A8A8A; margin-bottom:10px; }
+  #rej .sem > div { position:relative; height:64px; display:grid; place-items:center; font:500 22px Inter; color:#F0F0F0; }
+  #rej .sem > div.fu { color:#555; }
+  #rej .sem > div.hoy::before { content:""; position:absolute; left:50%; top:50%; width:52px; height:56px; margin:-28px 0 0 -26px; border-radius:14px; background:#F2F2F0; }
+  #rej .sem > div.hoy span { position:relative; color:#0B0B0B; font-weight:600; }
+  #rej .pt { position:absolute; left:50%; bottom:3px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:#24B6A9; transform:scale(0); }
+  #hoyC { position:absolute; left:20px; right:20px; top:806px; padding:26px 28px; }
+  #hoyC b { font:700 30px/1.15 "Inter Display"; letter-spacing:-.5px; }
+
+  #cursor { position:absolute; left:0; top:0; width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,.9); border:2px solid rgba(0,0,0,.25);
+            box-shadow:0 8px 22px rgba(0,0,0,.45); z-index:70; opacity:0; }
+  #onda { position:absolute; left:0; top:0; width:70px; height:70px; border-radius:50%; border:3px solid #24B6A9; z-index:69; opacity:0; }
+
+  /* píldora «Solo lectura» */
+  #lect { position:absolute; right:150px; top:533px; padding:16px 26px; border-radius:40px; background:#151515; color:#F5F5F5; font:500 26px Inter; white-space:nowrap;
+          box-shadow:0 24px 50px rgba(40,50,90,.28); z-index:28; opacity:0; display:flex; align-items:center; gap:12px; }
+  #lect i { width:10px; height:10px; border-radius:50%; background:#24B6A9; }
+
+  /* tarjetas de Fechas clave (estilo modelo-pro) con etiqueta de origen */
+  .tarjeta { position:absolute; left:0; top:0; width:620px; padding:26px 30px 24px; border-radius:32px; background:#151515; color:#F5F5F5; z-index:12;
+             box-shadow:0 40px 80px rgba(40,50,90,.28); font-family:Inter; opacity:0;
+             background-image: radial-gradient(120% 70% at 50% 115%, rgba(70,80,105,.30), rgba(0,0,0,0) 60%); }
+  .tarjeta .hh { font:500 22px Inter; color:#9a9a9a; }
+  .tarjeta .tt { font:600 36px Inter; margin:6px 0 14px; letter-spacing:-.5px; }
+  .orig { display:inline-flex; align-items:center; gap:10px; height:40px; padding:0 14px 0 10px; border-radius:12px; background:rgba(255,255,255,.08); font:500 20px Inter; color:#B5B5B5; }
+  .orig img, .orig .mi { width:22px; height:22px; border-radius:6px; flex:none; }
+  .orig .mi { background:#2F6BD8; display:grid; place-items:center; }
+  #contador { position:absolute; left:60px; width:880px; top:1420px; text-align:center; font:600 60px "Inter Display"; letter-spacing:-2px; opacity:0; z-index:20; white-space:nowrap; }
+
+  /* clímax */
+  #clim { position:absolute; inset:0; z-index:30; transform-origin:540px 960px; }
+  #l1 { position:absolute; left:60px; width:880px; top:720px; text-align:center; font:600 96px/1 "Inter Display"; letter-spacing:-3.5px; opacity:0; white-space:nowrap; }
+  #l2 { position:absolute; left:60px; width:880px; top:840px; text-align:center; font:600 200px/1 "Inter Display"; letter-spacing:-7px; color:#12A594; opacity:0; white-space:nowrap; }
+  #dpt { display:inline-block; }
+  .orb { position:absolute; left:540px; top:880px; width:0; height:0; }
+  .orb .bal { z-index:1; }
+
+  /* cierre (textos exactos de modelo-pro) */
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; }
+  #marca .wordmark { color:#0B0B0B; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#0B0B0B; color:#F5F5F5; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#7A8090; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#12A594; z-index:45; opacity:0; }
+</style></head>
+<body><div id="stage">
+  <div id="fondo"><div class="bl" id="b1"></div><div class="bl" id="b2"></div><div class="bl" id="b3"></div></div>
+
+  <!-- 1 · gancho -->
+  <div class="pal" id="w0">Moodle.</div>
+  <div class="pal" id="w1">Google.</div>
+  <div class="pal" id="w2">Outlook.</div>
+  <div class="pal" id="w3">Tu cabeza.</div>
+  <div class="sub" id="s1" style="top:330px"><em class="gris">Cuatro sitios.</em><br>Ninguno se habla.</div>
+  <div class="sub" id="s2" style="top:330px">Conéctalos<br><em class="teal">una vez.</em></div>
+  <div class="sub" id="s3" style="top:300px">Y todo cae<br><em class="teal">en tu mes.</em></div>
+
+  <div id="cam"></div>
+
+  <div class="tarjeta" id="k0"><div class="hh">Lun 14 dic · 23:59</div><div class="tt">Entrega · Práctica 3</div><span class="orig" id="g0"></span></div>
+  <div class="tarjeta" id="k1"><div class="hh">Mié 16 dic · 9:00 – 11:00</div><div class="tt">Parcial · Estadística</div><span class="orig" id="g1"></span></div>
+  <div class="tarjeta" id="k2"><div class="hh">Jue 17 dic · 12:00 – 13:00</div><div class="tt">Revisión del proyecto</div><span class="orig" id="g2"></span></div>
+  <div class="tarjeta" id="k3"><div class="hh">Vie 18 dic · 14:30</div><div class="tt">Comida de empresa</div><span class="orig" id="g3"></span></div>
+  <div id="contador"><span class="teal">Todo junto</span> · nada a mano</div>
+
+  <div id="tiles"></div>
+  <div id="lect"><i></i>Solo lectura · nunca cambia nada</div>
+
+  <div id="clim">
+    <div id="l1">Lo que ya tienes,</div>
+    <div id="l2"><span id="dtx">dentro</span><span id="dpt">.</span></div>
+    <div id="orbs"></div>
+  </div>
+
+  <div id="punto"></div>
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), U = renna.ui;
+const IMGS = ["../../anim/logos/apple_calendario.svg", "../../anim/logos/google_calendar.png", "../../anim/logos/moodle.svg"];
+Promise.all([document.fonts.load("600 170px 'Inter Display'"), document.fonts.load("700 200px 'Inter Display'"), document.fonts.load("500 22px Inter"),
+             document.fonts.load("600 36px Inter"), document.fonts.load("400 21px Inter"), document.fonts.load("700 50px 'Inter Display'"),
+             ...IMGS.map((s) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = s; }))])
+  .then(() => document.fonts.ready).then(construir);
+function construir() {
+const BEATS = [0.07,0.6,1.18,1.67,2.16,2.6,3.09,3.58,4.09,4.57,5.09,5.57,6.08,6.57,7.08,7.59,8.08,8.59,9.08,9.59,10.1,10.59,11.1,11.59,12.07,12.59,13.1,13.58,14.07,14.54,15.02];
+const B = (n) => { const i = Math.floor(n), f = n - i, a = BEATS[i], b = BEATS[i+1] ?? a + 0.49; return +(a + f * (b - a)).toFixed(3); };
+
+// ── piezas ──
+const birrete = (c, t) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}"><path d="M12 5 2 9.5 12 14l10-4.5z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.6v4.2c1.4 1.3 3.3 2 5.5 2s4.1-.7 5.5-2v-4.2M21 9.8v4.6" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const calMas = `<svg viewBox="0 0 24 24" width="32" height="32"><rect x="2.5" y="4.5" width="16" height="14" rx="3" fill="none" stroke="#4C7BF4" stroke-width="2"/><path d="M2.5 9h16M7 2.5v3.5M14 2.5v3.5" stroke="#4C7BF4" stroke-width="2"/><circle cx="18.5" cy="18" r="4.5" fill="#4C7BF4"/><path d="M18.5 15.6v4.8M16.1 18h4.8" stroke="#0B0B0B" stroke-width="1.6"/></svg>`;
+const baldosa = (id, tipo) => {
+  if (tipo === "A") return `<div class="bal" id="${id}"><img class="ap" src="${IMGS[0]}" width="84" height="84"></div>`;
+  if (tipo === "G") return `<div class="bal" id="${id}"><img src="${IMGS[1]}" width="78" height="84"></div>`;
+  if (tipo === "M") return `<div class="bal ancha" id="${id}"><img src="${IMGS[2]}" width="156" height="40"></div>`;
+  return `<div class="bal" id="${id}"><div class="ol">${U.icono("calendario", "#FFFFFF", 48)}</div></div>`;   // Outlook: icono propio neutro
+};
+$("#tiles").innerHTML = baldosa("tM", "M") + baldosa("tG", "G") + baldosa("tO", "O") + baldosa("tA", "A");
+$("#orbs").innerHTML = ["A", "G", "O", "M"].map((t, i) => `<div class="orb" id="orb${i}">${baldosa("o" + t, t)}</div>`).join("");
+const orig = [`${birrete("#9C7CC4", 22)}Moodle`, `<img src="${IMGS[1]}" style="border-radius:0;width:20px;height:22px">Google`,
+              `<span class="mi">${U.icono("calendario", "#FFFFFF", 15)}</span>Outlook`, `<img src="${IMGS[0]}">Apple`];
+orig.forEach((h, i) => { $("#g" + i).innerHTML = h; });
+
+// ── móvil: «Tu calendario» y vista mes ──
+$("#cam").innerHTML = U.movil("movil");
+const dias = []; for (let d = 30; d <= 30; d++) dias.push([d, "fu"]);
+for (let d = 1; d <= 31; d++) dias.push([d, ""]); for (let d = 1; d <= 3; d++) dias.push([d, "fu"]);
+const semanas = []; for (let w = 0; w < 5; w++) semanas.push(dias.slice(w * 7, w * 7 + 7));
+$("#movil .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="scr" id="scrConectar">
+    <div class="ceja"><b>‹</b>Se guarda solo</div>
+    <h1>Tu calendario</h1>
+    <div class="intro">Google, Outlook, iCloud o Moodle: lo que ya tienes, dentro.</div>
+    <div id="cards">
+      <div class="card"><div class="fila"><span class="ic-cal">${U.icono("calendario", "#4C7BF4", 32)}</span>Calendario de Apple</div>
+        <div class="lee">Solo lo leo: nunca cambio nada.</div>
+        <div class="btn" id="bA">Conectar con Apple</div></div>
+      <div class="card"><div class="fila"><span class="ic-cal">${calMas}</span>Otros calendarios</div>
+        <div class="btn" id="bG">Conectar con Google</div>
+        <div class="btn" id="bO">Conectar con Microsoft</div></div>
+      <div class="card"><div class="moo"><span class="ic-cal">${birrete("#9C7CC4", 32)}</span>
+        <div class="tx"><b>Conectar Moodle</b><span>Tus entregas pendientes</span></div>
+        <div class="btn" id="bM">Conectar</div></div></div>
+    </div>
+    <div class="btn" id="listo">Listo</div>
+  </div>
+  <div class="scr" id="scrMes">
+    <div class="ceja"><span>Calendario</span><span class="chipr">${U.icono("reloj", "#D8D8D8", 20)}Ritual 19:00</span></div>
+    <div id="mesT">Diciembre<br>2026<i>‹ ›</i></div>
+    <div id="seg"><div id="segPill"></div><span class="s1">Todo</span><span class="s2">Fechas clave</span></div>
+    <div class="card" id="rej">
+      <div class="dl"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      ${semanas.map((s) => `<div class="sem">${s.map(([d, c]) => `<div class="${c}${!c && d === 11 ? " hoy" : ""}" ${!c ? `id="d${d}"` : ""}><span>${d}</span>${!c && [14, 16, 17, 18].includes(d) ? `<i class="pt"></i>` : ""}</div>`).join("")}</div>`).join("")}
+    </div>
+    <div class="card" id="hoyC"><b>Hoy · viernes,<br>11 de diciembre</b></div>
+    ${U.tabs("calendario")}
+  </div>
+  <div id="onda"></div><div id="cursor"></div>
+`);
+
+// ── medidas (antes de mover nada): botones y celdas en coordenadas del escenario y de la pantalla ──
+const pan = $("#movil .pantalla").getBoundingClientRect();
+const centro = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, px: r.left + r.width / 2 - pan.left, py: r.top + r.height / 2 - pan.top }; };
+const BT = { A: centro($("#bA")), G: centro($("#bG")), O: centro($("#bO")), M: centro($("#bM")) };
+const segR = $("#seg .s2").getBoundingClientRect();
+gsap.set("#scrMes", { opacity: 1 });
+const CEL = { 14: centro($("#d14")), 16: centro($("#d16")), 17: centro($("#d17")), 18: centro($("#d18")) };
+const SEG2 = centro($("#seg .s2"));
+gsap.set("#scrMes", { opacity: 0 });
+const OX = 540, OY = 1080;   // origen de transformación del móvil (50% 40%)
+const enMovil = (p, s, dy = 0) => ({ x: OX + (p.x - OX) * s, y: OY + (p.y - OY) * s + dy });
+// punto de «dentro.» (en coordenadas de #clim, sin zoom) y punto de «Renna.»
+const dr = $("#dpt").getBoundingClientRect(), l2r = $("#l2").getBoundingClientRect();
+const DOT = { x: dr.left + dr.width / 2 - 2, y: l2r.top + l2r.height * 0.80 };
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
+const kH = [0, 1, 2, 3].map((i) => $("#k" + i).offsetHeight);
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+CustomEase.create("nace", "0.5,0,0.25,1.12");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+gsap.set("#movil", { opacity: 0, x: 1300 });
+gsap.set(".bal", { xPercent: -50, yPercent: -50, opacity: 0 });
+gsap.set("#cursor, #onda", { xPercent: -50, yPercent: -50 });
+gsap.set(".tarjeta", { opacity: 0 });
+
+// fondo vivo: las manchas respiran todo el vídeo
+TL.to("#b1", { x: 160, y: 120, duration: 16, ease: "sine.inOut" }, 0)
+  .to("#b2", { x: -200, y: -160, duration: 16, ease: "sine.inOut" }, 0)
+  .to("#b3", { x: 140, y: -100, duration: 16, ease: "sine.inOut" }, 0);
+
+// ── 1 · gancho: Moodle. / Google. / Outlook. / Tu cabeza. (una por beat) ──
+const FILA = { tM: [352, 620, -6], tG: [572, 600, 3], tO: [760, 620, -2] };
+["tM", "tG", "tO"].forEach((t, i) => {
+  const w = "#w" + i, d = i === 0 ? 0.22 : 0.32;
+  TL.fromTo(w, { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: d }, i === 0 ? 0 : B(i))
+    .to(w, { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, B(i + 1) - 0.12)
+    // la baldosa nace detrás de la palabra y sube encima de ella
+    .fromTo("#" + t, { opacity: 0, x: 540, y: 900, scale: 0.6, rotation: 0, filter: "blur(20px)" },
+                     { opacity: 1, x: 540, y: 735, scale: 1.2, filter: "blur(0px)", duration: 0.4, immediateRender: false }, i === 0 ? 0.02 : B(i))
+    // en el beat siguiente se aparca en su sitio de la fila, y queda desenfocada detrás de la palabra nueva
+    .to("#" + t, { x: FILA[t][0], y: FILA[t][1], rotation: FILA[t][2], scale: 0.92, filter: "blur(4px)", opacity: 0.85, duration: 0.4 }, B(i + 1) - 0.04);
+});
+TL.fromTo("#w3", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35 }, B(3))
+  .to("#w3", { x: 14, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, 1.93)
+  .to("#b1", { backgroundColor: "#EADDE0", duration: 0.5 }, 1.93);
+["#tM", "#tG", "#tO"].forEach((t, i) => TL.to(t, { x: "+=10", duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, 1.93 + i * 0.02));
+TL.to("#w3", { x: -1400, filter: "blur(30px)", duration: 0.42, ease: "latigo" }, B(4) - 0.1)
+  .to("#b1", { backgroundColor: "#BDEBE5", duration: 0.8 }, B(4));
+// «Cuatro sitios. / Ninguno se habla.»: las baldosas bajan y se separan (desconectadas)
+TL.fromTo("#s1", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(5))
+  .to("#tM", { x: 262, y: 930, rotation: -10, scale: 1.35, opacity: 1, filter: "blur(0px)", duration: 1.4, ease: "sine.inOut" }, B(5) - 0.1)
+  .to("#tG", { x: 560, y: 1010, rotation: 7, scale: 1.35, opacity: 1, filter: "blur(0px)", duration: 1.4, ease: "sine.inOut" }, B(5) - 0.1)
+  .to("#tO", { x: 830, y: 930, rotation: 4, scale: 1.35, opacity: 1, filter: "blur(0px)", duration: 1.4, ease: "sine.inOut" }, B(5) - 0.1)
+  .to("#tG", { opacity: 0.55, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, B(6))
+  .to("#tO", { opacity: 0.55, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, B(7))
+  .to("#s1", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(8) - 0.15);
+
+// ── 2 · «Conéctalos una vez.»: el móvil entra con latigazo y cada baldosa vuela a su botón ──
+const LADO = { tM: [150, 880, -8], tG: [935, 800, 6], tO: [935, 1080, -4] };
+TL.fromTo("#movil", { opacity: 1, x: 1300, y: 0, rotationX: 0, rotationY: -35, rotationZ: 6, filter: "blur(26px)", scale: 1.15 },
+                    { x: 0, y: 0, rotationX: 0, rotationY: -10, rotationZ: 0, filter: "blur(0px)", scale: 0.98, duration: 0.6, ease: "latigo", immediateRender: false }, B(8) - 0.1);
+Object.entries(LADO).forEach(([t, [x, y, r]], i) => TL.to("#" + t, { x, y, rotation: r, scale: 1, filter: "blur(2px)", duration: 0.6, ease: "latigo" }, B(8) - 0.1 + i * 0.03));
+TL.fromTo("#s2", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(9))
+  .fromTo("#tA", { opacity: 0, x: 150, y: 1180, scale: 0, rotation: -14 }, { opacity: 1, scale: 1, rotation: 5, filter: "blur(2px)", duration: 0.4, ease: "back.out(2)", immediateRender: false }, B(9));
+// cámara: empuje lento hasta el latigazo
+const tPush = B(9), dPush = B(14) - B(9);
+TL.to("#movil", { scale: 1.08, rotationY: 6, rotationX: 3, duration: dPush, ease: "sine.inOut" }, tPush);
+const sPush = (t) => 0.98 + 0.10 * (0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - tPush) / dPush))) / 2);
+// cursor
+TL.fromTo("#cursor", { opacity: 0, x: 400, y: 700, scale: 1.2 }, { opacity: 1, x: BT.A.px + 120, y: BT.A.py + 60, scale: 1, duration: 0.3, immediateRender: false }, B(9) + 0.15);
+[["tA", "A", "#bA", "✓ Apple conectado"], ["tG", "G", "#bG", "✓ Google conectado"], ["tO", "O", "#bO", "✓ Microsoft conectado"], ["tM", "M", "#bM", "✓ Conectado"]].forEach(([t, k, b, txt], j) => {
+  const tb = B(10 + j), p = enMovil(BT[k], sPush(tb));
+  TL.to("#cursor", { x: BT[k].px + (k === "M" ? 20 : 90), y: BT[k].py + 4, duration: 0.26, ease: "power2.inOut" }, tb - 0.3)
+    .to("#" + t, { x: p.x, y: p.y, rotation: 0, scale: 0.25, filter: "blur(8px)", duration: 0.35, ease: "latigo" }, tb - 0.35)
+    .set("#" + t, { opacity: 0 }, tb + 0.01)
+    .to("#cursor", { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, tb - 0.04)
+    .set("#onda", { x: BT[k].px + (k === "M" ? 20 : 90), y: BT[k].py + 4 }, tb)
+    .fromTo("#onda", { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 2.4, duration: 0.4, ease: "power2.out", immediateRender: false }, tb)
+    .to(b, { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, tb - 0.02)
+    .to(b, { text: txt, duration: 0.01 }, tb)
+    .to(b, { backgroundColor: "#12A594", color: "#FFFFFF", duration: 0.12 }, tb);
+});
+// píldora «Solo lectura · nunca cambia nada» (en el gesto de Moodle)
+TL.fromTo("#lect", { opacity: 0, scale: 0, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, B(13) + 0.03)
+  .to("#cursor", { opacity: 0, y: "+=40", duration: 0.2 }, B(13) + 0.3)
+  .to("#s2, #lect", { opacity: 0, y: "-=30", filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(14) - 0.2);
+
+// ── 3 · latigazo a la vista mes: «Y todo cae en tu mes.» ──
+TL.to("#movil", { rotationY: -24, scale: 1.03, x: -40, filter: "blur(18px)", duration: 0.2, ease: "power2.in" }, B(14))
+  .to("#movil", { rotationY: -8, scale: 1.0, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power2.out" }, B(14) + 0.2)
+  .set("#scrConectar", { opacity: 0 }, B(14) + 0.2)
+  .set("#scrMes", { opacity: 1 }, B(14) + 0.2)
+  .fromTo("#s3", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, immediateRender: false }, B(14) + 0.1);
+// B15: pulsación en «Fechas clave»
+TL.fromTo("#cursor", { opacity: 0, x: SEG2.px + 70, y: SEG2.py + 110, scale: 1.1 }, { opacity: 1, x: SEG2.px + 30, y: SEG2.py + 6, scale: 1, duration: 0.3, immediateRender: false }, B(15) - 0.34)
+  .to("#cursor", { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, B(15) - 0.04)
+  .set("#onda", { x: SEG2.px + 30, y: SEG2.py + 6 }, B(15))
+  .fromTo("#onda", { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 2.4, duration: 0.4, ease: "power2.out", immediateRender: false }, B(15))
+  .to("#segPill", { x: segR.width - 5, duration: 0.3 }, B(15))
+  .to("#seg .s1", { color: "#A8A8A8", duration: 0.2 }, B(15))
+  .to("#seg .s2", { color: "#0B0B0B", duration: 0.2 }, B(15) + 0.05)
+  .to("#rej .sem > div:not(#d11):not(#d14):not(#d16):not(#d17):not(#d18)", { opacity: 0.3, duration: 0.3 }, B(15))
+  .to("#cursor", { opacity: 0, y: "+=40", duration: 0.2 }, B(15) + 0.3);
+// el móvil se aleja (profundidad de campo) y de cada día nace su tarjeta, una por beat
+const tRec = B(16), eRec = (t) => { const u = Math.min(1, Math.max(0, (t - tRec) / 1)); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+TL.to("#movil", { scale: 0.82, y: 80, filter: "blur(6px)", opacity: 0.55, duration: 1, ease: "power2.inOut" }, tRec);
+const POS = [[230, 530, -5], [230, 738, 4], [230, 946, -3], [230, 1154, 5]];
+[14, 16, 17, 18].forEach((d, i) => {
+  const t = B(16 + i), e = eRec(t), c = enMovil(CEL[d], 1 - 0.18 * e, 80 * e);
+  TL.fromTo(`#d${d} .pt`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t)
+    .fromTo("#k" + i, { opacity: 0, x: c.x - 310, y: c.y - kH[i] / 2, scale: 0.3, rotation: 0, filter: "blur(20px)" },
+                      { opacity: 1, x: POS[i][0], y: POS[i][1], scale: 1, rotation: POS[i][2], filter: "blur(0px)", duration: 0.5, ease: "nace", immediateRender: false }, t - 0.06)
+    .fromTo(`#g${i}`, { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + 0.22)
+    .to("#k" + i, { y: POS[i][1] - 26, rotation: POS[i][2] * 0.4, duration: B(22) - 0.27 - B(19.5), ease: "sine.inOut" }, B(19.5));
+});
+TL.to("#movil", { opacity: 0, y: 900, filter: "blur(20px)", duration: 0.5, ease: "power3.in" }, B(20) - 0.15)
+  .fromTo("#contador", { opacity: 0, scale: 0.8, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(2)", immediateRender: false }, B(20))
+  .to(".tarjeta", { opacity: 0, scale: 0.9, filter: "blur(20px)", y: "-=200", duration: 0.34, stagger: 0.03, ease: "power3.in" }, B(22) - 0.3)
+  .to("#contador, #s3", { opacity: 0, y: "-=30", filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(22) - 0.25)
+
+
+// ── 4 · «Lo que ya tienes, / dentro.»: las baldosas vuelven, orbitan y se funden en el punto ──
+TL.fromTo("#l1", { opacity: 0, scale: 1.15, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, immediateRender: false }, B(22))
+  .fromTo("#l2", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, immediateRender: false }, B(23))
+  .fromTo("#clim", { scale: 1 }, { scale: 1.04, duration: B(25) - B(22), ease: "none", immediateRender: false }, B(22));
+const OFF = [[-330, -300], [330, -300], [-340, 310], [340, 310]], ESQ = [[-900, -1200], [900, -1200], [-900, 1200], [900, 1200]];
+const tFus = B(24) - 0.3, giro = 8;
+OFF.forEach(([ox, oy], i) => {
+  const th = -giro * Math.PI / 180, vx = DOT.x - 540, vy = DOT.y - 880;
+  const tx = vx * Math.cos(th) - vy * Math.sin(th), ty = vx * Math.sin(th) + vy * Math.cos(th);
+  const el = `#orb${i} .bal`;
+  TL.fromTo(el, { opacity: 0, x: ESQ[i][0], y: ESQ[i][1], scale: 1, filter: "blur(16px)" },
+                { opacity: 1, x: ox, y: oy, filter: "blur(4px)", duration: 0.55, immediateRender: false }, B(22) + i * 0.04)
+    .fromTo(`#orb${i}`, { rotation: 0 }, { rotation: giro, duration: tFus - B(22), ease: "none", immediateRender: false }, B(22))
+    .to(el, { x: tx, y: ty, scale: 0.1, filter: "blur(10px)", duration: 0.3, ease: "latigo" }, tFus + i * 0.015)
+    .set(el, { opacity: 0 }, B(24) + 0.02);
+});
+TL.to("#dpt", { scale: 1.6, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "50% 80%" }, B(24));
+
+// ── 5 · cierre: el punto de «dentro.» vuela y se convierte en el de «Renna.» ──
+const tSal = B(25) - 0.2, zS = 1 + 0.04 * (tSal - B(22)) / (B(25) - B(22));
+const pX = 540 + (DOT.x - 540) * zS - 17, pY = 960 + (DOT.y - 960) * zS - 17;
+TL.to("#l1, #dtx", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, tSal)
+  .set("#dpt", { opacity: 0 }, tSal)
+  .fromTo("#punto", { opacity: 0, x: pX, y: pY, scale: 0.95, backgroundColor: "#12A594" }, { opacity: 1, duration: 0.01, immediateRender: false }, tSal)
+  .to("#punto", { x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo" }, B(25))
+  .to("#punto", { backgroundColor: "#24B6A9", duration: 0.4, ease: "none" }, B(25));
+const sw = new SplitText("#wm", { type: "chars" });
+TL.fromTo(sw.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.06, immediateRender: true }, B(25.5))
+  .fromTo("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(27))
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(28))
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(29))
+  .to({}, { duration: 0.3 }, 15.6);
+window.DUR = 15.9;
+
+// efectos de sonido (anim/sfx): cosidos a los mismos beats que la animación (tabla del guion)
+window.SFX = [
+  // 1 · gancho
+  { t: B(0), s: "whoosh_corto", v: 0.45 }, { t: B(1), s: "whoosh_corto", v: 0.45 }, { t: B(2), s: "whoosh_corto", v: 0.45 },
+  { t: B(3), s: "impacto", v: 0.75 },
+  { t: B(4) - 0.12, s: "whoosh", v: 0.85 }, { t: B(5), s: "swoosh_entra", v: 0.35 },
+  { t: B(6), s: "tick", v: 0.35 }, { t: B(7), s: "tick", v: 0.35 },
+  // 2 · conexiones: un clic por beat (el «✓ Conectado» es visual)
+  { t: B(8) - 0.12, s: "whoosh", v: 0.9 },
+  { t: B(9), s: "swoosh_entra", v: 0.3 }, { t: B(9), s: "pop", v: 0.4 },
+  { t: B(10), s: "clic", v: 0.8 }, { t: B(11), s: "clic", v: 0.8 }, { t: B(12), s: "clic", v: 0.8 }, { t: B(13), s: "clic", v: 0.8 },
+  // 3 · vista mes y Fechas clave
+  { t: B(14) - 0.05, s: "whoosh_grave", v: 0.7 }, { t: B(15), s: "clic", v: 0.8 },
+  { t: B(16), s: "pop", v: 0.6 }, { t: B(17), s: "pop", v: 0.6 }, { t: B(18), s: "pop", v: 0.6 }, { t: B(19), s: "pop", v: 0.6 },
+  { t: B(20), s: "pop_agudo", v: 0.45 }, { t: B(22) - 0.28, s: "whoosh", v: 0.8 },
+  // 4-5 · dentro. y cierre
+  { t: B(23), s: "impacto", v: 0.55 }, { t: B(24), s: "pop", v: 0.5 },
+  { t: B(25.5), s: "brillo", v: 0.6 }, { t: B(28), s: "pop", v: 0.55 },
+];
+window.listo = true;
+}
+</script>
+</body></html>

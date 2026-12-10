@@ -16,3 +16,17 @@ Comprobado: beats y golpes citados existen en `musica.json` (dropbox: 0,07 / 1,1
 **Puntuación final:** gancho 4 · claridad 5 · conexión 5 · descarga 4 · originalidad 4 · encaje 4 · viabilidad 4 → **guion-ok**.
 
 **Para edición:** el gancho abre con «Moodle.» a 0,07 s: que se lea ya en el fotograma de 0,25. Las baldosas de logo, pequeñas y sobrias (nunca como si fueran de Renna). Si la fila de baldosas + «Tu cabeza.» se ve recargada, bajarlas a 112 px. El abanico de tarjetas recuerda a modelo-pro: diferenciadlo con las etiquetas de origen y el nacimiento desde la celda del día, que es lo nuevo.
+
+## 2026-12-10 · animación
+- `escena.html` montada entera sobre el esqueleto de modelo-pro: B(n) con la tabla real de dropbox, manchas que respiran, kit renna-ui, cierre con los textos exactos y `window.SFX` = tabla del guion (sin glitch, riser ni check). DUR 15,9. Sin rAF/setTimeout/Math.random; fromTo posteriores con `immediateRender:false`.
+- Gancho: «Moodle.» legible ya a 0,25 s. Cada baldosa nace detrás de la palabra (blur 20 → nítida, escala 1,2) y se aparca en la fila al beat siguiente, desenfocada (profundidad de campo). Temblor de 1,93 con baldosas desfasadas y mancha #EADDE0.
+- Baldosa de Moodle **apaisada** (196×112): su logo es el wordmark completo y en 132×132 no se leía. Outlook = baldosa con cuadrado #2F6BD8 + icono propio (nunca su logo).
+- «Cuatro sitios. / Ninguno se habla.»: las baldosas bajan al centro (y≈930-1010) a escala 1,35 en vez de y≈720; con la fila alta la mitad inferior quedaba vacía 1,5 s.
+- Escena 2: pantalla «Tu calendario» calcada de las capturas (cabecera, tres tarjetas, Listo). Las baldosas vuelan a su botón (posición calculada con el empuje de cámara) y el botón pasa a teal. Textos cambiados a «✓ Apple conectado / ✓ Google conectado / ✓ Microsoft conectado» (Moodle: «✓ Conectado»), porque con cuatro «✓ Conectado» iguales sin sonido no se sabía qué se había conectado. Píldora «Solo lectura» anclada con `right:150px` (borde 930) y back.out(1.7) para que el rebote no salga de la zona segura.
+- Escena 3: latigazo con desenfoque y cambio de pantalla en B14+0,2. Vista mes hecha a mano (nov 30 → ene 3, hoy vie 11 en baldosa clara). En B15 el segmento se desliza y se atenúan los días salvo 11/14/16/17/18. Las tarjetas nacen de su celda (ease propio «nace», arranque 0,06 s antes para que se vea el origen) con etiqueta de origen y logo mini. Tarjetas a y=530/738/946/1154.
+- Cambio respecto al guion: el móvil **sale en B20−0,15**, antes del contador. Detrás de «Todo junto» (teal) estaba el móvil gris y no se leía. Las tarjetas salen más rápido (B22−0,3, 0,34 s) para que no se crucen con «Lo que ya tienes,».
+- Escena 4: las cuatro baldosas entran desde las esquinas, orbitan 8° (separadas para no pisar «dentro.») y se funden en el punto en B24. Ese punto se queda solo y es el de «Renna.»: está casi en el mismo sitio, así que el vuelo es corto y limpio.
+- Para montaje y acabado:
+  - el «scale 1.05 yoyo» de cada tarjeta lo sustituye el rebote del ease «nace»;
+  - el fundido de salida de «Lo que ya tienes, dentro.» (power2.in) a 12,5 s aún está casi entero, así que se podría adelantar 0,05;
+  - el cursor tapa un instante el texto del botón al pulsar.
