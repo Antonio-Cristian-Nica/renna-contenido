@@ -403,7 +403,9 @@ window.SFX = [
   { t: B(16), s: "pop", v: 0.6 }, { t: B(17), s: "pop", v: 0.6 }, { t: B(18), s: "pop", v: 0.6 }, { t: B(19), s: "pop", v: 0.6 },
   { t: B(20), s: "pop_agudo", v: 0.45 }, { t: B(22) - 0.28, s: "whoosh", v: 0.8 },
   // 4-5 · dentro. y cierre
-  { t: B(23), s: "impacto", v: 0.55 }, { t: B(24), s: "pop", v: 0.5 }, { t: B(25.5) - 0.36, s: "whoosh_corto", v: 0.3 },
+  // 12,0-12,9 descargado: fusión (pop 12,07) y wordmark (brillo 12,84). El cruce del punto (12,48) cae en un golpe
+  // fuerte de la pista (12,47): lo suena la música, sin whoosh propio (antes eran 3 efectos en 0,8 s).
+  { t: B(23), s: "impacto", v: 0.55 }, { t: B(24), s: "pop", v: 0.5 },
   { t: B(25.5), s: "brillo", v: 0.6 }, { t: B(28), s: "pop", v: 0.55 },
 ];
 window.listo = true;

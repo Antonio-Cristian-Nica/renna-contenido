@@ -59,3 +59,34 @@ Revisado contra los beats reales de navidad_3 (`musica.json`): todos los eventos
 - En 6,5 s se ve un instante la pantalla «Hoy» con la isla ya recogida, antes del mapa. Es un paso de una décima y a mí me parece correcto.
 - El SFX `tick` de B10 sigue (está en la lista del guion, aunque el revisor dijo haber quitado «un tick»).
 - No he tocado `estado`.
+
+## 2026-12-10 · música y acabado
+
+**Música.** `navidad_3.mp3` desde 0 (es la primera navideña del calendario y la anterior pieza no usa esta pista). He medido la energía (RMS cada 0,1 s): hay un valle real en 16,5-17,1 s, antes del golpe de 17,2. Con `DUR = 16,90`, el vídeo acaba dentro del valle, en final de frase. El fundido de 1 s de `render.js` deja la música en −8 dB a 16,5 s y en casi silencio a 16,8 s. El valle de 12,5-12,9 («Te sobran 2 minutos.») se queda sin efectos.
+
+**Efectos (`window.SFX`).** He medido el pico de cada wav (whoosh 0,24 s · whoosh_corto 0,16 · whoosh_grave 0,43 · riser 1,46 · brillo 0,12; check, ding, clic y pop en el ataque) y he adelantado cada efecto para que el pico caiga en el tramo más rápido de su movimiento.
+- **Gancho.** Fuera el whoosh_corto de B1: había tres whoosh en 0,9 s más el swoosh de B3. Quedan B0 y B2−0,06.
+- **«y sigues en el sofá.».** Fuera el pop. Es un texto que sube, no una etiqueta, y el silencio deja respirar el chiste.
+- **Tick de B10.** Lo quito, como pedía el revisor. Tick (5,13), ding (5,64) y clic (6,13) metían tres efectos en un segundo, y el tick (0,02 s a 0,45) ni se oía bajo la música. La elipsis ya se ve en la rueda de dígitos y la barra de estado.
+- **Mapa.** whoosh_grave a B13−0,25 (pico en mitad de la inclinación, 6,87 s). El riser se mueve de B14 a B19−1,46: crece hasta la llegada y no se agota en B17.
+- **Vuelo del 20:58.** El whoosh pasa a B21−0,04, con el pico en mitad del vuelo.
+- **Cierre.** Whoosh del punto a B26−0,02. El brillo pasa de B26,5 (13,68) a B26+0,43, para que su pico coincida con el aterrizaje del punto en «Renna.» (13,97).
+- **Volúmenes.** Whoosh de 0,85 a 0,75/0,7. Check de la llegada de 0,6 a 0,75, por ser golpe clave.
+
+Mezcla medida (render de prueba a 30 fps, `/tmp/prueba_2000.mp4`): media −16,2 dB, igual que la música sola (−16,1 dB); pico −1,1 dB, sin saturar. Comparando la envolvente con la música sola, solo la notificación de B4 sobresale (+5 dB); el resto queda por debajo gracias al ducking. Como mucho hay 2 efectos por segundo; las capas simultáneas (notificación + impacto, check + pop) cuentan como uno.
+
+**Arreglos de imagen:**
+- **Anillo del toque.** Salía en la esquina superior izquierda (0,0) en 6,2-6,5 s, en lugar de rodear el dedo: el `fromTo` solo llevaba x/y en el «from». Ahora lleva x/y también en el «to», y está comprobado fotograma a fotograma.
+- **Horas.** La barra de estado iba de 20:45 a 20:58 mientras el contador bajaba a «1 min», y quedaba «20:58 · 1 min · Llegas 20:58». Ahora va de 20:45 a 20:57, como pide el guion: a 1 min de llegar a las 20:58. Con eso la cadena cuadra entera: 20:41 → «Sal en 4 min» → 20:45 → 13 min → 20:57 → llegas 20:58 → cena 21:00 → sobran 2.
+
+**Textos.**
+- Ortografía y tildes revisadas: cuándo, Pérgola, sofá, días, «Hoy · vie, 11 dic».
+- Todos los datos son inventados: Calle del Olmo, Av. de los Tilos, Plaza de la Luz, Restaurante La Pérgola, mapa con semilla 1211. No hay ni ciudad ni comercio real.
+- Contraste en oscuro correcto (gris #8A8F98 y #9A9A9A sobre #0A0A0A).
+- El cierre es idéntico al oscuro del 12-10, con los textos exactos de `modelo-pro`.
+- El encabezado (texto y descripción humana sin hashtags) está bien; no lo toco.
+- Lo más pequeño sigue siendo la pantalla «Hoy» desenfocada del fondo de la escena 2. Es decorativa y se queda así a propósito.
+
+**Contrato.** `window.TL` en pausa. Sin rAF, setTimeout ni Math.random. Película mirada hoja a hoja (5 hojas) y 5 fotogramas del mp4 revisados (0,25 · 2,3 · 6,25 · 9,9 · 13,97).
+
+**Para el encargado.** En el guion, la lista de SFX todavía incluye el tick de B10, el whoosh_corto de B1 y el pop de B5. Los he quitado a propósito por los motivos de arriba.
