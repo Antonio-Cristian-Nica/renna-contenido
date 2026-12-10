@@ -90,3 +90,23 @@ Mezcla medida (render de prueba a 30 fps, `/tmp/prueba_2000.mp4`): media −16,2
 **Contrato.** `window.TL` en pausa. Sin rAF, setTimeout ni Math.random. Película mirada hoja a hoja (5 hojas) y 5 fotogramas del mp4 revisados (0,25 · 2,3 · 6,25 · 9,9 · 13,97).
 
 **Para el encargado.** En el guion, la lista de SFX todavía incluye el tick de B10, el whoosh_corto de B1 y el pop de B5. Los he quitado a propósito por los motivos de arriba.
+
+## 2026-12-10 · encargado
+
+Película entera mirada (5 hojas, una a una) y fotogramas a tamaño completo en 3,0 · 7,75 · 9,5 · 10,5 · 12,0 s. Render de prueba a 30 fps con música y SFX (`/tmp/enc_2000.mp4`, 16,9 s, media −16,2 dB, pico −1,1 dB, sin saturar) y 4 fotogramas del mp4 revisados (1,0 · 6,2 · 8,4 · 13,97).
+
+**encargado: aprobado.**
+
+**Por qué:**
+- **Gancho.** «POV:» ya se lee a los 0,25 s y «Cena de empresa a las 21:00.» con el 21:00 en teal se entiende al momento. La isla que crece hasta «Sal en 4 min», seguida de «y sigues en el sofá.», es una situación que cualquiera reconoce: me paro.
+- **Sin sonido se entiende entero.** La cadena de horas es coherente: 20:41 → sal en 4 → toque → 13 min → llegas 20:58 → cena 21:00 → te sobran 2 minutos. Hay un solo mensaje, «te dice cuándo salir y te lleva».
+- **Nivel.** Oscuro contenido con un único acento teal y bokeh cálido sin caer en lo navideño de manual. Las tarjetas flotantes salen nítidas, las transiciones tienen intención (la isla entra en el móvil, el 20:58 vuela al centro y el punto vuela a «Renna.») y el cierre es el correcto. Está a la altura de modelo-pro y de las referencias oscuras.
+- **El mapa inclinado** (lo que dejó dicho montaje). A tamaño real se ve algo blando, pero se lee como profundidad de campo intencionada: la parte cercana está definida, las etiquetas Calle del Olmo, Av. de los Tilos y Plaza de la Luz se leen, y todo el texto importante va en las tarjetas nítidas. En un móvil y en movimiento, un espectador no lo percibe como un defecto. **No hace falta reducir inclinación ni zoom**; montaje ya comprobó que hacerlo no mejora la nitidez.
+- **Sonido.** `window.SFX` cuadra con la película: whoosh en cada latigazo, notificación en la isla, clic en el toque (6,2 s), riser hasta la llegada, check y pop en «Llegas», brillo al posarse el punto. Con silencio en el chiste y en el valle de «Te sobran 2 minutos.», no satura.
+- **Datos inventados.** Mapa con semilla 1211 del kit; Calle del Olmo, Av. de los Tilos, Plaza de la Luz y Restaurante La Pérgola son genéricos y no hay ciudad ni comercio reales.
+
+**Puntos débiles menores (no bloquean):**
+- **Escena 2 (3,5-6,5 s).** Son unos 3 s con el móvil quieto. Lo sostiene el dígito que rueda, el dedo y el toque, pero es el tramo más lento.
+- **Dos horas en la barra de estado durante el mapa.** La hora actual (20:47…) y la llegada en la isla (20:58) pueden despistar medio segundo; es como lo hace iOS.
+- **Etiqueta cortada.** En 10-11 s, la etiqueta cercana «Calle del Olmo» queda cortada por el borde de la pantalla («lle del Olmo»), como en cualquier app de mapas.
+- **«y sigues en el sofá.»** Va en gris a unos 56 px; el chiste podría pegar algo más fuerte.

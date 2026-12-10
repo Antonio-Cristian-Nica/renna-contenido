@@ -67,3 +67,22 @@ Comprobado: beats y golpes citados existen en `musica.json` (dropbox: 0,07 / 1,1
 - **Cierre:** los textos son exactamente los de modelo-pro: «Renna.», «Reordena tu vida.», «Ya en el App Store» y «3 días gratis · para iPhone».
 - **Contrato:** TL en pausa, sin rAF, setTimeout ni Math.random.
 - **Para el encargado:** prueba con sonido en `/tmp/prueba_1400.mp4` (30 fps) y hojas en `/tmp/peli_2026-12-11_1400_{1..4}.jpg`.
+
+## 2026-12-10 · encargado
+**encargado: aprobado**
+
+Visto entero en la película (64 fotogramas, uno cada 0,25 s), con fotogramas a tamaño completo en 0,25 · 3,5 · 6,5 · 8,5 · 9,25 · 12,0 · 13,0, y en 4 fotogramas del mp4 de prueba con sonido (0,3 · 5,2 · 9,9 · 14,8; 30 fps, 15,9 s, pico −3,3 dB, RMS −15,7 dB).
+
+**Por qué se aprueba (como espectador que no conoce Renna):**
+- **Me para:** «Moodle.» se lee nítido a 0,25 s, con su baldosa encima. «Moodle. Google. Outlook. Tu cabeza.» es un dolor que un estudiante reconoce en un segundo, y el temblor de «Tu cabeza.» funciona.
+- **Sin sonido se entiende:** «Cuatro sitios. Ninguno se habla.» → «Conéctalos una vez.» (cada botón pasa a «✓ Apple / Google / Microsoft conectado») → «Y todo cae en tu mes.», con cuatro tarjetas que llevan su etiqueta de origen → «Lo que ya tienes, dentro.» → marca. Hay un solo mensaje y llega claro.
+- **Nivel:** iguala a modelo-pro. Tiene las mismas manchas, la misma tipografía, la interfaz oscura sobre fondo claro y profundidad de campo real: el móvil desenfocado detrás de las tarjetas en 8,5-9,75 s queda muy de producto. La paleta es contenida (solo teal) y no hay 3D de juguete. Lo nuevo frente a modelo-pro (tarjetas que nacen de su celda y el punto de «dentro.» que se convierte en el de «Renna.») le da una identidad propia.
+- **Nada cortado ni solapado** en la zona segura. La píldora «Solo lectura» queda dentro (borde ≈ 930) y los textos se leen.
+- **Sonido:** window.SFX va cosido a B(n), igual que la animación. Lleva whoosh en cada latigazo, clic en cada botón, pop en cada tarjeta y brillo en el logo. Son 27 efectos sin amontonarse, y el tramo 12-13 s ya está descargado.
+- **Contrato:** sin rAF, setTimeout ni Math.random, y con immediateRender:false en los fromTo posteriores.
+
+**Puntos débiles menores (no bloquean):**
+1. Entre 3,0 y 4,0 s, la mitad inferior se queda vacía con las baldosas pequeñas a media altura. Se aguanta porque es el momento de «desconexión», pero con baldosas a escala 1,5 ganaría.
+2. Entre 12,9 y 13,0 s, el punto barre por encima de la «R» desenfocada y se ve una mancha teal sobre la letra. Son ~0,1 s y en movimiento no se nota.
+3. En la vista mes, los números atenuados y la interfaz del móvil se leen pequeños. Es contexto y no hace falta leerlos.
+4. Las baldosas que se funden en el punto (12,0 s) rozan la «o» de «dentro»: es un instante.
