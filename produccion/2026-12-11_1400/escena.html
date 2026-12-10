@@ -86,7 +86,7 @@
   #onda { position:absolute; left:0; top:0; width:70px; height:70px; border-radius:50%; border:3px solid #24B6A9; z-index:69; opacity:0; }
 
   /* píldora «Solo lectura» */
-  #lect { position:absolute; right:150px; top:533px; padding:16px 26px; border-radius:40px; background:#151515; color:#F5F5F5; font:500 26px Inter; white-space:nowrap;
+  #lect { position:absolute; right:150px; top:522px; padding:16px 26px; border-radius:40px; background:#151515; color:#F5F5F5; font:500 26px Inter; white-space:nowrap;
           box-shadow:0 24px 50px rgba(40,50,90,.28); z-index:28; opacity:0; display:flex; align-items:center; gap:12px; }
   #lect i { width:10px; height:10px; border-radius:50%; background:#24B6A9; }
 
@@ -218,7 +218,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
 
 // ── medidas (antes de mover nada): botones y celdas en coordenadas del escenario y de la pantalla ──
 const pan = $("#movil .pantalla").getBoundingClientRect();
-const centro = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, px: r.left + r.width / 2 - pan.left, py: r.top + r.height / 2 - pan.top }; };
+const centro = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, px: r.left + r.width / 2 - pan.left, py: r.top + r.height / 2 - pan.top, w: r.width, h: r.height }; };
 const BT = { A: centro($("#bA")), G: centro($("#bG")), O: centro($("#bO")), M: centro($("#bM")) };
 const segR = $("#seg .s2").getBoundingClientRect();
 gsap.set("#scrMes", { opacity: 1 });
@@ -253,7 +253,7 @@ TL.to("#b1", { x: 160, y: 120, duration: 16, ease: "sine.inOut" }, 0)
 const FILA = { tM: [352, 620, -6], tG: [572, 600, 3], tO: [760, 620, -2] };
 ["tM", "tG", "tO"].forEach((t, i) => {
   const w = "#w" + i, d = i === 0 ? 0.22 : 0.32;
-  TL.fromTo(w, { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: d }, i === 0 ? 0 : B(i))
+  TL.fromTo(w, i === 0 ? { opacity: 0.45, scale: 1.12, filter: "blur(12px)" } : { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: d }, i === 0 ? 0 : B(i))
     .to(w, { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.22, ease: "power2.in" }, B(i + 1) - 0.12)
     // la baldosa nace detrás de la palabra y sube encima de ella
     .fromTo("#" + t, { opacity: 0, x: 540, y: 900, scale: 0.6, rotation: 0, filter: "blur(20px)" },
@@ -288,30 +288,31 @@ const tPush = B(9), dPush = B(14) - B(9);
 TL.to("#movil", { scale: 1.08, rotationY: 6, rotationX: 3, duration: dPush, ease: "sine.inOut" }, tPush);
 const sPush = (t) => 0.98 + 0.10 * (0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - tPush) / dPush))) / 2);
 // cursor
-TL.fromTo("#cursor", { opacity: 0, x: 400, y: 700, scale: 1.2 }, { opacity: 1, x: BT.A.px + 120, y: BT.A.py + 60, scale: 1, duration: 0.3, immediateRender: false }, B(9) + 0.15);
+TL.fromTo("#cursor", { opacity: 0, x: 400, y: 700, scale: 1.2 }, { opacity: 1, x: BT.A.px + BT.A.w / 2 - 20, y: BT.A.py + 60, scale: 1, duration: 0.3, immediateRender: false }, B(9) + 0.15);
 [["tA", "A", "#bA", "✓ Apple conectado"], ["tG", "G", "#bG", "✓ Google conectado"], ["tO", "O", "#bO", "✓ Microsoft conectado"], ["tM", "M", "#bM", "✓ Conectado"]].forEach(([t, k, b, txt], j) => {
   const tb = B(10 + j), p = enMovil(BT[k], sPush(tb));
-  TL.to("#cursor", { x: BT[k].px + (k === "M" ? 20 : 90), y: BT[k].py + 4, duration: 0.26, ease: "power2.inOut" }, tb - 0.3)
+  const cx = BT[k].px + BT[k].w / 2 - (k === "M" ? 4 : 40), cy = BT[k].py + (k === "M" ? BT[k].h / 2 + 4 : 6);
+  TL.to("#cursor", { x: cx, y: cy, duration: 0.26, ease: "power2.inOut" }, tb - 0.3)
     .to("#" + t, { x: p.x, y: p.y, rotation: 0, scale: 0.25, filter: "blur(8px)", duration: 0.35, ease: "latigo" }, tb - 0.35)
     .set("#" + t, { opacity: 0 }, tb + 0.01)
     .to("#cursor", { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, tb - 0.04)
-    .set("#onda", { x: BT[k].px + (k === "M" ? 20 : 90), y: BT[k].py + 4 }, tb)
+    .set("#onda", { x: cx, y: cy }, tb)
     .fromTo("#onda", { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 2.4, duration: 0.4, ease: "power2.out", immediateRender: false }, tb)
     .to(b, { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, tb - 0.02)
     .to(b, { text: txt, duration: 0.01 }, tb)
     .to(b, { backgroundColor: "#12A594", color: "#FFFFFF", duration: 0.12 }, tb);
 });
 // píldora «Solo lectura · nunca cambia nada» (en el gesto de Moodle)
-TL.fromTo("#lect", { opacity: 0, scale: 0, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, B(13) + 0.03)
-  .to("#cursor", { opacity: 0, y: "+=40", duration: 0.2 }, B(13) + 0.3)
-  .to("#s2, #lect", { opacity: 0, y: "-=30", filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, B(14) - 0.2);
+TL.fromTo("#lect", { opacity: 0, scale: 0, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, B(10) + 0.06)
+  .to("#cursor", { opacity: 0, y: "+=40", duration: 0.2 }, B(13) + 0.2)
+  .to("#s2, #lect", { opacity: 0, y: "-=30", filter: "blur(14px)", duration: 0.26, ease: "power2.in" }, B(14) - 0.3);
 
 // ── 3 · latigazo a la vista mes: «Y todo cae en tu mes.» ──
-TL.to("#movil", { rotationY: -24, scale: 1.03, x: -40, filter: "blur(18px)", duration: 0.2, ease: "power2.in" }, B(14))
-  .to("#movil", { rotationY: -8, scale: 1.0, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power2.out" }, B(14) + 0.2)
-  .set("#scrConectar", { opacity: 0 }, B(14) + 0.2)
-  .set("#scrMes", { opacity: 1 }, B(14) + 0.2)
-  .fromTo("#s3", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, immediateRender: false }, B(14) + 0.1);
+TL.to("#movil", { rotationY: -26, scale: 1.03, x: -60, filter: "blur(20px)", duration: 0.2, ease: "power3.in" }, B(14) - 0.2)
+  .to("#movil", { rotationY: -8, scale: 1.0, x: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out" }, B(14))
+  .set("#scrConectar", { opacity: 0 }, B(14))
+  .set("#scrMes", { opacity: 1 }, B(14))
+  .fromTo("#s3", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, immediateRender: false }, B(14));
 // B15: pulsación en «Fechas clave»
 TL.fromTo("#cursor", { opacity: 0, x: SEG2.px + 70, y: SEG2.py + 110, scale: 1.1 }, { opacity: 1, x: SEG2.px + 30, y: SEG2.py + 6, scale: 1, duration: 0.3, immediateRender: false }, B(15) - 0.34)
   .to("#cursor", { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, B(15) - 0.04)
@@ -359,15 +360,27 @@ OFF.forEach(([ox, oy], i) => {
 TL.to("#dpt", { scale: 1.6, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "50% 80%" }, B(24));
 
 // ── 5 · cierre: el punto de «dentro.» vuela y se convierte en el de «Renna.» ──
-const tSal = B(25) - 0.2, zS = 1 + 0.04 * (tSal - B(22)) / (B(25) - B(22));
+const tSal = B(24.5), zS = 1 + 0.04 * (tSal - B(22)) / (B(25) - B(22));
 const pX = 540 + (DOT.x - 540) * zS - 17, pY = 960 + (DOT.y - 960) * zS - 17;
-TL.to("#l1, #dtx", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, tSal)
+TL.to("#l1, #dtx", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.22, ease: "power1.in" }, tSal)
   .set("#dpt", { opacity: 0 }, tSal)
   .fromTo("#punto", { opacity: 0, x: pX, y: pY, scale: 0.95, backgroundColor: "#12A594" }, { opacity: 1, duration: 0.01, immediateRender: false }, tSal)
-  .to("#punto", { x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo" }, B(25))
   .to("#punto", { backgroundColor: "#24B6A9", duration: 0.4, ease: "none" }, B(25));
+// vuelo en dos tiempos: el punto cruza a la izquierda (latigazo) y en el golpe 12,84 barre de izquierda a derecha;
+// cada letra de «Renna» aparece justo cuando el punto pasa por ella y él acaba siendo el punto final
 const sw = new SplitText("#wm", { type: "chars" });
-TL.fromTo(sw.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.06, immediateRender: true }, B(25.5))
+const xL = wr.left - 70 - 17, tBar = B(25.5), dBar = 0.5;
+TL.to("#punto", { keyframes: [{ x: (pX + xL) / 2, y: dotY - 120, scaleX: 2.2, scaleY: 0.8, filter: "blur(4px)", duration: 0.17, ease: "power2.in" },
+                              { x: xL, y: dotY, scaleX: 1, scaleY: 1, filter: "blur(0px)", duration: 0.17, ease: "power2.out" }] }, tBar - 0.36)
+  .to("#punto", { x: dotX, y: dotY, duration: dBar, ease: "power2.inOut" }, tBar)
+  .to("#punto", { keyframes: [{ scaleX: 2.4, scaleY: 0.8, filter: "blur(3px)", duration: dBar / 2, ease: "power2.in" },
+                              { scaleX: 1, scaleY: 1, filter: "blur(0px)", duration: dBar / 2, ease: "power2.out" }] }, tBar);
+const invIO = (f) => f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2);
+sw.chars.slice(0, 5).forEach((ch) => {
+  const r = ch.getBoundingClientRect(), f = Math.min(1, Math.max(0, (r.left + r.width * 0.35 - xL - 17) / (dotX - xL)));
+  TL.fromTo(ch, { opacity: 0, y: 40, x: -24, filter: "blur(16px)" }, { opacity: 1, y: 0, x: 0, filter: "blur(0px)", duration: 0.36, immediateRender: true }, tBar + invIO(f) * dBar - 0.04);
+});
+TL.to("#punto", { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 15.35)
   .fromTo("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(27))
   .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(28))
   .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(29))
@@ -386,11 +399,11 @@ window.SFX = [
   { t: B(9), s: "swoosh_entra", v: 0.3 }, { t: B(9), s: "pop", v: 0.4 },
   { t: B(10), s: "clic", v: 0.8 }, { t: B(11), s: "clic", v: 0.8 }, { t: B(12), s: "clic", v: 0.8 }, { t: B(13), s: "clic", v: 0.8 },
   // 3 · vista mes y Fechas clave
-  { t: B(14) - 0.05, s: "whoosh_grave", v: 0.7 }, { t: B(15), s: "clic", v: 0.8 },
+  { t: B(14) - 0.2, s: "whoosh_grave", v: 0.7 }, { t: B(15), s: "clic", v: 0.8 },
   { t: B(16), s: "pop", v: 0.6 }, { t: B(17), s: "pop", v: 0.6 }, { t: B(18), s: "pop", v: 0.6 }, { t: B(19), s: "pop", v: 0.6 },
   { t: B(20), s: "pop_agudo", v: 0.45 }, { t: B(22) - 0.28, s: "whoosh", v: 0.8 },
   // 4-5 · dentro. y cierre
-  { t: B(23), s: "impacto", v: 0.55 }, { t: B(24), s: "pop", v: 0.5 },
+  { t: B(23), s: "impacto", v: 0.55 }, { t: B(24), s: "pop", v: 0.5 }, { t: B(25.5) - 0.36, s: "whoosh_corto", v: 0.3 },
   { t: B(25.5), s: "brillo", v: 0.6 }, { t: B(28), s: "pop", v: 0.55 },
 ];
 window.listo = true;

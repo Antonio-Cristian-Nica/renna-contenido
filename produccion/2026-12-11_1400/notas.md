@@ -30,3 +30,14 @@ Comprobado: beats y golpes citados existen en `musica.json` (dropbox: 0,07 / 1,1
   - el «scale 1.05 yoyo» de cada tarjeta lo sustituye el rebote del ease «nace»;
   - el fundido de salida de «Lo que ya tienes, dentro.» (power2.in) a 12,5 s aún está casi entero, así que se podría adelantar 0,05;
   - el cursor tapa un instante el texto del botón al pulsar.
+
+## 2026-12-10 · montaje
+- Todo sigue en B(n) con la tabla real de dropbox; render de prueba con música 15,9 s (inicio_musica 0), el corte cae donde la energía baja (15 s). Golpes fuertes aprovechados: 0,07 · 1,18 · 1,93 · 5,09 · 5,57 · 7,08 · 8,59 · 9,59 · 11,59 · 12,07 · **12,84** (barrido del punto) · 14,07 · **15,35** (pulso final del punto, sin efecto).
+- **Latigazo al mes:** antes el cambio de pantalla caía 0,2 s después del golpe 7,08. Ahora el latigazo arranca en B14−0,2 (power3.in, blur 20) y la pantalla cambia y «Y todo cae en tu mes.» entra justo en B14. `whoosh_grave` movido a B14−0,2.
+- **Cursor:** pulsa en el extremo derecho de cada botón (ancho medido) y, en Moodle, en el borde inferior derecho: el texto «✓ … conectado» ya se lee entero en el fotograma de la pulsación.
+- **Píldora «Solo lectura · nunca cambia nada»:** en B13 duraba ~0,3 s antes de salir con el latigazo (ilegible). Ahora sale con el clic de Apple (B10+0,06, cuya tarjeta dice «Solo lo leo»), se lee ~1,8 s y se va con «Conéctalos una vez.» en B14−0,3. Subida a top 522 para no rozar el borde del móvil. Sin efecto propio (como pidió el revisor).
+- **«Lo que ya tienes, dentro.»** sale ahora en B24,5 (12,33) con power1.in en 0,22 s: a 12,5 ya está medio fundido (antes seguía entero).
+- **Vuelo del punto:** antes recorría ~45 px. Ahora va en dos tiempos: se suelta del «dentro.» y cruza en arco hacia la izquierda con estiramiento y blur (B25,5−0,36, `whoosh_corto` 0,3), y en el golpe 12,84 barre de izquierda a derecha (power2.inOut, estirado 2,4×); cada letra de «Renna» aparece justo cuando el punto pasa por ella y él se queda como punto final.
+- Primer fotograma ya no vacío: «Moodle.» arranca desde opacidad 0,45 con blur 12 (portada y gancho).
+- Comprobado: nada aparece antes de tiempo ni se queda colgado; textos dentro de x 60-940 / y 250-1500; contrato intacto (TL en pausa, sin rAF/setTimeout/Math.random, fromTo posteriores con immediateRender:false).
+- Pendiente para acabado: densidad de efectos entre 12,0 y 12,9 (pop 12,07 · whoosh_corto 12,49 · brillo 12,84): si se oye cargado, bajar o quitar el whoosh_corto.

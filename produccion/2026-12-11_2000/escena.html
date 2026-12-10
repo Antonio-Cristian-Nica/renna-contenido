@@ -38,17 +38,17 @@
   .isla-g .cmp i { width:22px; height:22px; border-radius:50%; background:#24B6A9; box-shadow:0 0 18px rgba(36,182,169,.8); }
   .isla-g .cmp b { font:600 52px/1 "Inter Display"; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
   .isla-g .exp { position:absolute; left:0; top:0; width:880px; height:420px; padding:42px 50px 0; opacity:0; }
-  .isla-g .fila1 { display:flex; justify-content:space-between; align-items:center; font:500 30px Inter; color:#C9CDD3; font-variant-numeric:tabular-nums; }
+  .isla-g .fila1 { display:flex; justify-content:space-between; align-items:center; font:500 38px Inter; color:#C9CDD3; font-variant-numeric:tabular-nums; }
   .isla-g .fila1 span { display:flex; align-items:center; gap:16px; }
-  .isla-g .fila1 i { width:18px; height:18px; border-radius:50%; background:#24B6A9; box-shadow:0 0 14px rgba(36,182,169,.8); }
-  .isla-g .grande { position:relative; height:100px; margin-top:20px; }
+  .isla-g .fila1 i { width:20px; height:20px; border-radius:50%; background:#24B6A9; box-shadow:0 0 14px rgba(36,182,169,.8); }
+  .isla-g .grande { position:relative; height:100px; margin-top:16px; }
   .isla-g .grande > div { position:absolute; left:0; top:0; font:600 96px/1 "Inter Display"; letter-spacing:-3px; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .isla-g .rod { display:inline-block; height:96px; overflow:hidden; vertical-align:top; color:#24B6A9; }
   .isla-g .rod > span { display:block; }
   .isla-g .rod > span > span { display:block; height:96px; }
   .isla-g .ahora { opacity:0; }
-  .isla-g .ss { font:400 32px Inter; color:#8A8F98; margin-top:12px; font-variant-numeric:tabular-nums; }
-  .isla-g .bt { margin-top:30px; height:86px; border-radius:43px; background:#F5F5F5; color:#0B0B0B; display:flex; align-items:center; justify-content:center; gap:14px; font:600 34px Inter; }
+  .isla-g .ss { font:400 44px Inter; color:#9AA0A9; margin-top:10px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .isla-g .bt { margin-top:24px; height:90px; border-radius:45px; background:#F5F5F5; color:#0B0B0B; display:flex; align-items:center; justify-content:center; gap:14px; font:600 40px Inter; }
   #islaG { left:500px; top:820px; z-index:40; opacity:0; }
   #islaM { left:258px; top:12px; z-index:60; opacity:0; }
 
@@ -62,6 +62,23 @@
   .capa { position:absolute; inset:0; }
   #wall { background:#050505; overflow:hidden; }
   #wall .w { position:absolute; border-radius:50%; }
+  /* escena 2 · debajo de la isla: la pantalla «Hoy» de Renna, en segundo plano (desenfocada y atenuada) */
+  #hoy { position:absolute; left:0; top:0; width:516px; height:1126px; padding:282px 30px 0; filter:blur(2.2px); opacity:.62; font-variant-numeric:tabular-nums; }
+  #hoy .cab { font:500 21px Inter; color:#8A8F98; display:flex; align-items:center; gap:10px; }
+  #hoy .cab i { width:10px; height:10px; border-radius:50%; background:#24B6A9; }
+  #hoy h2 { font:700 58px/1 "Inter Display"; letter-spacing:-1.5px; color:#F5F5F5; margin:14px 0 26px; }
+  #hoy .lbl { font:500 20px Inter; color:#6E747D; margin:0 0 12px; }
+  #hoy .fila { display:flex; align-items:center; gap:18px; height:96px; padding:0 22px; margin-bottom:12px; border-radius:24px; background:#141416; border:1px solid rgba(255,255,255,.06); }
+  #hoy .fila .hh { font:600 26px Inter; color:#C9CDD3; width:76px; }
+  #hoy .fila .bar { width:5px; height:52px; border-radius:3px; background:#3A3D44; }
+  #hoy .fila b { display:block; font:600 26px Inter; color:#F5F5F5; }
+  #hoy .fila span { display:block; font:400 20px Inter; color:#8A8F98; margin-top:5px; }
+  #hoy .fila.hecha { opacity:.5; } #hoy .fila.hecha b { text-decoration:line-through; text-decoration-color:#6E747D; }
+  #hoy .fila.on { border-color:rgba(36,182,169,.45); background:#0F1A19; box-shadow:0 0 40px rgba(36,182,169,.12); }
+  #hoy .fila.on .bar { background:#24B6A9; } #hoy .fila.on .hh { color:#24B6A9; }
+  #hoyTabs { position:absolute; left:24px; right:24px; top:1010px; height:84px; border-radius:42px; background:rgba(28,28,30,.9); border:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-around; align-items:center; font:500 17px Inter; color:#6E747D; }
+  #hoyTabs b { color:#F5F5F5; font-weight:600; }
+  #hoySombra { position:absolute; left:0; right:0; top:0; height:300px; background:linear-gradient(#050505 45%, rgba(5,5,5,0)); }
 
   /* navegación */
   #nav { opacity:0; background:#141922; overflow:hidden; }
@@ -194,7 +211,14 @@ $("#movil .barra-estado .d").innerHTML = `<svg width="92" height="22" viewBox="0
   <path d="M38 19.5 33 14a7 7 0 0 1 10 0zM30 11a11 11 0 0 1 16 0l-2 2a8 8 0 0 0-12 0z"/></g><rect x="56" y="4" width="30" height="15" rx="4" fill="none" stroke="#F5F5F5" stroke-opacity=".5" stroke-width="1.6"/><rect x="58.5" y="6.5" width="21" height="10" rx="2" fill="#F5F5F5"/><rect x="87.5" y="9" width="2" height="5" rx="1" fill="#F5F5F5" fill-opacity=".5"/></svg>`;
 const WB = [[380, 420, 260, "#E8B070", .30, 40], [120, 700, 200, "#F2C48D", .22, 36], [430, 900, 160, "#F2C48D", .24, 30], [200, 1020, 240, "#24B6A9", .14, 50], [60, 260, 120, "#E8B070", .20, 26]];
 $("#movil .pantalla").insertAdjacentHTML("beforeend", `
-  <div class="capa" id="wall">${WB.map(([x, y, d, c, o, b]) => `<div class="w" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:${c};opacity:${o};filter:blur(${b}px)"></div>`).join("")}</div>
+  <div class="capa" id="wall">${WB.map(([x, y, d, c, o, b]) => `<div class="w" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:${c};opacity:${(o * 0.6).toFixed(2)};filter:blur(${b}px)"></div>`).join("")}
+    <div id="hoy"><div class="cab"><i></i>Hoy · vie, 11 dic</div><h2>Hola</h2><div class="lbl">Esta tarde</div>
+      <div class="fila hecha"><div class="hh">18:30</div><div class="bar"></div><div><b>Gimnasio</b><span>1 h · hecho</span></div></div>
+      <div class="fila on"><div class="hh">20:45</div><div class="bar"></div><div><b>Salir hacia la cena</b><span>13 min en coche · 4,6 km</span></div></div>
+      <div class="fila"><div class="hh">21:00</div><div class="bar"></div><div><b>Cena de empresa</b><span>Restaurante La Pérgola</span></div></div>
+      <div class="fila"><div class="hh">23:30</div><div class="bar"></div><div><b>Vuelta a casa</b><span>Taxi · 15 min</span></div></div>
+      <div id="hoyTabs"><b>Hoy</b><span>Calendario</span><span>Enfoque</span><span>Comidas</span></div></div>
+    <div id="hoySombra"></div></div>
   <div class="capa" id="nav"><div id="mapwrap"><div id="mapcam"><div id="mappan"></div></div></div><div id="nieblaB"></div><div id="niebla"></div></div>
   <div class="isla-g" id="islaM"></div>`);
 $("#islaG").innerHTML = islaHTML(); $("#islaM").innerHTML = islaHTML();
@@ -215,13 +239,13 @@ const i0 = xi(470), j0 = yi(2350);
 const P = [[xs[i0], ys[j0]], [xs[i0], ys[j0 - 3]], [xs[i0 + 2], ys[j0 - 3]], [xs[i0 + 2], ys[j0 - 8]], [xs[i0 + 3], ys[j0 - 8]]];
 const dRuta = "M" + P.map((p) => p.join(" ")).join(" L");
 const NS = "http://www.w3.org/2000/svg";
-const lbl = (x, y, t, rot, size = 30) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" text-anchor="middle" font-family="Inter" font-weight="500" font-size="${size}" fill="#93A0B6"
+const lbl = (x, y, t, rot, size = 30) => `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" text-anchor="middle" font-family="Inter" font-weight="500" font-size="${size}" fill="#A3AEC2"
    stroke="#1E2430" stroke-width="7" paint-order="stroke" letter-spacing=".3">${t}</text>`;
 const [pd] = [P[4]];
 svg.insertAdjacentHTML("beforeend", `
-  ${lbl(P[1][0] + (P[2][0] - P[1][0]) * 0.22, P[1][1] - 22, "Calle del Olmo", 0, 28)}
-  ${lbl(P[2][0] - 20, (P[2][1] * 0.35 + P[3][1] * 0.65), "Av. de los Tilos", -90)}
-  ${lbl(P[2][0] + 120, ys[j0 - 6] - 18, "Plaza de la Luz", 0, 28)}
+  ${lbl(P[1][0] + (P[2][0] - P[1][0]) * 0.22, P[1][1] - 22, "Calle del Olmo", 0, 34)}
+  ${lbl(P[2][0] - 20, (P[2][1] * 0.35 + P[3][1] * 0.65), "Av. de los Tilos", -90, 34)}
+  ${lbl(P[2][0] + 120, ys[j0 - 6] - 18, "Plaza de la Luz", 0, 34)}
   <path d="${dRuta}" stroke="#24B6A9" stroke-opacity=".22" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path id="rutaG" d="${dRuta}" stroke="#24B6A9" stroke-opacity=".45" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:blur(8px)"/>
   <path id="rutaT" d="${dRuta}" stroke="#2FD0C1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -293,15 +317,19 @@ TL.to("#islaG", { scale: 1.03, duration: B(6) - B(5.5), ease: "sine.inOut" }, B(
 // ── 2 · la isla grande entra en el móvil ──
 saleT("#t0", B(6) - 0.15); saleT("#sofa", B(6) - 0.12);
 const M2 = { x: -40, y: 478, scale: 1.4, rotationX: 6, rotationY: -8 };
-TL.fromTo("#movil", { opacity: 1, x: -40, y: 1600, scale: 1.5, rotationX: 18, rotationY: -8, filter: "blur(20px)" },
-                    Object.assign({}, M2, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "latigo", immediateRender: false }), B(6) - 0.05)
+// el móvil llega PRIMERO (aterriza en B6+0,36) y la isla cae dentro después (B6+0,52): ya no se cruzan a media altura
+TL.fromTo("#movil", { opacity: 1, x: -40, y: 1700, scale: 1.5, rotationX: 18, rotationY: -8, filter: "blur(14px)" },
+                    Object.assign({}, M2, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "latigo", immediateRender: false }), B(6) - 0.14)
   .set("#movil .barra-estado .h", { text: "20:41" }, 0);
 TL.seek(B(6) + 0.62); const mr = $("#islaM").getBoundingClientRect(); TL.seek(0);
 const gW = 880 * 1.03, gH = 420 * 1.03;
-TL.to("#islaG", { x: (mr.left + mr.width / 2) - 500, y: (mr.top + mr.height / 2) - 820, scale: mr.width / 880, duration: 0.5, ease: "latigo" }, B(6))
-  .fromTo("#islaG", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(6))
-  .set("#islaM", { opacity: 1 }, B(6) + 0.5)
-  .to("#islaG", { opacity: 0, duration: 0.12 }, B(6) + 0.5)
+TL.to("#islaG", { x: (mr.left + mr.width / 2) - 500, y: (mr.top + mr.height / 2) - 820, scale: mr.width / 880, duration: 0.5, ease: "latigo" }, B(6) + 0.02)
+  .fromTo("#islaG", { filter: "blur(0px)" }, { filter: "blur(14px)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(6) + 0.02)
+  .set("#islaM", { opacity: 1 }, B(6) + 0.52)
+  .to("#islaG", { opacity: 0, duration: 0.1 }, B(6) + 0.52)
+  // la pantalla «Hoy» de debajo sube un poco (parallax) mientras la isla manda
+  .fromTo("#hoy", { y: 40 }, { y: -18, duration: B(12) - B(6), ease: "sine.out", immediateRender: false }, B(6))
+  .to("#hoy .fila.on", { boxShadow: "0 0 60px rgba(36,182,169,.35)", borderColor: "rgba(36,182,169,.9)", duration: 0.2 }, B(12))
   .to("#islaM .e1 i", { scale: 1.3, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(7));
 // B8: titular; el móvil baja un poco para dejar aire
 entraT("#t1", B(8));
@@ -395,15 +423,17 @@ TL.fromTo("#sobran", { opacity: 0, scale: 1.2, filter: "blur(20px)" }, { opacity
   .fromTo("#sobran em", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 0.6, ease: "power1.inOut", immediateRender: false }, B(23) + 0.3)
   .to("#bokeh", { opacity: 1.35, duration: 0.4 }, B(24))
   .to("#hora, #sobran", { scale: 1.02, duration: B(26) - B(24), ease: "sine.inOut" }, B(24));
-// B26-0,2: todo sale hacia arriba; los dos puntos de la hora se quedan un instante
-TL.to("#t3, #llegas, #sobran, #hA, #hB", { opacity: 0, y: -40, filter: "blur(16px)", duration: 0.3, ease: "power2.in", stagger: 0.02 }, B(26) - 0.2);
+// B26-0,36: todo sale hacia arriba y ya no está en B26; los dos puntos de la hora se quedan solos y se funden en uno
+TL.to("#t3, #llegas, #sobran, #hA, #hB", { opacity: 0, y: -40, filter: "blur(16px)", duration: 0.26, ease: "power2.in", stagger: 0.015 }, B(26) - 0.36);
 
 // ── 5 · cierre: el punto teal sale de los dos puntos de «20:58» y se hace el punto de «Renna.» ──
 TL.seek(B(26) - 0.01); const cr = $("#hC").getBoundingClientRect(); TL.seek(0);
 const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
 const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
 const cX = cr.left + cr.width / 2 - 17, cY = cr.top + cr.height * 0.66 - 17;
-TL.to("#hC", { color: "#24B6A9", duration: 0.15 }, B(26) - 0.25)
+TL.to("#hC", { color: "#24B6A9", duration: 0.15 }, B(26) - 0.4)
+  // el punto de arriba baja y se une al de abajo (scaleY sobre el punto inferior): nunca se lee «20.58»
+  .to("#hC", { scaleY: 0.12, transformOrigin: `50% ${((cY + 17 - cr.top) / cr.height * 100).toFixed(1)}%`, duration: 0.14, ease: "power2.in" }, B(26) - 0.15)
   .set("#hC", { opacity: 0 }, B(26))
   .fromTo("#punto", { opacity: 1, x: cX, y: cY, scale: 1.3 }, { opacity: 1, x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo", immediateRender: false }, B(26))
   .fromTo("#punto", { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.27, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(26))
@@ -426,7 +456,7 @@ window.SFX = [
   { t: B(3), s: "swoosh_entra", v: 0.35 },
   { t: B(4), s: "notificacion", v: 0.7 }, { t: B(4), s: "impacto", v: 0.3 },
   { t: B(5), s: "pop", v: 0.35 },
-  { t: B(6) - 0.1, s: "whoosh", v: 0.85 },
+  { t: B(6) - 0.14, s: "whoosh", v: 0.85 },
   { t: B(8), s: "swoosh_entra", v: 0.35 },
   { t: B(10), s: "tick", v: 0.45 },
   { t: B(11), s: "ding", v: 0.5 },
@@ -438,7 +468,7 @@ window.SFX = [
   { t: B(21) - 0.1, s: "whoosh", v: 0.85 },
   { t: B(22), s: "impacto", v: 0.45 },
   { t: B(23), s: "pop_agudo", v: 0.5 },
-  { t: B(26) - 0.2, s: "whoosh", v: 0.8 },
+  { t: B(26) - 0.08, s: "whoosh", v: 0.8 },
   { t: B(26.5), s: "brillo", v: 0.6 },
   { t: B(28), s: "pop", v: 0.55 },
 ];

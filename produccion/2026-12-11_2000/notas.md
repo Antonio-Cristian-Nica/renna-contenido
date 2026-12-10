@@ -43,3 +43,19 @@ Comprobado: beats y golpes de navidad_3 en `musica.json` (0,07 / 2,02 / 4,09 / 6
 - **Interior del móvil en la escena 2.** Por debajo de la isla solo hay negro con bokeh (es lo que pide el guion), y el subtítulo de la isla se ve a unos 25 px. Se lee, pero es lo más pequeño del vídeo.
 - **Mapa.** Se ve algo blando al inclinarlo (rasterizado de Chrome en 3D), aunque no pixela. Las etiquetas de calle de arriba quedan pequeñas por la perspectiva.
 - **Fotogramas de paso.** En 13,25 s los dos puntos se ven un instante como «20.58» (es el paso teal). En 3,25 s la isla en vuelo y el móvil que sube se cruzan con mucho desenfoque. Montaje puede ajustar las curvas.
+
+## 2026-12-10 · montaje
+
+Revisado contra los beats reales de navidad_3 (`musica.json`): todos los eventos siguen en `B(n)`, la duración es de 16,90 s (final en el valle tras B32 = 16,53, antes del golpe de 17,3) y no aparece nada antes de tiempo (móvil desde B6-0,14, mapa desde B13). Película mirada hoja a hoja (5 hojas) y render de prueba a 30 fps con música y SFX sin errores (`/tmp/prueba_2000.mp4`, 16,9 s).
+
+**Cambios:**
+- **Isla más legible.** Subtítulo de 32 → 44 px: dentro del móvil (×0,78) se ve a unos 34 px. Fila superior de 30 → 38 px y botón de 34 → 40 px. Cabe entero en 880 px; en el gancho sigue dentro de x=60-940.
+- **Escena 2 con contexto.** Debajo de la isla está ahora la pantalla «Hoy» de Renna en segundo plano (blur 2,2 px, al 62 %, con sombra bajo la isla), así que la isla sigue mandando. Muestra «Hola», «Esta tarde» y cuatro filas inventadas: 18:30 Gimnasio (hecho), **20:45 Salir hacia la cena** (resaltada en teal), 21:00 Cena de empresa · Restaurante La Pérgola y 23:30 Vuelta a casa, más la barra de pestañas. Parallax suave entre B6 y B12, y en el toque (B12) la fila de las 20:45 se enciende. El bokeh del fondo de pantalla baja al 60 %. Las horas cuadran con el guion.
+- **Cruce de 3,25 s arreglado.** El móvil llega primero (B6-0,14 → aterriza en B6+0,36, blur 14) y la isla cae dentro después (B6+0,02 → B6+0,52). En 3,25 s la isla queda encima de un móvil ya posado y no se cruzan a media altura. El whoosh pasa a B6-0,14.
+- **«20.58» eliminado.** Los dígitos y textos salen antes (B26-0,36, 0,26 s), así que en B26 ya no están. Los dos puntos se vuelven teal en B26-0,4 y el de arriba baja hasta el de abajo (scaleY sobre el punto inferior, B26-0,15). De ahí sale el punto que vuela a «Renna.». El whoosh del vuelo pasa a B26-0,08.
+- **Mapa.** Probé a generarlo al doble de resolución (SVG ×2 escalado a 0,5) y a inclinarlo menos (32°). Medí la nitidez de los bordes en el mismo fotograma y ninguna de las dos cosas mejora: el blando viene del rasterizado 3D de Chrome. Dejo los 42° y subo las etiquetas de calle de 28-30 a 34 px, con un color más claro (#A3AEC2). Ahora «Calle del Olmo», «Plaza de la Luz» y «Av. de los Tilos» se leen también en la parte lejana.
+
+**Para el encargado:**
+- En 6,5 s se ve un instante la pantalla «Hoy» con la isla ya recogida, antes del mapa. Es un paso de una décima y a mí me parece correcto.
+- El SFX `tick` de B10 sigue (está en la lista del guion, aunque el revisor dijo haber quitado «un tick»).
+- No he tocado `estado`.
