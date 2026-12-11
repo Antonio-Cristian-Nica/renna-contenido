@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/renna.css">
+<script src="../vendor/gsap.min.js"></script>
+<script src="../lib/renna.js"></script>
+<script src="../lib/personaje.js"></script>
+<style>
+ body{margin:0;background:#F3F5FA;font-family:Inter;width:2400px;height:1500px;overflow:hidden;color:#0B0B0B}
+ h1{position:absolute;left:80px;top:56px;margin:0;font:700 72px "Inter Display";letter-spacing:-3px}
+ h1 i{font-style:normal;color:#24B6A9}
+ .sub{position:absolute;left:84px;top:146px;font:500 30px Inter;color:#7A8090}
+ .c{position:absolute;width:240px;height:360px;text-align:center}
+ .c svg{width:240px;height:360px}
+ .c b,.f b{display:block;font:600 24px Inter;color:#7A8090;margin-top:6px;text-align:center}
+ .f{position:absolute;width:250px;height:290px}
+ .f .v{width:250px;height:250px;border-radius:44px;background:#fff;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(40,50,90,.08)}
+ .f svg{position:absolute;left:-58px;top:-112px;width:366px;height:549px}
+</style></head><body>
+<h1>Punto<i>.</i></h1><div class="sub">El personaje de la serie · seco, irónico, procrastinador que lo intenta</div>
+<script>
+const poses=[["neutral","normal"],["señala","feliz"],["encoge","seco"],["facepalm","triste"],["pulgar","feliz"],["celebra","feliz"],["presenta","normal"],["cruzado","sospecha"],["jarras","enfadado"]];
+const caras=["normal","seco","sorpresa","feliz","triste","enfadado","sospecha","panico"];
+const tl=gsap.timeline({paused:true}),PS=[];
+poses.forEach(([p,c],i)=>{const d=document.createElement("div");d.className="c";d.style.left=(60+i*255)+"px";d.style.top="250px";document.body.appendChild(d);
+ const P=renna.personaje.crear(d);P.pose(tl,p,0,0.01);P.cara(tl,c,0,0.01);if(p==="señala")P.mirar(tl,1,-0.6,0,0.01);PS.push(P);d.insertAdjacentHTML("beforeend",`<b>${p}</b>`);});
+caras.forEach((c,i)=>{const d=document.createElement("div");d.className="f";d.style.left=(80+i*282)+"px";d.style.top="740px";document.body.appendChild(d);
+ const v=document.createElement("div");v.className="v";d.appendChild(v);
+ const P=renna.personaje.crear(v);P.cara(tl,c,0,0.01);if(c==="sospecha")P.mirar(tl,-1,0,0,0.01);PS.push(P);d.insertAdjacentHTML("beforeend",`<b>${c==="panico"?"pánico":c}</b>`);});
+tl.progress(1);PS.forEach(P=>P.frame(1,0));
+document.fonts.ready.then(()=>window.listo=true);
+</script></body></html>

@@ -8,7 +8,7 @@
    La escena debe definir window.TL (gsap.timeline en pausa) y, si quiere, window.DUR y window.renderAt(t).
    Efectos de sonido: window.SFX = [{ t: 1.2, s: "whoosh", v: 0.8 }, ...] con los nombres de anim/sfx/*.wav; se mezclan con la música
    (que baja un poco sola cuando suena un efecto).
-   Comprueba al cargar: fuentes listas, sin errores de JavaScript, duración entre 7 y 20 s. */
+   Comprueba al cargar: fuentes listas, sin errores de JavaScript, duración entre 5 y 60 s (los episodios con voz pueden durar hasta 60). */
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
 const path = require("path");
@@ -58,7 +58,7 @@ function servidor() {
     document.getAnimations().forEach((a) => a.pause());
     return +(window.DUR || window.TL.duration());
   });
-  if (!(DUR >= 7 && DUR <= 20)) { console.error(`duración ${DUR}s fuera de rango (7-20 s)`); await browser.close(); process.exit(1); }
+  if (!(DUR >= 5 && DUR <= 60)) { console.error(`duración ${DUR}s fuera de rango (5-60 s)`); await browser.close(); process.exit(1); }
 
   const seek = (t) => page.evaluate((t) => {
     window.TL.seek(t, false);

@@ -77,3 +77,26 @@ for i in range(7):
     x[s:s + len(seg)] += seg * (0.5 + 0.5 * rng.random())
 guardar("glitch", lp(x, 3000), 0.6)
 print("ok", sorted(f for f in os.listdir(D) if f.endswith(".wav")))
+
+# ── efectos "de meme" (sintetizados, originales) ──
+# boom: golpe de bajo enorme con cola larga (zoom dramático)
+n = int(SR * 1.8); t = np.arange(n) / SR; f = 75 * np.exp(-t * 2.2) + 38
+x = tono(f, 1.8) * env(n, 0.002, 0.9, 2.2) + 0.35 * tono(f * 2, 1.8) * env(n, 0.002, 0.3, 3) + 0.4 * lp(ruido(1.8), 400) * env(n, 0.001, 0.05, 4)
+x = np.tanh(x * 2.2); guardar("boom", x, 0.95)
+# rasguño: disco que se para en seco (imagen congelada)
+n = int(SR * 0.45); t = np.linspace(0, 1, n)
+f = 2500 * (1 - t) ** 1.5 + 200
+x = lp(ruido(0.45), f) * np.sin(2 * np.pi * np.cumsum(9 + 30 * (1 - t)) / SR) ** 2 + 0.3 * tono(f / 3, 0.45)
+guardar("rasguño", x * (1 - t) ** 0.6, 0.85)
+# trombón triste: 4 notas que bajan, la última con vibrato
+def nota(f, seg, vib=0):
+    n = int(SR * seg); t = np.arange(n) / SR; ff = f * (1 + vib * 0.03 * np.sin(2 * np.pi * 5.5 * t)) * (1 - 0.02 * t)
+    s = sum(tono(ff * k, seg) / k ** 1.2 for k in range(1, 7)); return lp(s, 2200) * env(n, 0.03, seg * 0.8, 2)
+x = np.concatenate([nota(392, 0.32), nota(370, 0.32), nota(349, 0.32), nota(330, 1.1, vib=1)])
+guardar("trombon_triste", x, 0.6)
+# obturador de cámara (foto / congelado)
+x = np.zeros(int(SR * 0.18)); a = lp(ruido(0.03), 6000) * env(int(SR * 0.03), 0.0005, 0.008, 5)
+x[:len(a)] += a; x[int(SR * 0.08):int(SR * 0.08) + len(a)] += a * 0.8; guardar("obturador", x, 0.7)
+# boing de dibujos (rebote)
+n = int(SR * 0.5); t = np.arange(n) / SR; f = 220 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4)
+guardar("boing", tono(f, 0.5) * env(n, 0.002, 0.25, 3), 0.7)

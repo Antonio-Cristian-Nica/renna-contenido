@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!-- Prueba de animación de Punto (personaje de la serie). Sin voz. -->
+<link rel="stylesheet" href="../lib/renna.css">
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/CustomEase.min.js"></script>
+<script src="../lib/renna.js"></script>
+<script src="../lib/personaje.js"></script>
+<style>
+ #stage{background:#F3F5FA}
+ .bl{position:absolute;border-radius:50%;filter:blur(130px)}
+ #b1{width:900px;height:900px;left:-300px;top:-150px;background:#C9EFEA}
+ #b2{width:900px;height:900px;right:-380px;top:900px;background:#DCD6FF}
+ #pj{position:absolute;left:240px;top:560px;width:600px;height:900px}
+ #pj svg{width:600px;height:900px}
+ .rot{position:absolute;left:0;right:0;text-align:center;font:600 92px/1 "Inter Display";letter-spacing:-3px;color:#0B0B0B;opacity:0}
+ .rot i{font-style:normal;color:#12A594}
+ .peq{position:absolute;left:0;right:0;top:1560px;text-align:center;font:500 40px Inter;color:#7A8090;opacity:0}
+</style></head><body><div id="stage">
+ <div class="bl" id="b1"></div><div class="bl" id="b2"></div>
+ <div class="rot" id="r1" style="top:330px">Este es <i>Punto.</i></div>
+ <div class="rot" id="r2" style="top:330px">Tiene un plan.</div>
+ <div class="rot" id="r3" style="top:330px">Bueno. <i>Casi.</i></div>
+ <div id="pj"></div>
+ <div class="peq" id="p1">el de «Renna.» · ahora con brazos</div>
+</div>
+<script>
+window.listo=false;
+const P=renna.personaje.crear("#pj");
+const TL=gsap.timeline({paused:true});window.TL=TL;window.DUR=8;
+const ap=(s,t)=>TL.fromTo(s,{opacity:0,y:30,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.4,ease:"power3.out",immediateRender:false},t);
+const va=(s,t)=>TL.to(s,{opacity:0,y:-20,filter:"blur(10px)",duration:.22,ease:"power2.in"},t);
+// entra cayendo
+TL.fromTo("#pj",{y:-1500},{y:0,duration:.45,ease:"power3.in",immediateRender:false},0.1);
+P.aplastar(TL,0.55,0.22);
+P.cara(TL,"sorpresa",0.5).cara(TL,"normal",1.0);
+ap("#r1",0.7);ap("#p1",0.9);
+P.mirar(TL,-1,0,1.3).mirar(TL,1,0,1.7).mirar(TL,0,0,2.1);
+P.pose(TL,"presenta",1.0);
+va("#r1",2.5);va("#p1",2.5);
+P.pose(TL,"señala",2.7).cara(TL,"feliz",2.7).mirar(TL,1,-0.8,2.7);ap("#r2",2.75);P.salto(TL,2.7,40);
+va("#r2",4.2);
+P.pose(TL,"encoge",4.3).cara(TL,"seco",4.3).mirar(TL,0,0,4.3);ap("#r3",4.4);
+P.pose(TL,"facepalm",5.9,0.3).cara(TL,"triste",5.9);P.aplastar(TL,6.05,0.1);
+P.pose(TL,"pulgar",7.0).cara(TL,"seco",7.0);
+P.parpadeos(TL,0.6,8);P.respira(TL,0.8,8);
+window.SFX=[{t:0.52,s:"boom",v:.6},{t:0.72,s:"swoosh_entra",v:.5},{t:2.7,s:"boing",v:.6},{t:2.75,s:"pop",v:.6},{t:4.3,s:"rasguño",v:.6},{t:6.0,s:"trombon_triste",v:.55},{t:7.0,s:"pop_agudo",v:.5}];
+window.renderAt=(t)=>P.frame(t,0);
+document.fonts.ready.then(()=>{P.frame(0,0);window.listo=true;});
+</script></body></html>
