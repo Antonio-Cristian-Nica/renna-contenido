@@ -7,6 +7,7 @@
   python3 anim/herramientas.py publicar <carpeta>        # render final (60 fps, con música) a videos/ y fila en calendario.csv -> publicable
                                                          #  (si existe el archivo aprobacion_manual: NO entra al calendario, queda para-aprobar)
   python3 anim/herramientas.py aprobar <carpeta>         # (lo usa el dueño / Claude) mete en el calendario una pieza para-aprobar
+  python3 anim/herramientas.py informe                   # estadísticas de cada reel (formato, gancho, vistas, % visto, guardados...) y medias por formato y hora
 
 Cada pieza vive en produccion/AAAA-MM-DD_HHMM/ con:
   guion.md     encabezado (fecha, hora, musica, texto, descripcion) + guion por tiempos
@@ -14,11 +15,12 @@ Cada pieza vive en produccion/AAAA-MM-DD_HHMM/ con:
   estado       una palabra: idea | guion | guion-ok | guion-rehacer | animado | animacion-rehacer | para-aprobar | publicable | descartado
   notas.md     comentarios de los revisores (se añaden al final, con fecha y quién)
 """
-import csv, os, re, subprocess, sys, datetime, zoneinfo, shutil, glob
+import csv, os, re, subprocess, sys, datetime, zoneinfo, shutil, glob, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROD = os.path.join(ROOT, "produccion"); CAL = os.path.join(ROOT, "calendario.csv")
-HORAS = ["14:00", "20:00"]; FIN = datetime.date(2027, 12, 31)
+# se publica de miércoles (2) a domingo (6) a las 14:00 y a las 20:00; lunes y martes, nada
+HORAS = ["14:00", "20:00"]; DIAS = {2, 3, 4, 5, 6}; FIN = datetime.date(2027, 12, 31)
 CTA = "\n\nRenna · Reordena tu vida. Ya en el App Store — 3 días gratis. Enlace en la bio 🔗\n\n"
 TAGS = "#productividad #organizacion #planificacion #habitos #apps #iphone #renna #motiondesign"
 COLS = ["fecha", "hora", "archivo", "texto del video", "descripcion", "foto", "musica", "pantallas"]
@@ -53,6 +55,7 @@ def cmd_huecos(dias=2):
     for i in range(0, int(dias) + 1):
         d = n.date() + datetime.timedelta(days=i)
         if d > FIN: break
+        if d.weekday() not in DIAS: continue
         for h in HORAS:
             cuando = datetime.datetime.combine(d, datetime.time(int(h[:2]))).replace(tzinfo=MAD)
             if cuando <= n + datetime.timedelta(hours=1): continue
@@ -123,6 +126,40 @@ def meter_en_calendario(c, h, archivo):
     poner_estado(c, "publicable")
     print("publicable:", archivo, f"{os.path.getsize(dst) / 1e6:.1f} MB")
 
+def cmd_informe():
+    """cruza estadisticas.json (Instagram) con calendario.csv y produccion/ para ver qué funciona"""
+    est = json.load(open(os.path.join(ROOT, "estadisticas.json"), encoding="utf-8"))
+    rows = list(csv.DictReader(open(CAL, encoding="utf-8-sig"), delimiter=";"))
+    porhora = {(r["fecha"], r["hora"]): r for r in rows}
+    filas = []
+    for x in est.get("reels", []):
+        ins = x.get("insights") or {}
+        t = datetime.datetime.strptime(x["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(MAD)
+        r = porhora.get((t.date().isoformat(), f"{t.hour:02d}:00"))
+        archivo = r["archivo"] if r else "?"; dur = 0
+        v = os.path.join(ROOT, "videos", archivo)
+        if os.path.exists(v):
+            o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", v], capture_output=True, text=True).stdout.strip()
+            dur = float(o or 0)
+        c = os.path.join(PROD, archivo[:-4]); formato = ""
+        if os.path.exists(os.path.join(c, "guion.md")):
+            m = re.search(r"^formato:\s*(.+)$", open(os.path.join(c, "guion.md"), encoding="utf-8").read(), re.M); formato = (m.group(1) if m else "")[:40]
+        aw = (ins.get("ig_reels_avg_watch_time") or 0) / 1000
+        filas.append(dict(fecha=t.strftime("%a %d-%m %H:%M"), formato=formato or ("antiguo" if not r or r.get("pantallas") != "animacion" else ""), gancho=(r["texto del video"] if r else x["caption"]).replace("\n", " ")[:60],
+                          vistas=ins.get("views") or 0, alcance=ins.get("reach") or 0, visto_s=round(aw, 1), visto_pct=round(100 * aw / dur) if dur else None,
+                          guardados=ins.get("saved") or 0, compartidos=ins.get("shares") or 0, likes=x.get("like_count") or 0))
+    filas.sort(key=lambda f: -f["vistas"])
+    print(f"cuenta: {est.get('cuenta')} · actualizado {est.get('actualizado')}")
+    print("vistas alcance visto_s visto% guard comp likes | fecha | formato | gancho")
+    for f in filas:
+        print(f"{f['vistas']:6} {f['alcance']:6} {f['visto_s']:6} {str(f['visto_pct'] or '-'):>5} {f['guardados']:5} {f['compartidos']:4} {f['likes']:5} | {f['fecha']} | {f['formato']} | {f['gancho']}")
+    for clave in ("formato",):
+        grupos = {}
+        for f in filas: grupos.setdefault(f[clave] or "?", []).append(f)
+        print(f"\nmedias por {clave}:")
+        for k, g in sorted(grupos.items(), key=lambda kv: -sum(f["vistas"] for f in kv[1]) / len(kv[1])):
+            print(f"  {k[:40]:40} n={len(g):2}  vistas={sum(f['vistas'] for f in g)/len(g):7.0f}  visto={sum(f['visto_s'] for f in g)/len(g):5.1f}s")
+
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
-    {"estado": cmd_estado, "huecos": cmd_huecos, "hoja": cmd_hoja, "pelicula": cmd_pelicula, "publicar": cmd_publicar, "aprobar": cmd_aprobar}[sys.argv[1]](*sys.argv[2:])
+    {"estado": cmd_estado, "huecos": cmd_huecos, "hoja": cmd_hoja, "pelicula": cmd_pelicula, "publicar": cmd_publicar, "aprobar": cmd_aprobar, "informe": cmd_informe}[sys.argv[1]](*sys.argv[2:])
