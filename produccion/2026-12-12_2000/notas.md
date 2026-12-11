@@ -32,3 +32,24 @@
 - **Segundo «Hecho» (B15), sin dedo:** el botón se ilumina solo. Que no parezca un fallo: el pulso del botón y la campanita en el mismo fotograma.
 - **Remate:** tarjetas de cristal con `backdrop-filter` sobre el móvil desenfocado; comprobad el contraste del texto gris #8A8F98. «hecho.» en teal.
 - **Cierre:** el check teal se convierte en el punto de «Renna.» (posición medida con `getBoundingClientRect`).
+
+## 2026-12-11 · Animación y diseño
+
+**Hecho (`escena.html`):**
+- `B(n)` interpola la tabla `BT` del guion (beats reales; nada de la fórmula lineal). `window.DUR = 16.60`. Contrato: `window.TL` en pausa, sin rAF/setTimeout/Math.random, `fromTo` con `immediateRender:false` (helper `F`).
+- **Gancho:** «Hoy no he / abierto» se lee en 0,25 s, «Renna.» (punto teal con `back.out`) en 0,75 s, frase completa con «todo.» en teal en 1,9 s. La pantalla de bloqueo asoma desde B2 con `blur(40px)` al 25 %: no se lee.
+- **Pantalla de bloqueo:** `U.movil` a ×1,7 con fondo de pantalla propio oscuro (#0B0C14 + lavanda/teal muy difuminados; la lavanda pasa de #6A5BD0 a #4C3FA8 al acabar la mañana y a las 20:31 baja la luz un 25 % y sube el teal). Sin barra de estado, clima ni accesos; la isla, negra y lisa.
+- **Reloj:** proporción del kit `scale(0.6, 1.45)` a 280 px, relleno de cristal en degradado, cifras tabulares; cada cifra que cambia rueda (−60 %/+60 %, `blur` 18, 24 en B16) y las demás se quedan quietas. Golpe de cámara en cada salto (1,025; 1,012-1,015 en «Libre»; 1,035 en B16).
+- **Widget (protagonista):** una sola caja que hace morph de alto, color y sombra (verde «Ahora» ↔ negro «Libre»/«Siguiente»), con el contenido viejo saliendo con `blur` y el nuevo entrando escalonado. Los negros llevan borde de 1,5 px y un brillo teal suave para que no se pierdan sobre el fondo. «Hecho»: «No pude» se recoge, «Hecho» ocupa la fila, se tiñe de teal y aparece el check; la barra se llena y se vuelve teal. Barra con estela en los latigazos. Cuentas atrás con rueda corta, todas según la tabla de coherencia; «2:00» parpadea en teal.
+- **Notificación:** cristal oscuro (rgba(40,40,48,.72) + `backdrop-filter`), icono de destellos con SVG propio, icono de la app negro con punto teal, brillo que recorre el borde superior. En B13 se pliega dentro del widget.
+- **Pastillas «✓ Estudio · tema 4» (B8) y «✓ Regalos» (B15+0,34):** se desprenden de la fila «Hecho» y se esconden arriba a la derecha del widget (se ven ~0,5 s); en B20 vuelven desde ahí y crecen hasta las tarjetas 1 y 2. El widget «Siguiente» se convierte en la tarjeta 3 (posición medida con `getBoundingClientRect`).
+- **Remate y cierre:** abanico de tarjetas de cristal sobre el móvil desenfocado (×0,8, `blur` 18, 32 %), «Sábado, / hecho.» y «Ahora, a cenar.». El check de la tarjeta 2 se queda, se encoge y vuela hasta el punto de «Renna.». Cierre oscuro con los textos exactos de modelo-pro.
+- **Detalle técnico:** el desenfoque nunca va en un tween con `back.out` (el rebote daba `blur` negativo, que el navegador ignora, y el elemento se quedaba borroso); va aparte con `power2.out`.
+- **Zona segura (medida):** fecha desde y≈265, notificación hasta y≈1500 como mucho, widget verde hasta y≈1390, texto del widget entre x≈165 y x≈920.
+- `window.SFX` básico con la lista del guion (el de B15 adelantado 0,04 s para que coincida con el pulso del botón). Lo pule el agente de sonido.
+
+**Dudas para montaje/encargado:**
+- La notificación solo está ~0,5 s entera (de B12 a B13, como dice el guion): se entiende la cabecera y el título, pero el cuerpo apenas da tiempo a leerlo.
+- En B17 el widget «Siguiente» se queda medio beat solo con la cabecera (cumple el guion, pero se ve algo vacío).
+- Las pastillas son pequeñas (28 px a escala 0,7 cuando se esconden): se ven salir, pero son discretas.
+- La mitad de abajo del móvil (y>1400) queda vacía en las escenas 2-5. Cae bajo la interfaz de Instagram, así que lo he dejado así.

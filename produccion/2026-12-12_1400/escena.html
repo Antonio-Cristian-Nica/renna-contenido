@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-12 14:00 · Formato 2 · Tipografía cinética + pantalla Hoy («Tiempo libre») · «Tengo toda la tarde.»
+     Música: anim/musica/gta_how_long_1.mp3 con inicio_musica 0,9 -> BT = beats de musica.json − 0,9 (tabla del guion).
+     Fondo claro tipo modelo-pro, acento único teal #12A594, interfaz oscura como hoy.jpg. Sin 3D (solo 2,5D CSS).
+     Datos inventados: sábado 12 dic, 16:20, cena con amigos 20:30, tema 4, regalos. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#F3F5FA; color:#0B0B0B; }
+  .bl { position:absolute; border-radius:50%; filter:blur(120px); }
+  #b1 { width:900px; height:900px; left:-300px; top:-200px; background:#BDEBE5; }
+  #b2 { width:1000px; height:1000px; right:-420px; top:700px; background:#D8D2FF; }
+  #b3 { width:800px; height:800px; left:-200px; bottom:-300px; background:#BCD3FF; }
+  #fondo { position:absolute; inset:0; }
+  .teal { color:#12A594; } .gris { color:#9AA0AE; }
+
+  /* capas de texto con su propia "cámara" */
+  .camT { position:absolute; inset:0; z-index:20; transform-origin:500px 900px; }
+
+  /* 1 · gancho */
+  #cita { position:absolute; left:60px; width:880px; top:800px; text-align:center; font:600 160px/0.98 "Inter Display"; letter-spacing:-6px; white-space:nowrap; transform-origin:50% 50%; }
+  #tu { position:absolute; left:60px; width:880px; top:1200px; text-align:center; font:500 48px Inter; letter-spacing:-.5px; color:#9AA0AE; opacity:0; }
+
+  /* 2 · palabras gigantes con su pastilla */
+  .grupo { position:absolute; left:60px; width:880px; text-align:center; transform-origin:50% 0%; }
+  .pal { font:600 190px/0.98 "Inter Display"; letter-spacing:-6px; white-space:nowrap; opacity:0; font-variant-numeric:tabular-nums; }
+  .pal.dos { font-size:160px; }
+  .pal .num { display:inline-block; }
+  .pasW { margin-top:40px; }
+  .pas { display:inline-block; padding:18px 34px; border-radius:30px; background:#FFFFFF; color:#5E6472; font:600 38px Inter; letter-spacing:-.3px;
+         box-shadow:0 18px 40px rgba(40,50,90,.12); opacity:0; font-variant-numeric:tabular-nums; }
+
+  /* pila */
+  .fila { position:absolute; left:60px; width:880px; display:flex; justify-content:center; align-items:center; gap:18px; opacity:0; height:64px; }
+  .fila .fw { font:600 64px/1 "Inter Display"; letter-spacing:-2px; color:#9AA0AE; white-space:nowrap; }
+  .fila .fp { padding:8px 18px; border-radius:22px; background:#FFFFFF; color:#5E6472; font:600 26px Inter; box-shadow:0 10px 24px rgba(40,50,90,.10); white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* pregunta */
+  #preg { position:absolute; left:60px; width:880px; top:880px; text-align:center; font:600 180px/0.98 "Inter Display"; letter-spacing:-6px; white-space:nowrap; opacity:0; }
+  #qA { display:inline-block; transform-origin:50% 60%; }
+  #vuela { position:absolute; left:0; top:0; font:600 180px/0.98 "Inter Display"; letter-spacing:-6px; white-space:nowrap; color:#12A594; transform-origin:0 0; z-index:60; opacity:0; }
+
+  /* móvil */
+  #mundo { position:absolute; inset:0; z-index:10; transform-origin:540px 1000px; }
+  #empuje { position:absolute; inset:0; transform-origin:500px 1440px; }
+  #cam { position:absolute; inset:0; perspective:2400px; perspective-origin:50% 45%; }
+  #movil { left:230px; top:390px; transform-origin:50% 10%; }
+  #movil.iphone { box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 90px 140px rgba(40,50,90,.30), 0 30px 50px rgba(40,50,90,.18); }
+  #movil .pantalla { background:#000; }
+  #movil .barra-estado { background:linear-gradient(#000 72%, rgba(0,0,0,0)); }
+  .hoyv { position:absolute; inset:0; padding:96px 24px 0; }
+  .hoyv .cab { display:flex; justify-content:space-between; align-items:center; font:500 19px Inter; color:#8A8F98; height:30px; }
+  .hoyv .cab .pt { display:inline-block; width:9px; height:9px; border-radius:50%; background:#8A8F98; margin-right:10px; vertical-align:2px; }
+  .hoyv .hola { font:700 54px/1 "Inter Display"; letter-spacing:-1px; color:#F5F5F5; margin:36px 0 0 0; }
+  .hoyv .ahora { font:500 19px Inter; color:#8A8F98; margin:40px 0 16px; }
+  .crd { position:relative; background:#151515; border-radius:36px; border:1px solid rgba(255,255,255,.06); overflow:hidden;
+         background-image: radial-gradient(90% 60% at 50% 115%, rgba(60,80,130,.30), rgba(0,0,0,0) 62%); }
+  .tl { padding:34px 34px 32px; height:340px; }
+  .tl .rot { font:500 20px Inter; color:#8A8F98; opacity:0; }
+  .cont { display:flex; align-items:flex-end; margin-top:16px; height:130px; color:#F5F5F5; opacity:0; }
+  .rueda { display:block; height:130px; overflow:hidden; }
+  .col { display:block; font:700 130px/1 "Inter Display"; letter-spacing:-3px; font-variant-numeric:tabular-nums; }
+  .col div { height:130px; }
+  .cont small { font:600 44px/1 Inter; color:#8A8F98; margin:0 18px 13px 6px; letter-spacing:0; }
+  .tl .hasta { font:500 20px Inter; color:#B9BDC6; margin-top:16px; opacity:0; }
+  .tl .luego { font:500 25px Inter; color:#C9CCD3; margin-top:40px; opacity:0; }
+  .desp { margin-top:20px; height:176px; display:flex; align-items:center; gap:26px; padding:0 40px; opacity:0; }
+  .desp .dh { font:500 20px Inter; color:#8A8F98; }
+  .desp .dt { font:600 31px Inter; color:#F5F5F5; margin-top:8px; letter-spacing:-.3px; }
+
+  /* titular de la escena 4 */
+  #tit { position:absolute; left:60px; width:880px; top:262px; text-align:center; font:600 84px/1.02 "Inter Display"; letter-spacing:-3px; color:#0B0B0B; z-index:25; opacity:0; }
+  #tit .tx { position:relative; display:inline-block; }
+  #tachon { position:absolute; left:-8px; right:-8px; top:54%; height:6px; border-radius:3px; background:#0B0B0B; transform:scaleX(0); transform-origin:0 50%; }
+
+  /* pastillas del reparto */
+  .flota { position:absolute; }
+  .past { display:inline-flex; align-items:center; gap:16px; padding:26px 42px; border-radius:50px; background:#FFFFFF; color:#0B0B0B; font:600 44px Inter; letter-spacing:-.4px;
+          box-shadow:0 24px 50px rgba(40,50,90,.16), 0 4px 12px rgba(40,50,90,.08); white-space:nowrap; opacity:0; font-variant-numeric:tabular-nums; }
+  .past i { width:14px; height:14px; border-radius:50%; background:#9AA0AE; flex:none; }
+  #pa3 { background:#12A594; color:#FFFFFF; box-shadow:0 0 80px rgba(18,165,148,.25), 0 24px 50px rgba(18,120,110,.25); }
+  #pa3 .ck { width:46px; height:46px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; }
+
+  /* 5 · remate */
+  #r1 { position:absolute; left:60px; width:880px; top:665px; text-align:center; font:600 190px/1 "Inter Display"; letter-spacing:-6px; opacity:0; }
+  #r2 { position:absolute; left:60px; width:880px; top:1010px; text-align:center; font:600 84px/1.02 "Inter Display"; letter-spacing:-3px; color:#5E6472; opacity:0; }
+  #r3 { position:absolute; left:60px; width:880px; top:1106px; text-align:center; font:600 84px/1.02 "Inter Display"; letter-spacing:-3px; color:#0B0B0B; opacity:0; }
+
+  /* 6 · cierre (como modelo-pro) */
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; }
+  #marca .wordmark { color:#0B0B0B; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#0B0B0B; color:#F5F5F5; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#7A8090; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#0B0B0B; z-index:45; opacity:0; }
+</style></head>
+<body><div id="stage">
+  <div id="fondo"><div class="bl" id="b1"></div><div class="bl" id="b2"></div><div class="bl" id="b3"></div></div>
+
+  <!-- móvil + pastillas (detrás de la tipografía) -->
+  <div id="mundo"><div id="empuje">
+    <div id="cam"></div>
+    <div class="flota" id="fl1" style="left:70px;top:1186px"><div class="past" id="pa1"><i></i>Tema 4 · 2 h</div></div>
+    <div class="flota" id="fl2" style="right:160px;top:1284px"><div class="past" id="pa2"><i></i>Regalos · 1 h 30</div></div>
+    <div class="flota" id="fl3" style="left:60px;width:880px;top:1396px;text-align:center"><div class="past" id="pa3"><span class="ck"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#12A594" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>+ 40 min libres</div></div>
+  </div></div>
+
+  <!-- escenas 1-3: tipografía -->
+  <div class="camT" id="camT">
+    <div id="cita"><span class="gris">«</span>Tengo toda<br>la tarde.<span class="gris">»</span></div>
+    <div id="tu">— tú, cada sábado</div>
+
+    <div class="fila" id="f1" style="top:330px"><span class="fw">Comida familiar</span><span class="fp">14:00 – 16:20</span></div>
+    <div class="fila" id="f2" style="top:410px"><span class="fw">Tema 4</span><span class="fp">2 h</span></div>
+    <div class="fila" id="f3" style="top:490px"><span class="fw">Regalos</span><span class="fp">1 h 30</span></div>
+    <div class="fila" id="f4" style="top:570px"><span class="fw">Cena a las 20:30</span></div>
+
+    <div class="grupo" id="g1" style="top:745px"><div class="pal dos" id="w1">Comida<br>familiar.</div><div class="pasW"><span class="pas" id="p1">14:00 – 16:20</span></div></div>
+    <div class="grupo" id="g2" style="top:800px"><div class="pal" id="w2">Tema 4.</div><div class="pasW"><span class="pas" id="p2">2 h</span></div></div>
+    <div class="grupo" id="g3" style="top:800px"><div class="pal" id="w3">Regalos.</div><div class="pasW"><span class="pas" id="p3">1 h 30</span></div></div>
+    <div class="grupo" id="g4" style="top:745px"><div class="pal dos" id="w4">Cena a<br>las <span class="num" id="hora">20:30</span>.</div></div>
+
+    <div id="preg"><span id="qA">¿Te da</span><br><span class="teal" id="qB"><span id="qT">tiempo</span><span id="qQ">?</span></span></div>
+  </div>
+  <div id="vuela"><span id="vT">tiempo</span><span id="vQ">?</span></div>
+
+  <div id="tit"><span class="tx">Toda la tarde<span id="tachon"></span></span></div>
+
+  <!-- escena 5: remate -->
+  <div class="camT" id="camR" style="z-index:30;transform-origin:500px 950px">
+    <div id="r1">Te da.</div>
+    <div id="r2">Y aún quedan</div>
+    <div id="r3"><span class="teal">40 min</span> de sofá<span id="rp">.</span></div>
+  </div>
+
+  <!-- escena 6: marca -->
+  <div id="punto"></div>
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), U = renna.ui;
+Promise.all([
+  document.fonts.load("600 160px 'Inter Display'"), document.fonts.load("700 200px 'Inter Display'"),
+  document.fonts.load("500 22px Inter"), document.fonts.load("600 36px Inter"), document.fonts.load("700 36px Inter"),
+]).then(() => document.fonts.ready).then(construir);
+
+function construir() {
+// beats de gta_how_long_1 relativos al vídeo (inicio_musica 0,9); B(n) interpola medios beats
+const BT = [0.05,0.56,1.03,1.54,2.0,2.49,2.98,3.47,3.95,4.44,4.9,5.39,5.88,6.37,6.83,7.32,7.78,8.27,8.76,9.25,9.71,10.2,10.66,11.15,11.64,12.13,12.61,13.1,13.57,14.05,14.54,15.01,15.49,15.98,16.47,16.96];
+const B = (n) => { const i = Math.floor(n), f = n - i; return +(BT[i] + ((BT[i + 1] ?? BT[i]) - BT[i]) * f).toFixed(3); };
+const BL = (px) => `blur(${px}px)`;
+
+// ── pantalla Hoy (estética de hoy.jpg, datos inventados) ──
+const col = (arr) => arr.map((d) => `<div>${d}</div>`).join("");
+$("#cam").innerHTML = U.movil("movil");
+$("#movil .barra-estado .h").textContent = "16:20";
+$("#movil .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="hoyv">
+    <div class="cab"><span><i class="pt"></i>Tiempo libre · sáb, 12 dic</span>${U.icono("ajustes", "#C9CCD3", 26)}</div>
+    <div class="hola">Hola</div>
+    <div class="ahora">Ahora</div>
+    <div class="crd tl">
+      <div class="rot" id="rot"><span id="rotT">Tiempo</span> libre</div>
+      <div class="cont" id="cont">
+        <span class="rueda"><span class="col" id="cH">${col([4, 5, 6])}</span></span><small>h</small>
+        <span class="rueda"><span class="col" id="cM1">${col([1, 2, 3])}</span></span>
+        <span class="rueda"><span class="col" id="cM2">${col([0,1,2,3,4,5,6,7,8,9,0,1,2,3,4,5,6,7,8,9,0])}</span></span><small>min</small>
+      </div>
+      <div class="hasta" id="hasta">Hasta las 20:30</div>
+      <div class="luego" id="luego">Luego: cena con amigos</div>
+    </div>
+    <div class="crd desp" id="desp">${U.icono("cubiertos", "#C9CCD3", 44)}<div><div class="dh">Después · 20:30</div><div class="dt">Cena con amigos</div></div></div>
+  </div>
+  ${U.tabs("hoy")}
+`);
+const H = 130;   // alto de una cifra (px de pantalla)
+gsap.set("#cH", { y: -2 * H }); gsap.set("#cM1", { y: -2 * H }); gsap.set("#cM2", { y: -20 * H });   // 6 h 30 min
+
+// ── medidas reales (como el punto de modelo-pro) ──
+const rect = (s) => $(s).getBoundingClientRect();
+// estado del móvil al aterrizar (B12 + 0,6)
+const MOV_IN = { x: 0, y: 0, rotationX: 6, rotationY: -10, scale: 1.32 };
+gsap.set("#movil", MOV_IN);
+const rT = rect("#rotT");
+gsap.set("#movil", { y: 40, scale: 1.3 });
+const rC = rect("#cont");
+const contX = rC.left + rC.width * 0.45, contY = rC.top + rC.height / 2;
+gsap.set("#movil", { opacity: 0, x: 0, y: 1300, rotationX: 24, rotationY: -10, scale: 1.32, filter: BL(24) });
+// «tiempo» de la pregunta en su estado de B12 − 0,15 (cámara 1,11 y −0,6° → 0,6°)
+gsap.set("#preg", { opacity: 1 }); gsap.set("#camT", { scale: 1.11, rotation: 0.6 });
+const rQ = rect("#qT");
+gsap.set("#camT", { scale: 1, rotation: 0 }); gsap.set("#preg", { opacity: 0 });
+const rV = rect("#vT"), rV0 = rect("#vuela");
+const vOx = rV.left - rV0.left, vOy = rV.top - rV0.top;
+const s0 = rQ.width / rV.width, s1 = rT.width / rV.width;
+// punto de «sofá.» en B28 − 0,2 (cámara del remate a 1,02)
+gsap.set("#camR", { scale: 1.02 }); gsap.set("#r3", { opacity: 1 });
+const rP = rect("#rp"); const emP = rP.height / 1.21;
+const pX = rP.left + rP.width / 2 - 17, pY = rP.top + 0.905 * emP - 17, pS = (0.13 * emP) / 34;
+gsap.set("#camR", { scale: 1 }); gsap.set("#r3", { opacity: 0 });
+// punto del wordmark
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
+// centros de las pastillas (para que salgan del contador)
+const centro = (s) => { const r = rect(s); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const cP = ["#pa1", "#pa2", "#pa3"].map(centro);
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+gsap.set("#camT", { rotation: -0.6 });
+
+// fondo vivo
+TL.to("#b1", { x: 170, y: 130, duration: 16.7, ease: "sine.inOut" }, 0)
+  .to("#b2", { x: -190, y: -150, duration: 16.7, ease: "sine.inOut" }, 0)
+  .to("#b3", { x: 140, y: -120, duration: 16.7, ease: "sine.inOut" }, 0);
+
+// ── 1 · gancho (B0-B2) ──
+TL.fromTo("#cita", { opacity: 0.35, scale: 1.12, filter: BL(14) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.22 }, B(0))
+  .fromTo("#tu", { opacity: 0, y: 30, filter: BL(12) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3 }, B(1))
+  .to("#cita", { scale: 1.03, duration: B(2) - B(1) - 0.12, ease: "sine.inOut" }, B(1))
+  .to(["#cita", "#tu"], { y: -600, opacity: 0, filter: BL(24), duration: 0.3, ease: "latigo" }, B(2) - 0.12);
+
+// ── 2 · la lista cae al beat (B2-B10) ──
+TL.to("#camT", { scale: 1.05, rotation: 0.6, duration: B(10) - B(2), ease: "sine.inOut" }, B(2));
+const palabras = [["#g1", "#w1", "#p1", "#f1"], ["#g2", "#w2", "#p2", "#f2"], ["#g3", "#w3", "#p3", "#f3"], ["#g4", "#w4", null, "#f4"]];
+const filaY = [330, 410, 490, 570];
+palabras.forEach(([g, w, p, f], i) => {
+  const t = B(2 + 2 * i);
+  TL.fromTo(w, { opacity: 0, scale: 1.3, filter: BL(26) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.3 }, t);
+  if (p) TL.fromTo(p, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)" }, B(3 + 2 * i));
+  // en el siguiente golpe la palabra sube a la pila
+  const tn = B(4 + 2 * i), gt = parseFloat($(g).style.top);
+  TL.to(g, { y: filaY[i] - gt - 40, scale: 0.36, opacity: 0, filter: BL(10), duration: 0.24, ease: "power2.in" }, tn - 0.2)
+    .fromTo(f, { opacity: 0, y: 260, scale: 1.5, filter: BL(10) }, { opacity: 1, y: 0, scale: 1, filter: BL(2), duration: 0.36, ease: "power3.out", immediateRender: false }, tn - 0.04);
+  // la fila nueva empuja a las de arriba
+  if (i > 0) TL.to(palabras.slice(0, i).map((x) => x[3]), { y: 8, duration: 0.11, yoyo: true, repeat: 1, ease: "power2.out" }, tn + 0.28);
+});
+TL.to("#hora", { scale: 1.04, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, B(9));
+// B10: la pila se desenfoca y cae la pregunta
+TL.to(["#f1", "#f2", "#f3", "#f4"], { filter: BL(6), opacity: 0.45, duration: 0.4 }, B(10) + 0.05)
+  .fromTo("#preg", { opacity: 0, scale: 1.4, filter: BL(30) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.35 }, B(10))
+  .to("#preg", { x: 4, duration: 0.02, repeat: 9, yoyo: true, ease: "none" }, B(10) + 0.35)
+  .set("#preg", { x: 0 }, B(10) + 0.56);
+
+// ── 3 · la pregunta aguanta y se convierte en la app (B10-B13) ──
+TL.to("#camT", { scale: 1.11, duration: 0.32, ease: "power2.out" }, B(11))
+  .to("#b2", { backgroundColor: "#CFC7FF", duration: 0.4 }, B(11))
+  .to(["#f1", "#f2", "#f3", "#f4", "#qA"], { scale: 1.3, opacity: 0, filter: BL(24), duration: 0.3, ease: "power3.in" }, B(12) - 0.15)
+  // «tiempo?» se queda: un clon exacto viaja hasta el rótulo «Tiempo libre» de la tarjeta
+  .set("#qB", { opacity: 0 }, B(12) - 0.15)
+  .fromTo("#vuela", { opacity: 1, x: rQ.left - vOx * s0, y: rQ.top - vOy * s0, scale: s0, rotation: 0.6, filter: BL(0) },
+                    { x: rT.left - vOx * s1, y: rT.top - vOy * s1, scale: s1, rotation: 0, duration: 0.75, ease: "latigo", immediateRender: false }, B(12) - 0.15)
+  .to("#vuela", { filter: BL(12), duration: 0.3, ease: "power2.in" }, B(12) - 0.15)
+  .to("#vuela", { filter: BL(0), duration: 0.4, ease: "power2.out" }, B(12) + 0.18)
+  .to("#vQ", { opacity: 0, duration: 0.25 }, B(12) - 0.1)
+  .to("#vuela", { color: "#8A8F98", duration: 0.25 }, B(12) + 0.3)
+  .to("#vuela", { opacity: 0, duration: 0.15, ease: "none" }, B(12) + 0.5)
+  .to("#rot", { opacity: 1, duration: 0.15, ease: "none" }, B(12) + 0.5)
+  // el móvil entra desde abajo
+  .set("#movil", { opacity: 1 }, B(12))
+  .fromTo("#movil", { y: 1300, rotationX: 24, rotationY: -10, scale: 1.32 },
+                    { ...MOV_IN, duration: 0.6, ease: "expo.out", immediateRender: false }, B(12))
+  .fromTo("#movil", { filter: BL(24) }, { filter: BL(0), duration: 0.4, ease: "power2.out", immediateRender: false }, B(12))
+  .to("#movil", { scale: 1.3, duration: 0.3, ease: "power2.out" }, B(13))
+  .fromTo("#cont", { opacity: 0, filter: BL(10) }, { opacity: 1, filter: BL(0), duration: 0.3, immediateRender: false }, B(13));
+
+// ── 4 · el número de verdad y el reparto (B14-B23) ──
+TL.fromTo("#tit", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.4 }, B(14))
+  .to("#movil", { y: 40, duration: 0.4, ease: "power2.inOut" }, B(14))
+  // la rueda: solo se mueve de B15 a B16
+  .to("#cH", { y: 0, duration: B(16) - B(15), ease: "power3.out" }, B(15))
+  .to("#cM1", { y: 0, duration: B(16) - B(15), ease: "power3.out" }, B(15))
+  .to("#cM2", { y: 0, duration: B(16) - B(15), ease: "power3.out" }, B(15))
+  .fromTo(["#cH", "#cM1", "#cM2"], { filter: BL(8) }, { filter: BL(0), duration: B(16) - B(15), ease: "power3.in", immediateRender: false }, B(15))
+  .fromTo("#cont", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "back.out(2)", transformOrigin: "0% 60%", immediateRender: false }, B(16))
+  .to("#tachon", { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, B(16))
+  .to("#tit", { color: "#9AA0AE", duration: 0.3 }, B(16) + 0.05)
+  .to("#b2", { backgroundColor: "#D8D2FF", duration: 0.6 }, B(16))
+  .fromTo(["#hasta", "#luego"], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.08 }, B(17))
+  .fromTo("#desp", { opacity: 0, y: 60, filter: BL(10) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.35 }, B(18))
+  // deriva de cámara
+  .to("#movil", { rotationY: -2, rotationX: 3, scale: 1.36, duration: B(24) - B(18), ease: "sine.inOut" }, B(18))
+  .to("#movil", { filter: BL(4.5), duration: 0.35 }, B(19));
+// pastillas: salen disparadas del contador
+const rots = [-3, 3, 0];
+["#pa1", "#pa2", "#pa3"].forEach((p, i) => {
+  const t = B(19 + i);
+  TL.fromTo(p, { opacity: 0, x: contX - cP[i][0], y: contY - cP[i][1], scale: 0.3, rotation: 0, filter: BL(16) },
+               { opacity: 1, x: 0, y: 0, scale: 1, rotation: rots[i], filter: BL(0), duration: 0.42, ease: "back.out(1.6)" }, t);
+});
+TL.fromTo("#pa3 .ck", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, B(21) + 0.15)
+  .to(["#fl1", "#fl2", "#fl3"], { y: -14, duration: B(24) - B(22), ease: "sine.inOut", stagger: 0.1 }, B(22) - 0.2)
+  .to("#tit", { opacity: 0, y: -30, filter: BL(14), duration: 0.3, ease: "power2.in" }, B(22))
+  .to("#empuje", { scale: 1.03, duration: B(24) - B(23), ease: "sine.inOut" }, B(23));
+
+// ── 5 · remate (B24-B28) ──
+TL.to("#mundo", { scale: 0.78, y: 160, opacity: 0.2, filter: BL(18), duration: 0.4, ease: "power3.in" }, B(24) - 0.12)
+  .fromTo("#r1", { opacity: 0, scale: 1.4, filter: BL(30) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.3 }, B(24))
+  .fromTo("#camR", { scale: 1.02 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, B(24))
+  .fromTo("#r2", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3 }, B(25))
+  .fromTo("#r3", { opacity: 0, scale: 1.2, filter: BL(20) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.3 }, B(26))
+  .to("#camR", { scale: 1.02, duration: B(28) - 0.2 - B(26), ease: "sine.inOut" }, B(26));
+
+// ── 6 · cierre de marca: el punto de «sofá.» se tiñe y vuela a «Renna.» ──
+TL.to(["#r1", "#r2", "#r3"], { y: -220, opacity: 0, filter: BL(16), duration: 0.3, ease: "power2.in", stagger: 0.03 }, B(28) - 0.2)
+  .to("#mundo", { opacity: 0, duration: 0.3 }, B(28) - 0.2)
+  .set("#rp", { opacity: 0 }, B(28) - 0.2)
+  .fromTo("#punto", { opacity: 1, x: pX, y: pY, scale: pS, backgroundColor: "#0B0B0B" },
+                    { backgroundColor: "#24B6A9", duration: 0.18, ease: "none", immediateRender: false }, B(28) - 0.2)
+  .to("#punto", { x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo" }, B(28))
+  .to("#wm", { opacity: 1, duration: 0.01 }, B(28));
+const sp = new SplitText("#wm", { type: "chars" });
+TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, B(28))
+  .fromTo("#lema", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.5 }, B(30))
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(31))
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(32))
+  .to("#punto", { scale: 1.15, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, B(34))
+  .to({}, { duration: 0.1 }, 16.6);
+window.DUR = 16.65;
+
+// efectos de sonido (tabla del guion), cosidos a los mismos beats
+window.SFX = [
+  { t: B(0), s: "whoosh_corto", v: 0.5 }, { t: B(0), s: "impacto", v: 0.35 },
+  { t: B(1), s: "pop", v: 0.3 },
+  { t: B(2) - 0.02, s: "whoosh_corto", v: 0.5 }, { t: B(3), s: "pop", v: 0.45 },
+  { t: B(4), s: "whoosh_corto", v: 0.5 }, { t: B(5), s: "pop", v: 0.45 },
+  { t: B(6), s: "whoosh_corto", v: 0.5 }, { t: B(7), s: "pop", v: 0.45 },
+  { t: B(8), s: "whoosh_corto", v: 0.5 }, { t: B(9), s: "tick", v: 0.4 },
+  { t: B(10), s: "impacto", v: 0.6 },
+  { t: B(11), s: "riser", v: 0.3 },
+  { t: B(12) - 0.12, s: "whoosh", v: 0.85 },
+  { t: B(13), s: "tecla", v: 0.35 },
+  { t: B(14), s: "swoosh_entra", v: 0.3 },
+  { t: B(15), s: "tick", v: 0.4 },
+  { t: B(16), s: "pop_agudo", v: 0.6 }, { t: B(16) + 0.05, s: "swoosh_sale", v: 0.25 },
+  { t: B(18), s: "swoosh_entra", v: 0.25 },
+  { t: B(19), s: "pop", v: 0.65 }, { t: B(19), s: "whoosh_corto", v: 0.35 },
+  { t: B(20), s: "pop", v: 0.65 },
+  { t: B(21), s: "check", v: 0.55 },
+  { t: B(24) - 0.12, s: "whoosh_grave", v: 0.6 }, { t: B(24), s: "impacto", v: 0.75 },
+  { t: B(25), s: "swoosh_entra", v: 0.3 },
+  { t: B(26), s: "pop_agudo", v: 0.5 },
+  { t: B(28) - 0.2, s: "whoosh", v: 0.8 },
+  { t: B(28.5), s: "brillo", v: 0.6 },
+  { t: B(31), s: "pop", v: 0.55 },
+];
+window.listo = true;
+}
+</script>
+</body></html>
