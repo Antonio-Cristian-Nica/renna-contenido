@@ -57,3 +57,25 @@
 - Entre B13 y B18, la mitad inferior de la pantalla del móvil es negro vacío hasta las pestañas (se quitaron las filas para dejar aire).
 - En el remate, la silueta del móvil sigue viéndose detrás de «Te da.» como una mancha gris lavanda. Si molesta, bajad la opacidad a 0,1.
 - Transiciones palabra → pila: la palabra saliente y la entrante solo coinciden unas centésimas. En las hojas ya no se solapan, pero en el fotograma 4,0 «Regalos» aún asoma desenfocado en la pila.
+
+## 2026-12-11 · Montaje y ritmo
+
+**Comprobado:**
+- `BT` de la escena = beats de `musica.json` (gta_how_long_1) − 0,9, uno a uno (B0 0,05 … B35 16,96). Los golpes fuertes caen en las palabras (B2, B4, B6, B8), la pregunta (B10), el móvil (B12), el aterrizaje del contador (B16), la 1.ª pastilla (B19), «Te da.» / «Y aún quedan» / «40 min de sofá.» (B24-B26) y el cierre (B30-B32). Las pastillas de la lista caen en sus contratiempos (B3, B5, B7).
+- `DUR = 16.65`, en el valle del final de frase. Nada aparece antes de su beat (hojas de 0,25 s revisadas una a una). Zona segura: textos entre y=262 y y≈1496, x≈62-935.
+- Mp4 de prueba con música y SFX (30 fps), sin errores, 16,65 s: `/tmp/claude-0/-home-claude-renna-contenido/eea319b1-1535-5e00-9225-5d3ca0356843/scratchpad/prueba_1400.mp4`.
+
+**Cambios en `escena.html`:**
+1. **Relevo palabra → pila (B4, B6, B8, B10).** Antes, en el golpe se veían a la vez la palabra encogiéndose y la fila llegando desde +260 px: doble imagen en el centro (fotograma 2,0). Ahora la palabra sale con latigazo (0,2 s, blur 16, `power2.in`) y desaparece 0,02 s antes del golpe. La fila se posa casi en su sitio (desde +70 px, scale 1,25, blur 12 → 2, 0,3 s, desde tn − 0,07). La palabra nueva entra en un centro limpio.
+2. **Pastillas B19-B21: blur fuera del `back.out`.** El rebote de `back.out(1.6)` llevaba el `filter` a blur negativo. Ahora el movimiento con rebote va sin filter, y el desenfoque va en otro tween (18 → 0, 0,24 s, `power2.out`). Además salen 0,06 s antes del beat, así el latigazo aterriza en el golpe (antes se veían borrosas hasta ~0,3 s después del pop). El pop sigue en B19/B20/B21.
+3. **Lectura de «Luego…» y «Después» antes de que los tapen las pastillas.** «Hasta las 20:30 / Luego: cena con amigos» pasan a B16,5 (antes B17), con blur 6 → 0. La tarjeta «Después» pasa a B17 (antes B18). El desenfoque del móvil empieza en B19 + 0,06 y tarda 0,4 s. Se leen limpias unos 0,9 s («Después») y 1,2 s («Luego»). El swoosh_entra pasa de B18 a B17. La deriva de cámara empieza en B17. B18 queda de respiro para leer antes del golpe B19.
+4. **Mitad inferior del móvil (B12-B18).** Añadidas dos filas discretas y fieles a `hoy.jpg`, en gris (sin color nuevo):
+   - «Redes libres · Ningún bloqueo activo ahora», con escudo gris;
+   - «Deja Renna a tu medida · 2 de 5 pasos», con anillo de progreso gris.
+   
+   Ocupan el hueco de «Después» hasta B17. Cuando entra la tarjeta, las **empuja hacia abajo** (0,4 s, `power3.out`) y la segunda queda bajo la barra de pestañas, como en la captura. La pantalla ya no tiene negro vacío y la entrada de «Después» tiene más intención. El botón «Tengo un imprevisto» sigue fuera.
+5. **Silueta del móvil detrás de «Te da.».** El fondo del remate cae más atrás y más abajo: scale 0,72, y +420, blur 24, opacidad 0,07 (antes 0,78 / +160 / 18 / 0,2). Queda solo como profundidad: ya no hay una mancha gris detrás del texto.
+
+**Sin cambios (valorado):**
+- Vuelo de «tiempo?» → «Tiempo libre» (B12): aterriza en el rótulo y el cruce con «Tiempo» no da salto. A 6,0 s se ve grande sobre el móvil, pero en tránsito y con blur, como debe.
+- El respiro de B26-B28 (~0,95 s) y el plano fijo del cierre (B32 → fin, ~1,15 s) son intencionados, no momentos muertos.

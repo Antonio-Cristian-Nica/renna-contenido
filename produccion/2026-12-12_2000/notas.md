@@ -53,3 +53,45 @@
 - En B17 el widget «Siguiente» se queda medio beat solo con la cabecera (cumple el guion, pero se ve algo vacío).
 - Las pastillas son pequeñas (28 px a escala 0,7 cuando se esconden): se ven salir, pero son discretas.
 - La mitad de abajo del móvil (y>1400) queda vacía en las escenas 2-5. Cae bajo la interfaz de Instagram, así que lo he dejado así.
+
+## 2026-12-11 · Montaje y ritmo
+
+**Beats comprobados** (con `B(n)` interpolando la tabla `BT`; hojas de `pelicula` revisadas una a una): gancho en B0-B3, la pantalla se enfoca en B4-0,1, tic en B5, saltos de reloj en B6 · B8 · B10 · B13 · B14 · B16, «Hecho» en B7 (dedo) y B15 (solo), notificación en B11, morphs del widget en B8 · B13 · B16, latigazo de la cámara en B20, remate en B22-B24, salida en B26-0,2, marca en B26,5-B31. `DUR = 16.60` (fin de la frase musical, tras B31). Nada aparece antes de tiempo: la pantalla no se lee antes de B4.
+
+**Cambios en `escena.html`:**
+1. **Notificación leíble ~1 s** (antes 0,5 s). Fuera el salto a **15:17**: en **B10** el reloj salta directo de 13:05 a 16:28 y la cuenta atrás cae de 3:25:00 a «2:00» (en teal). La coherencia se mantiene. Así **B11** queda libre para que llegue la notificación. En B12 (golpe) se adelanta un poco hacia la cámara (×1,03, sombra más honda) y la recorre el brillo. Se pliega en B13+0,1. Se ve entera de ~6,15 a 7,04 s. Además se quita un salto en el que solo cambiaba el reloj, que era lo que pedía el revisor.
+2. **Widget «Siguiente» lleno:** la cabecera y el título entran con el propio morph (B16+0,14, escalonados), y el pie en B17. Ya no se queda medio vacío.
+3. **Pastillas «Hecho» que se entienden:**
+   - ahora viven dentro de la pantalla de bloqueo (la cámara las lleva) y miden 46 px × 1,7, con un borde teal;
+   - la fila «✓ Hecho» **se convierte** en la pastilla: el texto de la fila se apaga en el mismo instante, así que nunca hay dos checks a la vez;
+   - la pastilla se queda **aparcada bajo el widget**:
+     - «✓ Estudio · tema 4», de B8 a B10, cuando se guarda hacia abajo con desenfoque;
+     - «✓ Regalos», desde B15+0,3;
+   - en **B18** «✓ Estudio» vuelve desde abajo y se apila. De B18 a B20 se ve «Siguiente: Cena» encima y lo hecho debajo;
+   - en B20 las dos crecen **desde donde están** hasta ser las tarjetas 1 y 2. Antes venían de un escondite junto al reloj y cruzaban por encima de él.
+4. **B16 limpio:** la segunda pastilla ya no anda cerca del reloj cuando rueda. Se queda bajo el widget mientras este encoge.
+5. **El widget manda sobre el reloj:**
+   - en cada cambio de estado, la caja da un rebote propio (0,95 → 1, `back.out`, sin blur) y un brillo la recorre;
+   - en B10, el widget late con el «2:00»;
+   - la rueda del reloj recorre menos (±45 % en lugar de ±60 %);
+   - el golpe de cámara nace del widget (`transform-origin` en y=1150), no del reloj.
+6. **Composición:** las pastillas aparcadas y la notificación ocupan la franja y≈1250-1490, que antes estaba vacía. No he acercado más la cámara: el reloj ya ocupa todo el ancho, y lo que queda por debajo de y≈1500 lo tapa Instagram.
+7. **Desenfoque de movimiento:**
+   - el paso de pastilla a tarjeta lleva un blur en yoyo (0 → 14 → 0), aparte del `back.out`;
+   - las salidas de las pastillas van con blur;
+   - he revisado que ningún tween con `back.out` lleva `filter`.
+
+**Zona segura (medida con `getBoundingClientRect`):**
+- fecha desde y≈248 (la caja de línea; la letra empieza en ~260);
+- notificación hasta y≈1499 como mucho, con el texto en x≈236-947. Eso es la caja del bloque: las líneas reales acaban antes de x=940;
+- pastillas en y≈1256-1457;
+- widget verde hasta y≈1385.
+
+**Para sonido (`window.SFX` ya ajustado a los nuevos tiempos):**
+- fuera el whoosh_corto de B11;
+- notificación en B11-0,05;
+- swoosh_sale y pop en B13+0,1 y B13+0,25;
+- swoosh_entra 0,30 en B18 (vuelve la pastilla), con el riser 0,05 s después;
+- swoosh_entra de las tarjetas en B20+0,1.
+
+**Para el encargado:** el guion sigue diciendo 15:17 en la tabla de coherencia. En pantalla ya no sale; la secuencia real es 10:02 · 12:58 · 13:05 · 16:28 · 16:30 · 17:52 · 20:31.
