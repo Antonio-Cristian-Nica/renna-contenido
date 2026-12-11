@@ -103,15 +103,17 @@ function servidor() {
     SFX.filter((e) => !efectos.includes(e)).forEach((e) => console.error("aviso: efecto ignorado", JSON.stringify(e)));
     if (musica || efectos.length) {
       let f = "", n = 1, mus = null;
-      if (musica) { ff.push("-ss", inicio, "-i", path.resolve(musica)); f += `[1:a]atrim=0:${DUR},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st=${(DUR - 1).toFixed(2)}:d=1,aformat=sample_rates=48000:channel_layouts=stereo[mus];`; mus = "[mus]"; n = 2; }
+      if (musica) { ff.push("-ss", inicio, "-i", path.resolve(musica)); // con voz (efecto voz_*), la música va de fondo: mucho más baja. --vol-musica para forzar otro valor. Si la canción es más corta que el vídeo, se repite.
+        const conVoz = SFX.some((e) => e.s.startsWith("voz_")), vm = +opt("vol-musica", conVoz ? 0.22 : 1);
+        f += `[1:a]aloop=loop=-1:size=2e9,atrim=0:${DUR},asetpts=N/SR/TB,volume=${vm},afade=t=in:d=0.3,afade=t=out:st=${(DUR - 1).toFixed(2)}:d=1,aformat=sample_rates=48000:channel_layouts=stereo[mus];`; mus = "[mus]"; n = 2; }
       efectos.forEach((e, i) => { ff.push("-i", path.join(RAIZ, "anim", "sfx", e.s + ".wav")); const ms = Math.round(e.t * 1000);
         f += `[${n + i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms},volume=${e.v.toFixed(2)}[e${i}];`; });
       if (efectos.length) {
         f += efectos.map((_, i) => `[e${i}]`).join("") + `amix=inputs=${efectos.length}:normalize=0:duration=longest,apad=whole_dur=${DUR}[sfx];`;
-        if (mus) f += `[sfx]asplit[sfx1][sc];${mus}[sc]sidechaincompress=threshold=0.04:ratio=3:attack=8:release=250[musd];[musd][sfx1]amix=inputs=2:normalize=0:duration=first[mez];`;
+        if (mus) f += `[sfx]asplit[sfx1][sc];${mus}[sc]sidechaincompress=threshold=0.04:ratio=3:attack=8:release=250[musd];[musd][sfx1]amix=inputs=2:normalize=0:duration=longest[mez];`;
         else f += `[sfx]anull[mez];`;
       } else f += `${mus}anull[mez];`;
-      f += `[mez]atrim=0:${DUR},loudnorm=I=-14:TP=-1.5[a]`;
+      f += `[mez]atrim=0:${DUR},loudnorm=I=-14:TP=-1.5,aresample=48000[a]`;
       ff.push("-filter_complex", f, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-t", String(DUR));
     }
     ff.push("-c:v", "copy", "-movflags", "+faststart", salida);
