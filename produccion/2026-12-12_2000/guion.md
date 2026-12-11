@@ -110,13 +110,14 @@ descripcion: Un sábado entero sin abrir la app: la pantalla de bloqueo te dice 
 | 10:02 | Ahora · Estudio | 2:57:52 → 2:57:51 |
 | 12:58 | Ahora · Estudio | 1:52 |
 | 13:05 | Libre | 3:25:00 |
-| 15:17 | Libre | 1:13:00 |
 | 16:28 | Libre | 2:00 |
 | 16:30 | Ahora · Regalos | 1:29:58 |
 | 17:52 | Ahora · Regalos | 7:41 |
 | 20:31 | Siguiente · Cena | (sin cuenta atrás) |
 
 Formato: h:mm:ss si queda más de una hora y m:ss si queda menos, como en las capturas («Quedan 58:08», «Quedan 1:44»).
+
+*(Montaje, 12-11: fuera el salto a 15:17. En B10 el reloj salta directo de 13:05 a 16:28 y B11 queda para la notificación. Secuencia real en pantalla: 10:02 · 12:58 · 13:05 · 16:28 · 16:30 · 17:52 · 20:31.)*
 
 ---
 
@@ -208,8 +209,8 @@ Es el respiro del día. La música tiene aquí sus valles (4,0-4,5 s), así que 
 |---|---|---|---|---|
 | **B8** (4,32 · golpe, compás) | Salto de hora de 12:58 a **13:05**. **El widget pasa de verde a negro y se encoge** (morph de altura ~430 → ~250 px en lienzo, fondo #0F5B4D → #050508). Contenido nuevo como en `bloqueo_widget_libre.jpg`.<br>El check «Hecho» de la mañana no desaparece: **se desprende del widget** como una pastilla pequeña (✓ Estudio · tema 4) y se esconde arriba a la derecha del widget con `blur`, desvaneciéndose. **La recuperamos en la escena 6.** | Reloj: `13:05`<br>Widget: ● `Libre` `Quedan 3:25:00`<br>`Libre` (título)<br>`Hasta las 16:30` (gris)<br>`Luego · Regalos` (pie, gris claro) | Salto de hora + cambio de estado (ver «Fijo»). | **whoosh_grave 0,55** |
 | **B9** (4,85) | Respira. El punto teal de «Libre» late una vez. | — | — | — |
-| **B10** (5,36 · golpe) | Salto de hora **13:05 → 15:17**. La cuenta atrás rueda a la vez. | Reloj: `15:17` · `Quedan 1:13:00` | Salto de hora suave. | whoosh_corto 0,4 |
-| **B11** (5,90) | Salto de hora **15:17 → 16:28**. La cuenta atrás cae a «2:00» y el número se pone un instante en teal (0,3 s) y vuelve al gris claro: avisa de que se acaba el tiempo libre. | Reloj: `16:28` · `Quedan 2:00` | Ídem. | whoosh_corto 0,4 |
+| **B10** (5,36 · golpe) | Salto de hora **13:05 → 16:28** de una vez (montaje quitó el 15:17). La cuenta atrás cae a «2:00», se pone un instante en teal (0,3 s) y vuelve al gris; el widget late con ella. La pastilla «✓ Estudio» se guarda hacia abajo. | Reloj: `16:28` · `Quedan 2:00` | Salto de hora suave. | whoosh_corto 0,55 |
+| **B11** (5,90) | **Llega la notificación prioritaria** (adelantada desde B12 para que se lea ~1 s; ver escena 4). | — | — | notificacion 0,75 (B11-0,05) |
 
 **Cámara:** muy quieta. Deriva de rotateY 0° → 3° y nada más. Aire.
 
@@ -219,7 +220,7 @@ Es el respiro del día. La música tiene aquí sus valles (4,0-4,5 s), así que 
 
 | Tiempo | Qué pasa | Texto exacto | Entrada / salida | SFX |
 |---|---|---|---|---|
-| **B12** (6,41 · golpe, compás) | **Llega la notificación prioritaria** debajo del widget Libre (y≈1265-1490), en cristal oscuro, como en `bloqueo_widget_y_notificacion.jpg`:<br>- cabecera con el icono de destellos en blanco (**SVG propio dibujado en la escena**: el kit solo trae `casa`, `calendario`, `escudo` y `cubiertos`; no existe `U.icono("chispa")`) y «Notificaciones prioritarias»;<br>- debajo, el icono de la app (cuadrado redondeado negro con el punto teal) y el texto. | Cabecera: `Notificaciones prioritarias`<br>Título: `Regalos · Calle de las Flores`<br>Texto: `Hasta las 18:00. Deja lo que estés haciendo y empieza.` | Entra desde abajo (y +80, `blur` 16 → 0, scale 0,96 → 1, 0,4 s, `back.out(1.4)`). Un brillo recorre el borde superior del cristal (0,5 s). La cámara se inclina un poco hacia ella (rotateX 3° → 5°). | **notificacion 0,75** |
+| **B12** (6,41 · golpe, compás) | *(Montaje: la notificación llega ya en B11-0,05; en B12 se adelanta hacia la cámara ×1,03 y la recorre el brillo.)* **La notificación prioritaria** debajo del widget Libre (y≈1265-1490), en cristal oscuro, como en `bloqueo_widget_y_notificacion.jpg`:<br>- cabecera con el icono de destellos en blanco (**SVG propio dibujado en la escena**: el kit solo trae `casa`, `calendario`, `escudo` y `cubiertos`; no existe `U.icono("chispa")`) y «Notificaciones prioritarias»;<br>- debajo, el icono de la app (cuadrado redondeado negro con el punto teal) y el texto. | Cabecera: `Notificaciones prioritarias`<br>Título: `Regalos · Calle de las Flores`<br>Texto: `Hasta las 18:00. Deja lo que estés haciendo y empieza.` | Entra desde abajo (y +80, `blur` 16 → 0, scale 0,96 → 1, 0,4 s, `back.out(1.4)`). Un brillo recorre el borde superior del cristal (0,5 s). La cámara se inclina un poco hacia ella (rotateX 3° → 5°). | **notificacion 0,75** |
 | **B13** (6,94) | Salto de hora **16:28 → 16:30**. La notificación **se pliega dentro del widget**: sube, se encoge y se funde con él (0,35 s, `latigo`, `blur` 12). El widget pasa de negro a **verde «Ahora»** y crece (con barra y botones). | Reloj: `16:30`<br>Widget: ● `Ahora` `Quedan 1:29:58`<br>`Regalos`<br>`Calle de las Flores · hasta las 18:00`<br>Barra al 0 %<br>`Hecho` · `No pude` | Cambio de estado (ver «Fijo»). | swoosh_sale 0,35 + pop 0,4 (B13 + 0,15) |
 | **B14** (7,45 · golpe) | Salto de hora **16:30 → 17:52**. La barra corre del 0 % al 92 % en un latigazo con estela. | Reloj: `17:52` · `Quedan 7:41` | Salto de hora estándar. | whoosh_corto 0,5 |
 | **B15** (7,99) | **Segundo «Hecho», sin dedo y más rápido** (el ritmo se acelera): el botón «Hecho» se ilumina solo (pulso 1,06 yoyo), los botones se convierten en la fila ✓ «Hecho» y la barra se llena y se vuelve teal. Igual que en B8, la pastilla «✓ Regalos» se desprende y se esconde arriba a la derecha. | Fila: ✓ `Hecho` | Morph, 0,25 s. | **check 0,65** |
@@ -302,10 +303,44 @@ La noche: es justo el momento en que el espectador ve el reel (sábado, 20:00).
 
 ---
 
-## Lista de efectos de sonido (`window.SFX`, en segundos reales con `B(n)` de la tabla)
+## Lista de efectos de sonido (`window.SFX`, definitiva tras montaje y sonido)
 
-| Momento | Efecto | Volumen |
-|---|---|---|
+Cada efecto se adelanta lo que tarda su .wav en llegar al pico (whoosh +0,24 s, whoosh_corto +0,14, whoosh_grave +0,44, swoosh_entra +0,35, riser +1,48, check +0,10, notificacion +0,14, brillo +0,19), para que el pico caiga en el instante más rápido del movimiento. La columna «Pico» es cuándo se oye, medida en el mp4 de prueba.
+
+| Arranca | Pico | Efecto | Vol. | Qué pasa en la escena |
+|---|---|---|---|---|
+| B0-0,10 | 0,18 | whoosh_corto | 0,45 | entra «Hoy no he / abierto» |
+| B1-0,30 | 0,70 | swoosh_entra | 0,40 | entra «Renna.» |
+| B2-0,06 | 1,29 | whoosh_corto | 0,40 | «Renna.» sube, entra «Y lo he hecho» |
+| B3 | 1,72 | **impacto** | 0,70 | «todo.» en teal |
+| B4-0,12 | 2,34 | **whoosh** | 0,85 | el texto sale y la pantalla de bloqueo se enfoca |
+| B5 | 2,76 | tick | 0,80 | 2:57:52 → 2:57:51 |
+| B6 | 3,41 | whoosh_corto | 0,60 | salto 10:02 → 12:58, barra y dedo |
+| B7-0,02 | 3,79 | **clic** | 0,90 | el dedo pulsa «Hecho» |
+| B7+0,08 | 3,98 | **check** | 0,60 | aparece el check |
+| B8-0,15 | 4,52 | whoosh_grave | 0,55 | salto 12:58 → 13:05 + morph a «Libre» + sale la pastilla |
+| B10 | 5,50 | whoosh_corto | 0,55 | salto 13:05 → 16:28, «2:00» en teal |
+| B11-0,05 | 5,98 | **notificacion** | 0,75 | llega la notificación prioritaria |
+| B13+0,10 | 7,05 | swoosh_sale | 0,50 | salto a 16:30: la notificación se pliega y el widget pasa a verde |
+| B14 | 7,59 | whoosh_corto | 0,60 | salto 16:30 → 17:52 + barra |
+| B15-0,04 | 8,04 | **check** | 0,65 | segundo «Hecho» |
+| B16-0,08 | 8,65 | **whoosh** | 0,80 | salto 17:52 → 20:31 + morph a «Siguiente» |
+| B17 | 9,03 | pop | 0,40 | entra «A las 21:30 · Café Aurora» |
+| B20-1,45 | 10,59 | riser | 0,35 | tensión que acaba en el latigazo de B20 |
+| B18-0,20 | 9,69 | swoosh_entra | 0,32 | vuelve la pastilla «✓ Estudio» |
+| B20-0,14 | 10,65 | whoosh_grave | 0,60 | la cámara se aleja |
+| B20+0,10 | 10,86 | swoosh_entra | 0,35 | las pastillas crecen hasta ser tarjetas |
+| B22 | 11,63 | **impacto** | 0,65 | «Sábado,» |
+| B23-0,03 | 12,23 | **check** | 0,55 | «hecho.» + destello de los checks |
+| B24 | 12,68 | pop | 0,55 | «Ahora, a cenar.» |
+| B26-0,12 | 13,80 | **whoosh** | 0,80 | sale todo y el check arranca hacia «Renna.» |
+| B26+0,40 | 14,26 | **brillo** | 0,60 | el punto aterriza en «Renna.» |
+| B28 | 14,73 | pop | 0,70 | píldora «Ya en el App Store» |
+
+- Fuera respecto al primer guion: el whoosh_corto de B11 (ya no hay salto), el pop de B13+0,25 (el swoosh_sale ya marca el cambio y se saturaba) y el swoosh_sale de B26 (su pico coincidía con el whoosh de salida: un solo whoosh cubre la salida y el vuelo del punto).
+- Aire: B9, B12, B19, B21, B25, B27 y B29-B31.
+
+---|---|---|
 | B0 (0,14) | whoosh_corto | 0,45 |
 | B1 (0,67) | swoosh_entra | 0,40 |
 | B2 (1,21) | whoosh_corto | 0,40 |
@@ -347,7 +382,7 @@ La noche: es justo el momento en que el espectador ve el reel (sábado, 20:00).
 2. Antes de B4 la pantalla de bloqueo **no se lee** (solo una sombra desenfocada al 25 %).
 3. Las horas del reloj y los «Quedan» cuadran con la tabla de coherencia. No hay ni un «Sal en», ni isla con actividad, ni un mapa.
 4. Fecha, reloj, widget y notificación caen en y=250-1500, y el texto del widget entre x≈176 y x≈904. Ojo con la fila de botones del widget verde (por encima de y≈1420) y con la notificación (por encima de y≈1490).
-5. Cada salto de hora cae exactamente en su beat (B6, B8, B10, B11, B13, B14 y B16) y lleva `blur` de rueda. Ningún dígito cambia sin animación.
+5. Cada salto de hora cae exactamente en su beat (B6, B8, B10, B13, B14 y B16; el de B11 se quitó en montaje) y lleva `blur` de rueda. Ningún dígito cambia sin animación.
 6. Los cambios de estado del widget son morphs, nunca cortes. Los «Hecho» dejan una pastilla que vuelve en B20 (la transición con intención del vídeo).
 7. Un solo acento (teal). Ningún icono en naranja, amarillo ni morado. El cubierto, en blanco.
 8. El final cae en 16,60 s, con la música apagándose después de B31. Ni pantalla negra muda ni corte a mitad de frase.

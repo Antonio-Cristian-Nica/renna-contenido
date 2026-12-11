@@ -5,7 +5,7 @@ formato: 2 · Tipografía cinética pura + 1 pantalla (palabras gigantes al beat
 funcion: Hoy · tarjeta «Tiempo libre» (cuánto tiempo libre te queda de verdad hasta lo siguiente, y cómo se reparte)
 musica: gta_how_long_1.mp3
 inicio_musica: 0.9
-texto: «Tengo toda la tarde.» Comida familiar. Tema 4. Regalos. Cena a las 20:30. ¿Te da tiempo? Toda la tarde → 4 h 10 min libres. Tema 4 · 2 h. Regalos · 1 h 30. + 40 min libres. Te da. Y aún quedan 40 min de sofá.
+texto: «Tengo toda la tarde». Comida familiar. Tema 4. Regalos. Cena a las 20:30. ¿Te da tiempo? Toda la tarde → 4 h 10 min libres. Tema 4 · 2 h. Regalos · 1 h 30. + 40 min libres. Te da. Y aún quedan 40 min de sofá.
 descripcion: «Tengo toda la tarde», dices. Luego llegan la comida familiar, el tema 4, los regalos y la cena de las 20:30, y ya no sabes si te da. Renna te enseña cuánto tiempo libre te queda de verdad, y así lo repartes sin agobios.
 ---
 

@@ -79,3 +79,33 @@
 **Sin cambios (valorado):**
 - Vuelo de «tiempo?» → «Tiempo libre» (B12): aterriza en el rótulo y el cruce con «Tiempo» no da salto. A 6,0 s se ve grande sobre el móvil, pero en tránsito y con blur, como debe.
 - El respiro de B26-B28 (~0,95 s) y el plano fijo del cierre (B32 → fin, ~1,15 s) son intencionados, no momentos muertos.
+
+## 2026-12-11 · Música y acabado
+
+**Música (confirmado):**
+- `gta_how_long_1.mp3`, `inicio_musica: 0.9`. `publicar` pasa `--inicio` desde el encabezado del guion (`herramientas.py`, l. 99): el mp4 de prueba se renderizó igual (`--inicio 0.9`).
+- Rotación correcta: la pieza anterior publicada (12-11 20:00) lleva `navidad_3` y la de las 20:00 de hoy, `apple_music_concept`. La pista no se ha usado nunca en `calendario.csv`.
+- Final de frase: RMS de la pista medida en 17,00-17,75 = 0,17-0,18 (valle) y el golpe de la frase nueva llega en 17,75 (0,33). El vídeo acaba en 17,55 de pista: cierra en el valle, sin cortar un golpe.
+- Ojo: `render.js` hace un fundido de entrada de 0,3 s, así que el golpe de la pista en t=0,05 llega apagado. Por eso el impacto del gancho sube de 0,35 a 0,5.
+
+**Efectos (`window.SFX`, 32), revisados uno a uno contra la TL real y la forma de onda de cada .wav:**
+- **whoosh_corto** tiene su pico a +0,17 s. Los de las palabras de la lista se adelantan 0,13 s (B4/B6/B8, ahora a v 0,42) y el de B2, 0,12 s: el pico cae en el latigazo (salida en tn − 0,02 / entrada en tn), no 0,17 s tarde. En B19 se adelanta 0,06 s, como la pastilla.
+- **riser** (1,5 s, pico al final): antes empezaba en B11 y subía hasta 6,9 s, por encima de la tecla y del titular. Ahora termina justo en B12 (t = B12 − 1,5), el relevo «tiempo?» → móvil, como en `modelo-pro`.
+- **swoosh_entra** crece hasta +0,37 s: se adelanta 0,1 s en B14, B17 y B25, para que el pico coincida con el aterrizaje del texto o de la tarjeta.
+- **B21**: la pastilla teal no tenía pop. Ahora lleva pop 0,5 al aterrizar, y la campanita (check 0,55) pasa a B21 + 0,12, cuando se dibuja el check.
+- **Sin cambios** (ya estaban en su sitio): el whoosh del relevo (pico 6,00, entre la entrada del móvil y el vuelo de «tiempo?»), whoosh_grave (pico 11,90 = final de la caída `power3.in`), impacto B10/B24, pops, ticks, tecla, pop_agudo + tachón, whoosh del cierre y brillo (pico 14,0, cuando se posa el punto). No se escribe nada, así que no hay tecleo.
+- Densidad: 1-2 por segundo (los pares B0, B16, B19 y B21 suenan como uno solo). Sin efectos en B22-B23, B26-B28 ni B32-fin.
+
+**Análisis del mp4 de prueba** (`/tmp/claude-0/-home-claude-renna-contenido/eea319b1-1535-5e00-9225-5d3ca0356843/scratchpad/prueba_1400_snd.mp4`, 30 fps):
+- Detección de ataques (flujo espectral de la mezcla menos el de la música sola): los 32 efectos aparecen en la mezcla a ±0,05 s de su pico previsto.
+- Sin clipping: pico −1,38 dBFS, true peak −1,4 dBFS, 0 muestras a fondo de escala. −13,9 LUFS integrados (loudnorm −14).
+- La música no queda tapada: en conjunto, los efectos van 8,9 dB por debajo de la música. El ducking del sidechain (banda < 150 Hz) da −0,4 dB de media, más de 3 dB solo el 22 % del tiempo y como mucho −8,9 dB, en el whoosh del relevo (6,1 s), que es un golpe clave.
+
+**Acabado:**
+- Ortografía: «Tengo toda la tarde.» → **«Tengo toda la tarde»** (en español el punto no va dentro de las comillas de cierre; quitarlo deja la cita limpia). También en `texto:` del guion. El resto está bien: tildes («aún», «sofá», «Después», «Ningún», «días», «sábado»), «h»/«min» sin punto, rayas y comillas latinas.
+- Contraste: «— tú, cada sábado» pasa de #9AA0AE (≈2,4:1 sobre el fondo) a #7A8090 (≈3,7:1, el gris de «3 días gratis»).
+- Tamaños: palabras de 160-190 px, titulares de 84 px, pastillas de 44 px, contador de ≈123 px a escala de lienzo. Todo dentro de la zona segura (solo el cuerpo del móvil, que es fondo, baja de y=1500).
+- Datos inventados: tema 4, regalos, comida familiar, cena con amigos, 16:20 / 20:30. Ninguna persona, calle ni negocio real. Las cuentas cuadran (6 h 30 → 4 h 10 = 2 h + 1 h 30 + 40 min).
+- Cierre: los mismos textos y estilos que `modelo-pro` («Renna.» con punto teal #24B6A9, «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone»).
+- Descripción: humana, sin hashtags ni fórmulas de anuncio. Se queda igual.
+- Película revisada (5 hojas): sin solapes ni nada antes de tiempo.

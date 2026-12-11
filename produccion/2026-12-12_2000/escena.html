@@ -77,6 +77,8 @@
   #noti .cuerpo { display:flex; gap:14px; padding:10px 20px 0; align-items:flex-start; }
   #noti .app { flex:none; width:42px; height:42px; border-radius:11px; background:#0B0B0B; box-shadow:0 0 0 1px rgba(255,255,255,.14) inset; position:relative; margin-top:2px; }
   #noti .app i { position:absolute; left:50%; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:#24B6A9; box-shadow:0 0 8px rgba(36,182,169,.9); }
+  /* acabado: la caja del texto se queda dentro de la zona segura (x ≤ 940) también con el golpe de B12 y el pliegue de B13 */
+  #noti .tx { margin-right:24px; min-width:0; }
   #noti .tx b { display:block; font:600 16px Inter; white-space:nowrap; }
   #noti .tx span { display:block; font:400 15px/1.28 Inter; color:#D6D6DA; margin-top:2px; }
   #noti .luz { position:absolute; left:0; top:0; width:160px; height:2px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0)); opacity:0; }
@@ -469,20 +471,45 @@ F("#punto", { scale: 34 / 44 }, { scale: 1.2 * 34 / 44, duration: 0.15, yoyo: tr
 TL.to({}, { duration: 0.01 }, 16.59);
 window.DUR = 16.60;
 
-// efectos de sonido (básicos, según el guion; los pule el agente de sonido)
+// efectos de sonido (sonido y acabado). Cada efecto se adelanta según dónde tiene su pico el .wav, para que el pico caiga
+// en el instante más rápido del movimiento: whoosh ≈ +0,24 s · whoosh_corto ≈ +0,14 · whoosh_grave ≈ +0,44 · swoosh_entra ≈ +0,35 (sube y acaba
+// en el pico) · riser ≈ +1,48 (acaba en el pico) · check ≈ +0,10 · notificacion ≈ +0,14 · brillo ≈ +0,19. Clic, pop, tick e impacto, al instante.
+// Nunca más de 2 golpes por segundo (los pares clic+check y grave+swoosh se oyen como uno). B9, B12, B19, B21, B25, B27 y B29-B31: aire.
 window.SFX = [
-  { t: B(0), s: "whoosh_corto", v: 0.45 }, { t: B(1), s: "swoosh_entra", v: 0.40 }, { t: B(2), s: "whoosh_corto", v: 0.40 },
-  { t: B(3), s: "impacto", v: 0.70 },
-  { t: B(4) - 0.12, s: "whoosh", v: 0.85 }, { t: B(5), s: "tick", v: 0.40 }, { t: B(6), s: "whoosh_corto", v: 0.55 },
-  { t: B(7), s: "clic", v: 0.80 }, { t: B(7) + 0.12, s: "check", v: 0.60 },
-  { t: B(8), s: "whoosh_grave", v: 0.55 }, { t: B(10), s: "whoosh_corto", v: 0.45 },
-  { t: B(11) - 0.05, s: "notificacion", v: 0.75 }, { t: B(13) + 0.1, s: "swoosh_sale", v: 0.35 }, { t: B(13) + 0.25, s: "pop", v: 0.40 },
-  { t: B(14), s: "whoosh_corto", v: 0.50 }, { t: B(15) - 0.04, s: "check", v: 0.65 },
-  { t: B(16), s: "whoosh", v: 0.80 }, { t: B(17), s: "pop", v: 0.40 }, { t: B(18), s: "swoosh_entra", v: 0.30 }, { t: B(18) + 0.05, s: "riser", v: 0.25 },
-  { t: B(20), s: "whoosh_grave", v: 0.60 }, { t: B(20) + 0.1, s: "swoosh_entra", v: 0.35 },
-  { t: B(22), s: "impacto", v: 0.50 }, { t: B(23), s: "check", v: 0.55 }, { t: B(24), s: "pop", v: 0.45 },
-  { t: B(26) - 0.2, s: "whoosh", v: 0.80 }, { t: B(26), s: "swoosh_sale", v: 0.40 }, { t: B(26.5), s: "brillo", v: 0.60 },
-  { t: B(28), s: "pop", v: 0.55 },
+  // 1 · gancho
+  { t: B(0) - 0.10, s: "whoosh_corto", v: 0.45 },   // «Hoy no he / abierto» entra (pico ≈ 0,18)
+  { t: B(1) - 0.30, s: "swoosh_entra", v: 0.40 },   // «Renna.» entra (pico ≈ B1+0,05, cuando aterriza)
+  { t: B(2) - 0.06, s: "whoosh_corto", v: 0.40 },   // «Renna.» sube y entra «Y lo he hecho»
+  { t: B(3), s: "impacto", v: 0.70 },               // «todo.» en teal + temblor
+  // 2 · 10:02 → Hecho
+  { t: B(4) - 0.12, s: "whoosh", v: 0.85 },         // las palabras salen y la pantalla de bloqueo se enfoca
+  { t: B(5), s: "tick", v: 0.80 },                  // 2:57:52 → 2:57:51
+  { t: B(6), s: "whoosh_corto", v: 0.60 },          // salto 10:02 → 12:58 + barra en latigazo + entra el dedo
+  { t: B(7) - 0.02, s: "clic", v: 0.90 },           // el dedo se hunde en «Hecho»
+  { t: B(7) + 0.08, s: "check", v: 0.60 },          // aparece el check (pico con el back.out)
+  // 3 · Libre
+  { t: B(8) - 0.15, s: "whoosh_grave", v: 0.55 },   // salto 12:58 → 13:05 + morph verde → negro + sale la pastilla
+  { t: B(10), s: "whoosh_corto", v: 0.55 },         // salto 13:05 → 16:28, «2:00» en teal
+  // 4 · notificación → Regalos → Hecho
+  { t: B(11) - 0.05, s: "notificacion", v: 0.75 },  // llega la notificación prioritaria
+  { t: B(13) + 0.10, s: "swoosh_sale", v: 0.50 },   // salto 16:30: la notificación se pliega en el widget, que pasa a verde
+  { t: B(14), s: "whoosh_corto", v: 0.60 },         // salto 16:30 → 17:52 + barra
+  { t: B(15) - 0.04, s: "check", v: 0.65 },         // segundo «Hecho» (pulso del botón y check en el mismo fotograma)
+  // 5 · 20:31 Siguiente
+  { t: B(16) - 0.08, s: "whoosh", v: 0.80 },        // el salto grande 17:52 → 20:31 + morph a negro + baja la luz
+  { t: B(17), s: "pop", v: 0.40 },                  // entra el pie «A las 21:30 · Café Aurora»
+  { t: B(20) - 1.45, s: "riser", v: 0.35 },         // tensión que acaba justo en el latigazo de B20
+  { t: B(18) - 0.20, s: "swoosh_entra", v: 0.32 },  // vuelve la pastilla «✓ Estudio»
+  // 6 · remate
+  { t: B(20) - 0.14, s: "whoosh_grave", v: 0.60 },  // la cámara se aleja (pico en lo más rápido del latigazo)
+  { t: B(20) + 0.10, s: "swoosh_entra", v: 0.35 },  // las pastillas crecen hasta ser tarjetas y se asientan
+  { t: B(22), s: "impacto", v: 0.65 },              // «Sábado,»
+  { t: B(23) - 0.03, s: "check", v: 0.55 },         // «hecho.» + destello de los checks
+  { t: B(24), s: "pop", v: 0.55 },                  // «Ahora, a cenar.»
+  // 7 · cierre
+  { t: B(26) - 0.12, s: "whoosh", v: 0.80 },        // sale todo hacia arriba y el check arranca hacia el punto de «Renna.»
+  { t: B(26) + 0.40, s: "brillo", v: 0.60 },        // el punto aterriza en «Renna.» mientras entran las letras
+  { t: B(28), s: "pop", v: 0.70 },                  // píldora «Ya en el App Store»
 ];
 window.listo = true;
 }

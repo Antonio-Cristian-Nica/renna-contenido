@@ -95,3 +95,24 @@
 - swoosh_entra de las tarjetas en B20+0,1.
 
 **Para el encargado:** el guion sigue diciendo 15:17 en la tabla de coherencia. En pantalla ya no sale; la secuencia real es 10:02 · 12:58 · 13:05 · 16:28 · 16:30 · 17:52 · 20:31.
+
+## 2026-12-11 · Música y acabado
+
+**Música:** `apple_music_concept.mp3` desde 0, confirmada. No repite la de las 14:00 (`gta_how_long_1`) ni la de la pieza anterior (12-11 20:00, `navidad_3`). La pista dura 16,78 s; su último golpe es B31 (16,30 s) y después la energía cae (RMS 0,37 → 0,03 entre 16,3 y 16,4 s), así que `DUR = 16.60` cierra en final de frase. Ojo: `render.js` hace fundido de salida de 1 s desde 15,6 s, así que B31 suena ya bajito (es lo normal en todas las piezas).
+
+**Efectos (`window.SFX`, rehecho evento a evento contra el `TL` real, no contra el guion):**
+- Cada efecto se adelanta lo que tarda su .wav en llegar al pico (whoosh +0,24 s, whoosh_corto +0,14, whoosh_grave +0,44, swoosh_entra +0,35, riser +1,48, check +0,10…), para que el pico caiga en el fotograma del movimiento. Tabla definitiva en `guion.md` (sección «Lista de efectos de sonido»).
+- Cambios: gancho y transiciones adelantados (B0-0,10, B1-0,30, B16-0,08, B20-0,14); check de B7 en B7+0,08 (con el back.out del icono); riser recolocado para que acabe justo en el latigazo de B20 (antes acababa en B21); el swoosh de la pastilla de B18 adelantado; brillo en B26+0,40, cuando el punto aterriza en «Renna.».
+- Quitados: el pop de B13+0,25 (con el swoosh_sale sobraba y saturaba ese segundo) y el swoosh_sale de B26 (su pico coincidía con el whoosh de salida). Sin el whoosh de B11 (ya no hay salto).
+- Volúmenes: tick 0,8 (a 0,4 no se oía), saltos de reloj 0,55-0,6, clic 0,9, impacto de «Sábado,» 0,65 y pop de la píldora 0,7 (se perdían bajo la música).
+- Densidad: 1-2 golpes por segundo. El único segundo con más es B6-B8 (whoosh_corto, clic + check y whoosh_grave), pero clic + check se oye como un solo toque.
+
+**Mp4 de prueba** (`node anim/render.js … --musica anim/musica/apple_music_concept.mp3 --inicio 0 --fps 30`, como `publicar`, que pasa `inicio_musica` con `--inicio`): 16,6 s, -14,0 LUFS, pico -1,9 dBFS, ninguna muestra saturada. Picos de los efectos medidos en el audio en 0,18 · 0,70 · 1,29 · 1,72 · 2,34 · 2,76 · 3,41 · 3,79/3,98 · 4,52 · 5,50 · 5,98 · 7,05 · 7,59 · 8,04 · 8,65 · 9,03 · 9,69 · 10,65 · 10,86 · 11,63 · 12,23 · 12,68 · 13,80 · 14,26 · 14,73 s: todos en su movimiento. La música queda por encima (RMS de la música con el ducking ≈ -10 dB frente a ≈ -21 dB de los efectos). Los efectos solo la igualan en los golpes clave (impacto, whoosh de transición, notificación, checks).
+
+**Acabado:**
+- **Notificación:** la caja `.tx` llegaba a x≈950 con el golpe de B12 y el pliegue de B13. Con `margin-right: 24px` se queda en x ≤ 940 todo el rato (medido cada 0,05 s); las líneas no cambian de corte. El cristal de fondo sí pasa de 940, pero no lleva texto.
+- **Zona segura (medido cada 0,05 s, solo texto visible):** todo dentro, salvo la fecha «Sáb 12 dic» en el golpe de cámara de B16 (8,55-8,8 s), que sube hasta y≈233 (la letra), y «Sábado,» cuando sale con desenfoque en 13,8 s. Las dos cosas duran un instante y no son texto clave, así que las dejo.
+- **Ortografía y tildes:** bien («Sáb», «Sábado», «días», «estés», «Café»). **Datos:** todos inventados (Biblioteca, Calle de las Flores, Café Aurora); sin calles, negocios ni personas reales.
+- **Contraste en oscuro:** grises de tarjeta #8A8F98 sobre cristal oscuro ≈ 5,3:1; #BBD3CD sobre el verde #0F5B4D ≈ 5,1:1 (y «Quedan», #AFC6C0, ≈ 4,4:1); #9A9A9A sobre negro ≈ 7:1; cuerpo de la notificación ≈ 9,8:1. Letra más pequeña en el lienzo: cuerpo de la notificación ≈ 26 px y pie del widget ≈ 29 px, que se leen bien.
+- **Cierre:** «Renna.» con punto teal (el check vuela hasta él), «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone». Textos exactos de modelo-pro.
+- **guion.md:** tabla de coherencia sin el 15:17 (con nota de montaje), filas B10-B12 al día y lista de efectos definitiva. La descripción está bien: humana, sin hashtags y sin la fórmula «Mándaselo a…».

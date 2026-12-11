@@ -25,7 +25,7 @@
 
   /* 1 · gancho */
   #cita { position:absolute; left:60px; width:880px; top:800px; text-align:center; font:600 160px/0.98 "Inter Display"; letter-spacing:-6px; white-space:nowrap; transform-origin:50% 50%; }
-  #tu { position:absolute; left:60px; width:880px; top:1200px; text-align:center; font:500 48px Inter; letter-spacing:-.5px; color:#9AA0AE; opacity:0; }
+  #tu { position:absolute; left:60px; width:880px; top:1200px; text-align:center; font:500 48px Inter; letter-spacing:-.5px; color:#7A8090; opacity:0; }
 
   /* 2 · palabras gigantes con su pastilla */
   .grupo { position:absolute; left:60px; width:880px; text-align:center; transform-origin:50% 0%; }
@@ -120,7 +120,7 @@
 
   <!-- escenas 1-3: tipografía -->
   <div class="camT" id="camT">
-    <div id="cita"><span class="gris">«</span>Tengo toda<br>la tarde.<span class="gris">»</span></div>
+    <div id="cita"><span class="gris">«</span>Tengo toda<br>la tarde<span class="gris">»</span></div>
     <div id="tu">— tú, cada sábado</div>
 
     <div class="fila" id="f1" style="top:330px"><span class="fw">Comida familiar</span><span class="fp">14:00 – 16:20</span></div>
@@ -354,27 +354,33 @@ TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.4
   .to({}, { duration: 0.1 }, 16.6);
 window.DUR = 16.65;
 
-// efectos de sonido (tabla del guion), cosidos a los mismos beats
+// efectos de sonido · sonido y acabado (sobre la tabla del guion, medidos contra la TL y la forma de onda de cada .wav):
+// - whoosh_corto tiene su pico a +0,17 s: los de las palabras se adelantan 0,13 s para que el pico caiga en el latigazo
+//   (salida de la palabra en tn − 0,02 / entrada en tn), no 0,17 s tarde
+// - riser (1,5 s, pico al final): termina en B12, el relevo «tiempo?» → móvil (antes empezaba en B11 y subía hasta 6,9 s)
+// - swoosh_entra crece hasta +0,37 s: se adelanta 0,1 s para que el pico coincida con el aterrizaje del texto
+// - B0: la música entra con fundido de 0,3 s (render.js), así que el golpe de la pista llega apagado; el impacto sube a 0,5
+// - B21: pop al aterrizar la pastilla teal y campanita cuando se dibuja el check (B21 + 0,15)
 window.SFX = [
-  { t: B(0), s: "whoosh_corto", v: 0.5 }, { t: B(0), s: "impacto", v: 0.35 },
+  { t: B(0), s: "whoosh_corto", v: 0.5 }, { t: B(0), s: "impacto", v: 0.5 },
   { t: B(1), s: "pop", v: 0.3 },
-  { t: B(2) - 0.02, s: "whoosh_corto", v: 0.5 }, { t: B(3), s: "pop", v: 0.45 },
-  { t: B(4), s: "whoosh_corto", v: 0.5 }, { t: B(5), s: "pop", v: 0.45 },
-  { t: B(6), s: "whoosh_corto", v: 0.5 }, { t: B(7), s: "pop", v: 0.45 },
-  { t: B(8), s: "whoosh_corto", v: 0.5 }, { t: B(9), s: "tick", v: 0.4 },
+  { t: B(2) - 0.12, s: "whoosh_corto", v: 0.5 }, { t: B(3), s: "pop", v: 0.45 },
+  { t: B(4) - 0.13, s: "whoosh_corto", v: 0.42 }, { t: B(5), s: "pop", v: 0.45 },
+  { t: B(6) - 0.13, s: "whoosh_corto", v: 0.42 }, { t: B(7), s: "pop", v: 0.45 },
+  { t: B(8) - 0.13, s: "whoosh_corto", v: 0.42 }, { t: B(9), s: "tick", v: 0.4 },
   { t: B(10), s: "impacto", v: 0.6 },
-  { t: B(11), s: "riser", v: 0.3 },
+  { t: B(12) - 1.5, s: "riser", v: 0.3 },
   { t: B(12) - 0.12, s: "whoosh", v: 0.85 },
   { t: B(13), s: "tecla", v: 0.35 },
-  { t: B(14), s: "swoosh_entra", v: 0.3 },
+  { t: B(14) - 0.1, s: "swoosh_entra", v: 0.3 },
   { t: B(15), s: "tick", v: 0.4 },
   { t: B(16), s: "pop_agudo", v: 0.6 }, { t: B(16) + 0.05, s: "swoosh_sale", v: 0.25 },
-  { t: B(17), s: "swoosh_entra", v: 0.25 },
-  { t: B(19), s: "pop", v: 0.65 }, { t: B(19), s: "whoosh_corto", v: 0.35 },
+  { t: B(17) - 0.1, s: "swoosh_entra", v: 0.25 },
+  { t: B(19), s: "pop", v: 0.65 }, { t: B(19) - 0.06, s: "whoosh_corto", v: 0.3 },
   { t: B(20), s: "pop", v: 0.65 },
-  { t: B(21), s: "check", v: 0.55 },
+  { t: B(21), s: "pop", v: 0.5 }, { t: B(21) + 0.12, s: "check", v: 0.55 },
   { t: B(24) - 0.12, s: "whoosh_grave", v: 0.6 }, { t: B(24), s: "impacto", v: 0.75 },
-  { t: B(25), s: "swoosh_entra", v: 0.3 },
+  { t: B(25) - 0.1, s: "swoosh_entra", v: 0.3 },
   { t: B(26), s: "pop_agudo", v: 0.5 },
   { t: B(28) - 0.2, s: "whoosh", v: 0.8 },
   { t: B(28.5), s: "brillo", v: 0.6 },
