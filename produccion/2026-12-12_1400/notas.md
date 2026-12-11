@@ -109,3 +109,22 @@
 - Cierre: los mismos textos y estilos que `modelo-pro` («Renna.» con punto teal #24B6A9, «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone»).
 - Descripción: humana, sin hashtags ni fórmulas de anuncio. Se queda igual.
 - Película revisada (5 hojas): sin solapes ni nada antes de tiempo.
+
+## 2026-12-11 · Encargado
+
+**Mirada de espectador (película completa, antes de leer guion y notas):**
+- **Primer segundo:** «Tengo toda la tarde» entre comillas ya está en pantalla en t=0 y se lee entero en 0,25 s. Es una frase que todos decimos: para el scroll.
+- **Sin sonido se entiende:** la lista va cayendo al beat (comida, tema 4, regalos, cena) → «¿Te da tiempo?» → el móvil saca el número real (6 h 30 → 4 h 10) y tacha «Toda la tarde» → las pastillas lo reparten → «Te da. Y aún quedan 40 min de sofá.» Hay tensión y alivio, y un solo mensaje.
+- **Ritmo:** no hay huecos muertos. El relevo «tiempo?» → «Tiempo libre» es una transición con intención, al nivel de la del punto en `modelo-pro`. El cierre de marca es el bueno.
+- **Nivel:** a la altura de `modelo-pro` (tipografía cinética con blur, interfaz real como protagonista, profundidad de campo, una sola tinta de acento).
+
+**Lo que fallaba y he arreglado en `escena.html`:**
+1. **Fila asomando bajo las pestañas (B17-B19, ≈8,3-9,3 s):** «Deja Renna a tu medida / 2 de 5 pasos» quedaba empujada debajo de la barra de pestañas y se leía entre los iconos (a resolución completa parecía un solape). Ahora esa fila (`#fila3`) se desvanece con blur al ser empujada en B17, y la barra lleva `z-index` y `backdrop-filter`. La pantalla queda limpia como en la app.
+2. **Mancha gris detrás del remate:** con opacidad 0,07, el móvil desenfocado seguía viéndose como un rectángulo lavanda detrás de «Y aún quedan / 40 min de sofá.». Ahora `#mundo` cae a opacidad 0 con el mismo movimiento (la profundidad se nota durante la caída). El remate queda limpio.
+3. **El remate se leía muy poco:** «40 min de sofá.», que es la frase clave, solo estaba completo unos 0,75 s. La salida del remate y el vuelo del punto pasan de B28 a B29, y la deriva de cámara y los SFX (whoosh y brillo) se mueven con ellos. Ahora se lee ≈1,25 s. Lema, pastilla y «3 días gratis» siguen en B30, B31 y B32, que son golpes fuertes de la pista. La duración no cambia (16,65 s).
+
+**Sonido:** he revisado `window.SFX` contra la TL: cada latigazo, pop, check, impacto y el brillo caen en su animación, y nunca suenan más de 1-2 efectos por segundo. Mp4 nuevo con música y SFX: `/tmp/claude-0/-home-claude-renna-contenido/eea319b1-1535-5e00-9225-5d3ca0356843/scratchpad/enc_1400_snd.mp4` (pico −1,4 dBFS, sin clipping).
+
+**Fotogramas a resolución completa (mp4 nuevo):** 0,25 s (gancho), 6,1 s (relevo «tiempo»), 8,5 s (pantalla Hoy limpia), 10,5 s (pastillas), 13,3 s (remate limpio) y 15,8 s (cierre). Todo está nítido, dentro de la zona segura y sin solapes.
+
+**Veredicto: publicable.**

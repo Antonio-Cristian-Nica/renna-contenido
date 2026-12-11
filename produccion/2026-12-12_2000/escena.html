@@ -414,7 +414,8 @@ TL.set("#pa1, #pa2", { opacity: 0 }, B(20));
 
 // ════ ESCENA 6 · remate (B20-B26) ════
 // la cámara se aleja: móvil pequeño, inclinado y desenfocado detrás
-TL.to("#movil", { scale: 0.8, y: 310, rotationX: 16, rotationY: -12, filter: "blur(18px)", opacity: 0.32, duration: 0.6, ease: "latigo" }, B(20));
+// encargado: el móvil de atrás más tenue y más desenfocado (antes 0,32 / 18 px: el reloj asomaba como manchas entre las tarjetas)
+TL.to("#movil", { scale: 0.8, y: 310, rotationX: 16, rotationY: -12, filter: "blur(28px)", opacity: 0.16, duration: 0.6, ease: "latigo" }, B(20));
 TL.to("#wall", { opacity: 0.4, duration: 0.6 }, B(20));
 TL.set("#wid", { opacity: 0 }, B(20));
 // el widget «Siguiente» se separa del móvil y se convierte en la tarjeta 3
@@ -454,7 +455,7 @@ const dotX = pr.left + pr.width / 2 - 22, dotY = wr.top + wr.height * 0.80 - 22;
 TL.set("#k2ic", { opacity: 0 }, B(26) - 0.2);
 F("#punto", { opacity: 1, x: rCk.cx - 22, y: rCk.cy - 22, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01 }, B(26) - 0.2);
 TL.to("#r1, #r2, #k1, #k2, #k3, #r3", { y: "-=160", opacity: 0, filter: "blur(16px)", duration: 0.3, ease: "power2.in", stagger: 0.04 }, B(26) - 0.2)
-  .to("#movil", { y: 900, opacity: 0, filter: "blur(24px)", duration: 0.45, ease: "power3.in" }, B(26) - 0.2)
+  .to("#movil", { y: 900, opacity: 0, filter: "blur(32px)", duration: 0.3, ease: "power2.in" }, B(26) - 0.2)
   .to("#punto svg", { opacity: 0, scale: 0.4, duration: 0.18 }, B(26) - 0.15)
   .to("#punto", { scale: 34 / 44, duration: 0.2 }, B(26) - 0.15);
 F("#punto", { x: rCk.cx - 22, y: rCk.cy - 22 }, { x: dotX, y: dotY, duration: 0.55, ease: "latigo" }, B(26));

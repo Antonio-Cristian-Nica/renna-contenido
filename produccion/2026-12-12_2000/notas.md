@@ -116,3 +116,24 @@
 - **Contraste en oscuro:** grises de tarjeta #8A8F98 sobre cristal oscuro ≈ 5,3:1; #BBD3CD sobre el verde #0F5B4D ≈ 5,1:1 (y «Quedan», #AFC6C0, ≈ 4,4:1); #9A9A9A sobre negro ≈ 7:1; cuerpo de la notificación ≈ 9,8:1. Letra más pequeña en el lienzo: cuerpo de la notificación ≈ 26 px y pie del widget ≈ 29 px, que se leen bien.
 - **Cierre:** «Renna.» con punto teal (el check vuela hasta él), «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone». Textos exactos de modelo-pro.
 - **guion.md:** tabla de coherencia sin el 15:17 (con nota de montaje), filas B10-B12 al día y lista de efectos definitiva. La descripción está bien: humana, sin hashtags y sin la fórmula «Mándaselo a…».
+
+## 2026-12-11 · Encargado
+
+**Veredicto: publicable.**
+
+**Visto como espectador que no conoce Renna** (película fotograma a fotograma, antes de leer guion y notas):
+- **Primer segundo:** «Hoy no he / abierto» se lee ya en 0,25 s, blanco sobre negro a 150 px; «Renna.» con el punto teal en 0,75 s. La frase «Y lo he hecho todo.» (con «todo.» en teal) plantea la promesa antes de los 2 s. Para.
+- **Sin sonido se entiende:** después del gancho la cámara no sale de la pantalla de bloqueo. El reloj salta de hora en cada golpe (10:02 → 12:58 → 13:05 → 16:28 → 16:30 → 17:52 → 20:31) y el widget cambia de estado con él: Ahora · Estudio → dedo en «Hecho» → Libre → notificación prioritaria → Ahora · Regalos → Hecho → Siguiente · Cena. Lo hecho sale del móvil en abanico: «Sábado, hecho.» y «Ahora, a cenar.». El mensaje «un sábado entero desde la pantalla de bloqueo, sin abrir la app» llega sin una sola palabra de voz.
+- **Ritmo:** no hay ningún tramo muerto. Entre 2,5 y 11 s cambia algo en cada beat, y el riser de B18-B20 sostiene el único momento más tranquilo (20:31).
+- **Legibilidad:** a resolución completa se lee todo, incluido el cuerpo de la notificación y las cuentas atrás, que además cuadran con el reloj.
+- **Nivel:** en pulido y en ritmo está a la altura de modelo-pro, y su lenguaje (cristal oscuro, brillo de marca, morphs que convierten una cosa en la siguiente) es el de `notificaciones_cristal_oscuro`. El cierre usa los textos exactos y el check vuela hasta el punto de «Renna.».
+- **Sonido:** he revisado `window.SFX` contra la película: cada salto lleva su whoosh, el toque lleva clic y check, la notificación su ding, el remate su impacto y check, la píldora su pop y el logo su brillo. Hay 1-2 efectos por segundo como mucho. El mp4 da -14,0 LUFS con un pico de -1,9 dBFS.
+
+**Lo que he cambiado (`escena.html`, escena 6-7):**
+- Entre las tarjetas del remate y «Ahora, a cenar.» se veían 4 manchas borrosas: era el reloj «20:31» del móvil de atrás. En la salida de 13,75 s además asomaba un «20:31» fantasma. Ahora el móvil de fondo baja al 16 % de opacidad (antes 32 %) con `blur(28px)` (antes 18 px), y en la salida se va antes y más desenfocado (0,3 s, `blur(32px)`). El abanico queda limpio sobre el oscuro, como en la referencia de cristal oscuro. No cambia ningún tiempo ni ningún efecto de sonido.
+
+**Comprobado en el mp4 final de prueba** (`scratchpad/encargado_2000.mp4`, 30 fps, con música): fotogramas en 0,3 · 3,9 · 7,0 · 12,9 · 15,5 s a 1080×1920. Todo nítido, sin cortes ni solapes, y el texto dentro de la zona segura.
+
+**Notas menores que no impiden publicar (para próximas piezas):**
+- La mitad inferior del móvil (y > 1400) está vacía durante 8 s. Cae bajo la interfaz de Instagram y es lo realista en una pantalla de bloqueo, pero en otra pieza se podría aprovechar.
+- El gancho depende de la palabra «Renna». Quien no conozca la app lo entiende por la pantalla de bloqueo que viene después, no por la frase.

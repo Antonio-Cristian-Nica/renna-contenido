@@ -78,6 +78,7 @@
   .fila2 .ft { font:600 26px Inter; color:#E4E6EA; letter-spacing:-.2px; }
   .fila2 .fs { font:500 19px Inter; color:#80858F; margin-top:6px; }
   .fila2 > svg:last-child { margin-left:auto; }
+  #movil .tabs { z-index:5; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }  /* encargado: nada asoma bajo la barra */
   .anillo { width:34px; height:34px; border-radius:50%; flex:none; background:conic-gradient(#8A8F98 0 40%, #2A2A2C 40% 100%); display:grid; place-items:center; }
   .anillo::after { content:""; width:24px; height:24px; border-radius:50%; background:#151515; }
 
@@ -189,7 +190,7 @@ $("#movil .pantalla").insertAdjacentHTML("beforeend", `
     <div class="crd desp" id="desp">${U.icono("cubiertos", "#C9CCD3", 44)}<div><div class="dh">Después · 20:30</div><div class="dt">Cena con amigos</div></div></div>
     <div id="resto">
       <div class="crd fila2">${U.icono("escudo", "#8A8F98", 32)}<div><div class="ft">Redes libres</div><div class="fs">Ningún bloqueo activo ahora</div></div>${U.icono("flecha", "#6E727B", 26)}</div>
-      <div class="crd fila2"><span class="anillo"></span><div><div class="ft">Deja Renna a tu medida</div><div class="fs">2 de 5 pasos</div></div>${U.icono("flecha", "#6E727B", 26)}</div>
+      <div class="crd fila2" id="fila3"><span class="anillo"></span><div><div class="ft">Deja Renna a tu medida</div><div class="fs">2 de 5 pasos</div></div>${U.icono("flecha", "#6E727B", 26)}</div>
     </div>
   </div>
   ${U.tabs("hoy")}
@@ -309,6 +310,8 @@ TL.fromTo("#tit", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, fil
   .fromTo(["#hasta", "#luego"], { opacity: 0, y: 12, filter: BL(6) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3, stagger: 0.07 }, B(16.5))
   .fromTo("#desp", { opacity: 0, y: 60, filter: BL(10) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.35 }, B(17))
   .to("#resto", { y: 0, duration: 0.4, ease: "power3.out" }, B(17))
+  // encargado: la última fila quedaba asomando bajo la barra de pestañas; se va al ser empujada
+  .to("#fila3", { opacity: 0, filter: BL(8), duration: 0.3, ease: "power2.in" }, B(17))
   // deriva de cámara
   .to("#movil", { rotationY: -2, rotationX: 3, scale: 1.36, duration: B(24) - B(17), ease: "sine.inOut" }, B(17))
   .to("#movil", { filter: BL(4.5), duration: 0.4, ease: "power1.in" }, B(19) + 0.06);
@@ -330,23 +333,25 @@ TL.fromTo("#pa3 .ck", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3
 
 // ── 5 · remate (B24-B28) ──
 // montaje: el fondo cae más atrás y más abajo (opacidad 0,07) para que «Te da.» no tenga una mancha gris detrás
-TL.to("#mundo", { scale: 0.72, y: 420, opacity: 0.07, filter: BL(24), duration: 0.4, ease: "power3.in" }, B(24) - 0.12)
+TL.to("#mundo", { scale: 0.72, y: 420, opacity: 0, filter: BL(24), duration: 0.4, ease: "power3.in" }, B(24) - 0.12)
   .fromTo("#r1", { opacity: 0, scale: 1.4, filter: BL(30) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.3 }, B(24))
   .fromTo("#camR", { scale: 1.02 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, B(24))
   .fromTo("#r2", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3 }, B(25))
   .fromTo("#r3", { opacity: 0, scale: 1.2, filter: BL(20) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.3 }, B(26))
-  .to("#camR", { scale: 1.02, duration: B(28) - 0.2 - B(26), ease: "sine.inOut" }, B(26));
+  .to("#camR", { scale: 1.02, duration: B(29) - 0.2 - B(26), ease: "sine.inOut" }, B(26));
 
 // ── 6 · cierre de marca: el punto de «sofá.» se tiñe y vuela a «Renna.» ──
-TL.to(["#r1", "#r2", "#r3"], { y: -220, opacity: 0, filter: BL(16), duration: 0.3, ease: "power2.in", stagger: 0.03 }, B(28) - 0.2)
-  .to("#mundo", { opacity: 0, duration: 0.3 }, B(28) - 0.2)
-  .set("#rp", { opacity: 0 }, B(28) - 0.2)
+// encargado: el remate «40 min de sofá.» solo se leía 0,75 s; la salida pasa de B28 a B29 (+0,5 s de lectura).
+// lema, pastilla y «3 días gratis» siguen en B30/B31/B32, que son golpes fuertes de la pista
+TL.to(["#r1", "#r2", "#r3"], { y: -220, opacity: 0, filter: BL(16), duration: 0.3, ease: "power2.in", stagger: 0.03 }, B(29) - 0.2)
+  .to("#mundo", { opacity: 0, duration: 0.3 }, B(29) - 0.2)
+  .set("#rp", { opacity: 0 }, B(29) - 0.2)
   .fromTo("#punto", { opacity: 1, x: pX, y: pY, scale: pS, backgroundColor: "#0B0B0B" },
-                    { backgroundColor: "#24B6A9", duration: 0.18, ease: "none", immediateRender: false }, B(28) - 0.2)
-  .to("#punto", { x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo" }, B(28))
-  .to("#wm", { opacity: 1, duration: 0.01 }, B(28));
+                    { backgroundColor: "#24B6A9", duration: 0.18, ease: "none", immediateRender: false }, B(29) - 0.2)
+  .to("#punto", { x: dotX, y: dotY, scale: 1, duration: 0.55, ease: "latigo" }, B(29))
+  .to("#wm", { opacity: 1, duration: 0.01 }, B(29));
 const sp = new SplitText("#wm", { type: "chars" });
-TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, B(28))
+TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, B(29))
   .fromTo("#lema", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.5 }, B(30))
   .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(31))
   .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(32))
@@ -382,8 +387,8 @@ window.SFX = [
   { t: B(24) - 0.12, s: "whoosh_grave", v: 0.6 }, { t: B(24), s: "impacto", v: 0.75 },
   { t: B(25) - 0.1, s: "swoosh_entra", v: 0.3 },
   { t: B(26), s: "pop_agudo", v: 0.5 },
-  { t: B(28) - 0.2, s: "whoosh", v: 0.8 },
-  { t: B(28.5), s: "brillo", v: 0.6 },
+  { t: B(29) - 0.2, s: "whoosh", v: 0.8 },
+  { t: B(29.5), s: "brillo", v: 0.6 },
   { t: B(31), s: "pop", v: 0.55 },
 ];
 window.listo = true;
