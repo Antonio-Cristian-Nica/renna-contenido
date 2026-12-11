@@ -18,7 +18,7 @@ import csv, os, re, subprocess, sys, datetime, zoneinfo, shutil, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROD = os.path.join(ROOT, "produccion"); CAL = os.path.join(ROOT, "calendario.csv")
-HORAS = ["14:00", "20:00"]; FIN = datetime.date(2027, 12, 31)
+HORAS = ["20:00"]; FIN = datetime.date(2027, 12, 31)
 CTA = "\n\nRenna · Reordena tu vida. Ya en el App Store — 3 días gratis. Enlace en la bio 🔗\n\n"
 TAGS = "#productividad #organizacion #planificacion #habitos #apps #iphone #renna #motiondesign"
 COLS = ["fecha", "hora", "archivo", "texto del video", "descripcion", "foto", "musica", "pantallas"]

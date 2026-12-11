@@ -4,7 +4,7 @@ Renna es una app de iOS de productividad ("Reordena tu vida.", "el todo en 1 de 
 El objetivo es que gente real **pruebe la app y pague la suscripción** (9,99 €/mes o 99,99 €/año, con 3 días gratis).
 
 ## Lo que hay que conseguir
-- **Dos reels al día, a las 14:00 y a las 20:00 (hora de Madrid), todos los días.**
+- **UN reel al día, a las 20:00 (hora de Madrid), todos los días** (decisión del dueño del 11-12: uno solo, con todo el esfuerzo del equipo). Las piezas en estado `reserva` se pueden usar si un día falla la producción.
 - Se trabaja **un día por delante**: cada mañana el equipo deja listos los dos vídeos de MAÑANA.
   - Si falta algo de HOY, eso va primero.
   - Si no hay forma de terminarlo a tiempo, se deja hueco y se avisa. Nunca se publica algo flojo.
