@@ -99,14 +99,17 @@ function servidor() {
   await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
   if (!code) {
     const ff = ["-y", "-loglevel", "error", "-i", mudo];
-    const efectos = SFX.filter((e) => e.t >= 0 && e.t < DUR && fs.existsSync(path.join(RAIZ, "anim", "sfx", e.s + ".wav")));
+    // "voz" = la voz del episodio, en la carpeta de la escena (voz.mp3 o voz.wav); el resto, en anim/sfx/<s>.wav
+    const vozDe = () => ["voz.mp3", "voz.wav"].map((f) => path.join(path.dirname(escena), f)).find((f) => fs.existsSync(f)) || "no-hay-voz";
+    const ruta = (s) => (s === "voz" ? vozDe() : path.join(RAIZ, "anim", "sfx", s + ".wav"));
+    const efectos = SFX.filter((e) => e.t >= 0 && e.t < DUR && fs.existsSync(ruta(e.s)));
     SFX.filter((e) => !efectos.includes(e)).forEach((e) => console.error("aviso: efecto ignorado", JSON.stringify(e)));
     if (musica || efectos.length) {
       let f = "", n = 1, mus = null;
       if (musica) { ff.push("-ss", inicio, "-i", path.resolve(musica)); // con voz (efecto voz_*), la música va de fondo: mucho más baja. --vol-musica para forzar otro valor. Si la canción es más corta que el vídeo, se repite.
-        const conVoz = SFX.some((e) => e.s.startsWith("voz_")), vm = +opt("vol-musica", conVoz ? 0.22 : 1);
+        const conVoz = SFX.some((e) => e.s === "voz" || e.s.startsWith("voz_")), vm = +opt("vol-musica", conVoz ? 0.22 : 1);
         f += `[1:a]aloop=loop=-1:size=2e9,atrim=0:${DUR},asetpts=N/SR/TB,volume=${vm},afade=t=in:d=0.3,afade=t=out:st=${(DUR - 1).toFixed(2)}:d=1,aformat=sample_rates=48000:channel_layouts=stereo[mus];`; mus = "[mus]"; n = 2; }
-      efectos.forEach((e, i) => { ff.push("-i", path.join(RAIZ, "anim", "sfx", e.s + ".wav")); const ms = Math.round(e.t * 1000);
+      efectos.forEach((e, i) => { ff.push("-i", ruta(e.s)); const ms = Math.round(e.t * 1000);
         f += `[${n + i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms},volume=${e.v.toFixed(2)}[e${i}];`; });
       if (efectos.length) {
         f += efectos.map((_, i) => `[e${i}]`).join("") + `amix=inputs=${efectos.length}:normalize=0:duration=longest,apad=whole_dur=${DUR}[sfx];`;

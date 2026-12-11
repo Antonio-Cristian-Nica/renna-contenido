@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-12 20:00 · Formato 6 · «Hoy no he abierto Renna.» · la pantalla de bloqueo cuenta un sábado.
+     Música: anim/musica/apple_music_concept.mp3 desde 0. Todo en beats REALES: B(n) interpola la tabla BT del guion
+     (la fórmula lineal de modelo-pro se desfasa ~0,28 s en B24 con esta pista).
+     Oscuro #0A0A0A con brillo teal #24B6A9 (acento único) y lavanda apagado. Sin 3D (2,5D con CSS).
+     Fondo de pantalla de bloqueo propio y oscuro (NO el morado del kit). Icono de la notificación: SVG propio de destellos.
+     Datos inventados: Estudio · tema 4 (Biblioteca), Regalos (Calle de las Flores), Cena con amigos (Café Aurora, 21:30). -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/vendor/TextPlugin.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#0A0A0A; color:#F5F5F5; }
+  .teal { color:#24B6A9; }
+  /* fondo del lienzo */
+  #gT { position:absolute; width:1000px; height:1000px; left:-380px; top:-300px; border-radius:50%; background:#24B6A9; filter:blur(150px); opacity:.14; }
+  #gL { position:absolute; width:1000px; height:1000px; left:480px; top:1250px; border-radius:50%; background:#5B4BC4; filter:blur(150px); opacity:.12; }
+  #grano { position:absolute; inset:0; opacity:.04; background-image:radial-gradient(#fff 1px, transparent 1px); background-size:4px 4px; z-index:95; pointer-events:none; }
+  #vig { position:absolute; inset:0; z-index:94; pointer-events:none; background:radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+
+  /* 1 · gancho */
+  .gx { position:absolute; left:60px; width:880px; text-align:center; font:600 150px/1 "Inter Display"; letter-spacing:-5px; color:#F5F5F5; opacity:0; z-index:30; white-space:nowrap; }
+  #h1 { top:650px; line-height:1.02; }
+  #h2 { top:752px; font:700 200px/1 "Inter Display"; letter-spacing:-7px; }
+  #h2 .pt { display:inline-block; color:#24B6A9; }
+  #h3 { top:836px; font-size:96px; letter-spacing:-3px; }
+  #h4 { top:940px; color:#24B6A9; }
+
+  /* móvil y pantalla de bloqueo */
+  #cam { position:absolute; inset:0; perspective:2400px; perspective-origin:50% 45%; z-index:10; transform-origin:540px 1150px; }
+  #movil { left:270px; top:382px; transform-origin:270px 488px; opacity:0; }
+  #movil .iphone, .iphone { box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 80px 160px rgba(0,0,0,.8), 0 0 140px rgba(36,182,169,.10); }
+  #movil .barra-estado { display:none; }
+  #bloq { position:absolute; inset:0; z-index:5; }
+  #bloq .bloqueo { background:#0B0C14; }
+  #wall { position:absolute; inset:0; }
+  #wall .w { position:absolute; border-radius:50%; filter:blur(120px); }
+  #wL { width:620px; height:620px; left:-60px; top:-180px; background:#6A5BD0; opacity:.35; }
+  #wT { width:640px; height:640px; left:-40px; top:760px; background:#1D6F68; opacity:.30; }
+  #wN { position:absolute; inset:0; background:#000; opacity:0; }
+  #bloq .fecha { top:121px; font:600 28px Inter; color:rgba(225,232,255,.86); }
+  /* reloj de cristal (proporción del kit: scale(0.6, 1.45)) */
+  #reloj { position:absolute; left:-200px; right:-200px; top:144px; height:280px; display:flex; justify-content:center; transform:scale(0.6,1.45); transform-origin:50% 0;
+           font:600 280px/1 "Inter Display"; letter-spacing:-4px; font-variant-numeric:tabular-nums; filter:drop-shadow(0 2px 0 rgba(255,255,255,.22)) drop-shadow(0 0 30px rgba(150,170,255,.18)); }
+  #reloj .slot { position:relative; height:280px; }
+  #reloj .slot > span { position:absolute; left:0; right:0; top:0; text-align:center; color:transparent; -webkit-background-clip:text; background-clip:text;
+           background-image:linear-gradient(180deg, rgba(235,240,255,.92) 12%, rgba(170,190,255,.70) 88%); }
+  /* widget en vivo (mismo tamaño de letra que el kit, un poco más grande para que el widget mande) */
+  #wid { position:absolute; left:18px; right:18px; top:538px; height:228px; border-radius:36px; background:#0F5B4D; overflow:hidden; color:#F5F5F5; opacity:0;
+         box-shadow:0 0 0 1px rgba(120,255,220,.20) inset, 0 20px 60px rgba(15,91,77,.35); }
+  #wid .capa { position:absolute; left:0; right:0; top:0; padding:22px 26px; }
+  #wid .top { font:500 18px Inter; color:#CFE3DE; display:flex; gap:10px; align-items:center; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #wid .top i { width:11px; height:11px; border-radius:50%; background:#24B6A9; box-shadow:0 0 10px rgba(36,182,169,.9); flex:none; }
+  #wid .top .q { color:#AFC6C0; display:inline-block; }
+  #wid .top .q b { font-weight:500; display:inline-block; }
+  #wid .tt { font:700 32px Inter; letter-spacing:-.4px; margin:8px 0 4px; white-space:nowrap; display:flex; align-items:center; gap:12px; }
+  #wid .ss { font:400 19px Inter; color:#BBD3CD; white-space:nowrap; }
+  #wid .pie { font:500 17px Inter; color:#C9C9C9; margin-top:10px; white-space:nowrap; }
+  #wid .negro .top { color:#C9C9C9; } #wid .negro .top .q { color:#9A9A9A; } #wid .negro .ss { color:#A9A9A9; }
+  #wid .barra { position:relative; height:6px; border-radius:3px; background:rgba(255,255,255,.16); margin-top:16px; }
+  #wid .barra .ll { position:absolute; left:0; top:0; bottom:0; width:1%; border-radius:3px; background:#F5F5F5; }
+  #wid .barra .cola { position:absolute; right:-8px; top:-6px; width:40px; height:18px; border-radius:9px; background:#F5F5F5; filter:blur(6px); opacity:0; }
+  #wid .bts { display:flex; gap:12px; margin-top:16px; height:50px; }
+  #wid .bts > div { flex:1 1 0; min-width:0; border-radius:26px; display:flex; align-items:center; justify-content:center; gap:10px; font:500 19px Inter; background:rgba(255,255,255,.13); overflow:hidden; white-space:nowrap; }
+  #wid .bts > .hc { background:#F2F2F0; color:#0B0B0B; }
+  #wid .bts .ck { display:inline-grid; place-items:center; width:0; height:22px; border-radius:50%; background:#24B6A9; flex:none; overflow:hidden; }
+  /* notificación prioritaria, cristal oscuro */
+  #noti { position:absolute; left:18px; right:18px; top:705px; height:120px; border-radius:30px; overflow:hidden; opacity:0;
+          background:rgba(40,40,48,.72); backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+          box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, inset 0 1px 0 rgba(255,255,255,.22), 0 20px 50px rgba(0,0,0,.5); color:#F5F5F5; }
+  #noti .cab { display:flex; align-items:center; gap:9px; padding:12px 20px 9px; font:600 17px Inter; border-bottom:1px solid rgba(255,255,255,.10); white-space:nowrap; }
+  #noti .cuerpo { display:flex; gap:14px; padding:10px 20px 0; align-items:flex-start; }
+  #noti .app { flex:none; width:42px; height:42px; border-radius:11px; background:#0B0B0B; box-shadow:0 0 0 1px rgba(255,255,255,.14) inset; position:relative; margin-top:2px; }
+  #noti .app i { position:absolute; left:50%; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:#24B6A9; box-shadow:0 0 8px rgba(36,182,169,.9); }
+  /* acabado: la caja del texto se queda dentro de la zona segura (x ≤ 940) también con el golpe de B12 y el pliegue de B13 */
+  #noti .tx { margin-right:24px; min-width:0; }
+  #noti .tx b { display:block; font:600 16px Inter; white-space:nowrap; }
+  #noti .tx span { display:block; font:400 15px/1.28 Inter; color:#D6D6DA; margin-top:2px; }
+  #noti .luz { position:absolute; left:0; top:0; width:160px; height:2px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0)); opacity:0; }
+
+  /* pastillas «✓ hecho»: nacen de la fila «Hecho» y se quedan aparcadas bajo el widget (coordenadas de la pantalla; ×1,7 en el lienzo) */
+  .pas { position:absolute; left:50%; top:0; height:46px; padding:0 20px 0 8px; border-radius:23px; display:flex; align-items:center; gap:10px; white-space:nowrap;
+         background:rgba(20,22,28,.88); border:1px solid rgba(36,182,169,.35); box-shadow:0 0 22px rgba(36,182,169,.18), 0 12px 26px rgba(0,0,0,.5); font:600 20px Inter; letter-spacing:-.2px; color:#F5F5F5; z-index:8; opacity:0; }
+  .cks { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#24B6A9; flex:none; box-shadow:0 0 14px rgba(36,182,169,.6); }
+  /* brillo que recorre el widget en cada cambio de estado (para que el cambio mande sobre la rueda del reloj) */
+  #wid .fl { position:absolute; inset:0; background:linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.18) 50%, rgba(255,255,255,0) 70%); opacity:0; pointer-events:none; }
+
+  /* dedo */
+  #dedo { position:absolute; left:0; top:0; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%; background:rgba(255,255,255,.85); z-index:70; opacity:0;
+          box-shadow:0 0 0 3px rgba(255,255,255,.35), 0 14px 30px rgba(0,0,0,.6); }
+  #anillo { position:absolute; left:0; top:0; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%; border:4px solid #24B6A9; z-index:69; opacity:0;
+            box-shadow:0 0 22px rgba(36,182,169,.7); }
+
+  /* 6 · remate: tarjetas de cristal */
+  .kt { position:absolute; left:130px; width:820px; height:150px; border-radius:36px; display:flex; align-items:center; gap:28px; padding:0 40px; z-index:35; opacity:0;
+        background:rgba(28,28,34,.78); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,.12);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 40px 90px rgba(0,0,0,.6); color:#F5F5F5; overflow:hidden; }
+  .kt .ic { flex:none; width:44px; height:44px; border-radius:50%; background:#24B6A9; display:grid; place-items:center; box-shadow:0 0 22px rgba(36,182,169,.5); }
+  .kt .ic.gris { width:44px; background:none; box-shadow:none; }
+  .kt .ic.gris i { width:16px; height:16px; border-radius:50%; background:#8A8F98; }
+  .kt b { display:block; font:600 40px Inter; letter-spacing:-.5px; white-space:nowrap; }
+  .kt span { display:block; font:400 28px Inter; color:#8A8F98; margin-top:6px; white-space:nowrap; }
+  .kt .tx { min-width:0; }
+  .tr { position:absolute; left:60px; width:880px; text-align:center; font:600 150px/1 "Inter Display"; letter-spacing:-5px; z-index:38; opacity:0; white-space:nowrap; }
+  #r1 { top:300px; } #r2 { top:452px; color:#24B6A9; }
+  #r3 { top:1212px; font-size:84px; letter-spacing:-3px; color:#F5F5F5; }
+
+  /* 7 · cierre */
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; opacity:0; }
+  #marca .wordmark { color:#F5F5F5; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; color:#F5F5F5; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#F5F5F5; color:#0B0B0B; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#9A9A9A; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:44px; height:44px; border-radius:50%; background:#24B6A9; z-index:45; opacity:0; display:grid; place-items:center; box-shadow:0 0 30px rgba(36,182,169,.6); }
+</style></head>
+<body><div id="stage">
+  <div id="gT"></div><div id="gL"></div>
+
+  <div id="cam"></div>
+
+  <div class="gx" id="h1">Hoy no he<br>abierto</div>
+  <div class="gx" id="h2">Renna<span class="pt">.</span></div>
+  <div class="gx" id="h3">Y lo he hecho</div>
+  <div class="gx" id="h4">todo.</div>
+
+  <div class="kt" id="k1"><div class="ic">CHK26</div><div class="tx"><b>Estudio · tema 4</b><span>10:00 – 13:00 · Hecho</span></div></div>
+  <div class="kt" id="k2"><div class="ic" id="k2ic">CHK26</div><div class="tx"><b>Regalos · Calle de las Flores</b><span>16:30 – 18:00 · Hecho</span></div></div>
+  <div class="kt" id="k3"><div class="ic gris"><i></i></div><div class="tx"><b>Cena con amigos</b><span>21:30 · Café Aurora</span></div></div>
+  <div class="tr" id="r1">Sábado,</div>
+  <div class="tr" id="r2">hecho.</div>
+  <div class="tr" id="r3">Ahora, a cenar.</div>
+
+  <div id="anillo"></div><div id="dedo"></div>
+
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+  <div id="punto">CHK26</div>
+  <div id="vig"></div><div id="grano"></div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], U = renna.ui;
+const CHK = (n) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// icono propio de destellos (una estrella grande de 4 puntas + dos pequeñas), en blanco
+const DESTELLOS = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M10 3.5c.7 4 2.4 5.8 6.5 6.5-4.1.7-5.8 2.5-6.5 6.5-.7-4-2.4-5.8-6.5-6.5 4.1-.7 5.8-2.5 6.5-6.5z" fill="#F5F5F5"/>
+  <path d="M18.5 14c.3 1.7 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.3 2.4-1 2.7-2.7z" fill="#F5F5F5" opacity=".85"/>
+  <path d="M18 2.5c.2 1.2.7 1.7 1.9 1.9-1.2.2-1.7.7-1.9 1.9-.2-1.2-.7-1.7-1.9-1.9 1.2-.2 1.7-.7 1.9-1.9z" fill="#F5F5F5" opacity=".7"/></svg>`;
+$("#stage").innerHTML = $("#stage").innerHTML.replace(/CHK(\d+)/g, (_, n) => CHK(+n));
+
+Promise.all([document.fonts.load("600 150px 'Inter Display'"), document.fonts.load("700 200px 'Inter Display'"), document.fonts.load("500 18px Inter"),
+  document.fonts.load("600 28px Inter"), document.fonts.load("700 32px Inter"), document.fonts.load("400 19px Inter")])
+  .then(() => document.fonts.ready).then(construir);
+
+function construir() {
+// beats reales (guion): B0-B24 de musica.json, B25-B31 medidos como ataques en el mp3
+const BT = [0.14,0.67,1.21,1.72,2.23,2.76,3.27,3.81,4.32,4.85,5.36,5.90,6.41,6.94,7.45,7.99,8.50,9.03,9.54,10.08,10.59,11.10,11.63,12.17,12.68,13.17,13.68,14.20,14.73,15.25,15.78,16.30];
+const B = (n) => { const i = Math.floor(n), f = n - i; return +(BT[i] + ((BT[i + 1] ?? BT[i] + 0.5225) - BT[i]) * f).toFixed(3); };
+
+// ── móvil con la pantalla de bloqueo ──
+$("#cam").innerHTML = U.movil("movil");
+$("#movil .pantalla").insertAdjacentHTML("beforeend", `
+  <div id="bloq"><div class="bloqueo">
+    <div id="wall"><div class="w" id="wL"></div><div class="w" id="wT"></div><div id="wN"></div></div>
+    <div class="fecha">Sáb 12 dic</div>
+    <div id="reloj"></div>
+    <div id="wid">
+      <div class="capa" id="cA1">
+        <div class="top l"><i></i>Ahora <span class="q">Quedan <b id="qA1">2:57:52</b></span></div>
+        <div class="tt l">Estudio · tema 4</div>
+        <div class="ss l">Biblioteca · hasta las 13:00</div>
+        <div class="barra l"><div class="ll" id="llA1"><div class="cola"></div></div></div>
+        <div class="bts l" id="btA1"><div class="hc"><span class="ck">${CHK(16)}</span><span>Hecho</span></div><div class="np">No pude</div></div>
+      </div>
+      <div class="capa negro" id="cL">
+        <div class="top l"><i></i>Libre <span class="q">Quedan <b id="qL">3:25:00</b></span></div>
+        <div class="tt l">Libre</div>
+        <div class="ss l">Hasta las 16:30</div>
+        <div class="pie l">Luego · Regalos</div>
+      </div>
+      <div class="capa" id="cA2">
+        <div class="top l"><i></i>Ahora <span class="q">Quedan <b id="qA2">1:29:58</b></span></div>
+        <div class="tt l">Regalos</div>
+        <div class="ss l">Calle de las Flores · hasta las 18:00</div>
+        <div class="barra l"><div class="ll" id="llA2" style="width:0%"><div class="cola"></div></div></div>
+        <div class="bts l" id="btA2"><div class="hc"><span class="ck">${CHK(16)}</span><span>Hecho</span></div><div class="np">No pude</div></div>
+      </div>
+      <div class="capa negro" id="cS">
+        <div class="top l"><i></i>Siguiente</div>
+        <div class="tt l">${U.icono("cubiertos", "#F5F5F5", 30)}Cena con amigos</div>
+        <div class="pie l" style="color:#BDBDBD">A las 21:30 · Café Aurora</div>
+      </div>
+      <div class="fl"></div>
+    </div>
+    <div class="pas" id="pa1"><div class="cks">${CHK(18)}</div>Estudio · tema 4</div>
+    <div class="pas" id="pa2"><div class="cks">${CHK(18)}</div>Regalos</div>
+    <div id="noti"><div class="luz"></div>
+      <div class="cab">${DESTELLOS}Notificaciones prioritarias</div>
+      <div class="cuerpo"><div class="app"><i></i></div>
+        <div class="tx"><b>Regalos · Calle de las Flores</b><span>Hasta las 18:00. Deja lo que estés haciendo y empieza.</span></div></div>
+    </div>
+  </div></div>`);
+
+// reloj: un hueco por cifra; cada cifra que cambia rueda en vertical
+// (montaje: fuera el 15:17 de B11; ese beat es ahora la llegada de la notificación, para que se lea ~1 s)
+const HORAS = ["10:02", "12:58", "13:05", "16:28", "16:30", "17:52", "20:31"];
+const reloj = $("#reloj");
+const medir = (t) => { const s = document.createElement("span"); s.textContent = t; s.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; reloj.appendChild(s); const w = s.getBoundingClientRect().width / 0.6; s.remove(); return w; };
+const wDig = Math.max(...[..."0123456789"].map(medir)) - 10, wCol = medir(":") - 4;
+const slots = [0, 1, 2, 3, 4].map((p) => {
+  const sl = document.createElement("div"); sl.className = "slot"; sl.style.width = (p === 2 ? wCol : wDig) + "px"; reloj.appendChild(sl);
+  if (p === 2) { sl.innerHTML = "<span>:</span>"; return null; }
+  const runs = []; HORAS.forEach((h, k) => { if (k === 0 || h[p] !== HORAS[k - 1][p]) runs.push({ k, d: h[p] }); });
+  runs.forEach((r) => { const s = document.createElement("span"); s.textContent = r.d; sl.appendChild(s); r.el = s; });
+  return runs;
+});
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+const F = (sel, from, to, at) => TL.fromTo(sel, from, Object.assign({ immediateRender: false }, to), at);
+
+// estado inicial
+slots.forEach((runs) => runs && runs.forEach((r, i) => gsap.set(r.el, { opacity: i ? 0 : 1 })));
+gsap.set("#cL, #cA2, #cS", { opacity: 0 });
+const K = 1.7;   // escala del móvil (la pantalla ocupa x≈101-978)
+gsap.set("#movil", { scale: K * 0.92, rotationX: 8, rotationY: -6, filter: "blur(40px)", opacity: 0 });
+
+// ── fondo vivo ──
+TL.to("#gT", { x: 150, y: 130, scale: 1.08, duration: 16.6, ease: "sine.inOut" }, 0)
+  .to("#gL", { x: -140, y: -120, duration: 16.6, ease: "sine.inOut" }, 0)
+  .to("#wL", { x: 60, y: 40, duration: 16.6, ease: "sine.inOut" }, 0)
+  .to("#wT", { x: -50, y: -40, duration: 16.6, ease: "sine.inOut" }, 0);
+
+// ── salto de hora (cada cifra que cambia rueda; la cámara da un golpe) ──
+function salto(k, at, golpe = 1.025, blur = 18) {
+  let n = 0;
+  slots.forEach((runs) => {
+    if (!runs) return;
+    const i = runs.findIndex((r) => r.k === k); if (i < 1) return;
+    const o = runs[i - 1].el, nu = runs[i].el, t = at + n * 0.03; n++;
+    F(o, { yPercent: 0, opacity: 1, filter: "blur(0px)" }, { yPercent: -45, opacity: 0, filter: `blur(${blur}px)`, duration: 0.30, ease: "latigo" }, t);
+    F(nu, { yPercent: 45, opacity: 0, filter: `blur(${blur}px)` }, { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.30, ease: "latigo" }, t);
+  });
+  if (golpe > 1) F("#cam", { scale: 1 }, { scale: golpe, duration: 0.175, yoyo: true, repeat: 1, ease: "power2.out" }, at);
+}
+// cambio de estado del widget: el contenido viejo se va, la caja se transforma y el nuevo entra escalonado
+function estado(de, a, at, alto, fondo, borde, lineas = true) {
+  TL.to(de, { opacity: 0, filter: "blur(12px)", duration: 0.15, ease: "power2.in" }, at)
+    .to("#wid", { height: alto, duration: 0.35, ease: "back.out(1.4)" }, at)
+    .to("#wid", { backgroundColor: fondo, boxShadow: borde, duration: 0.3, ease: "power2.out" }, at)
+    .set(a, { opacity: 1 }, at + 0.1);
+  // el cambio de estado manda: la caja da un pequeño rebote propio y un brillo la recorre (sin blur en el back.out)
+  F("#wid", { scale: 0.95 }, { scale: 1, duration: 0.5, ease: "back.out(2.2)" }, at);
+  F("#wid .fl", { xPercent: -100, opacity: 1 }, { xPercent: 100, opacity: 1, duration: 0.55, ease: "power2.inOut" }, at + 0.08);
+  TL.set("#wid .fl", { opacity: 0 }, at + 0.64);
+  if (lineas) F(a + " .l", { y: 16, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.32, stagger: 0.05 }, at + 0.12);
+}
+const SOMBRA_V = "0 0 0 1px rgba(120,255,220,.20) inset, 0 20px 60px rgba(15,91,77,.35)";
+const SOMBRA_N = "0 0 0 1.5px rgba(255,255,255,.20) inset, 0 0 60px rgba(36,182,169,.16), 0 20px 60px rgba(0,0,0,.55)";
+// cuenta atrás que rueda
+function rueda(sel, txt, at, d = 0.14) {
+  TL.to(sel, { y: -10, opacity: 0, filter: "blur(4px)", duration: d / 2, ease: "power2.in" }, at)
+    .set(sel, { text: txt }, at + d / 2);
+  F(sel, { y: 10, opacity: 0, filter: "blur(4px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: d / 2 }, at + d / 2);
+}
+// la barra corre en un latigazo con estela
+function barra(sel, w, at, d = 0.35) {
+  TL.to(sel, { width: w, duration: d, ease: "latigo" }, at);
+  F(sel + " .cola", { opacity: 0 }, { opacity: 0.9, duration: d / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, at);
+}
+// «Hecho»: «No pude» se recoge, «Hecho» ocupa la fila, se tiñe y aparece el check
+function hecho(p, at, d = 0.3) {
+  const bt = `#btA${p}`;
+  TL.to(`${bt} .np`, { flexGrow: 0.0001, opacity: 0, duration: d, ease: "power3.inOut" }, at)
+    .to(bt, { gap: 0, duration: d, ease: "power3.inOut" }, at)
+    .to(`${bt} .hc`, { backgroundColor: "rgba(36,182,169,.22)", color: "#F5F5F5", duration: d * 0.8 }, at)
+    .to(`${bt} .ck`, { width: 22, duration: 0.2 }, at + 0.06);
+  F(`${bt} .ck`, { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, at + 0.06);
+  TL.to(`#llA${p}`, { width: "100%", backgroundColor: "#24B6A9", duration: 0.3, ease: "power2.out" }, at);
+}
+
+// ════ ESCENA 1 · gancho (B0-B4) ════
+F("#h1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24 }, B(0) - 0.04);
+TL.to("#h1", { opacity: 0, scale: 0.85, filter: "blur(16px)", duration: 0.2, ease: "power2.in" }, B(1) - 0.1);
+F("#h2", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28 }, B(1) - 0.06);
+F("#h2 .pt", { opacity: 0, scale: 0, y: -20 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(3)" }, B(1) + 0.08);
+// B2: «Renna.» sube y se encoge; entra «Y lo he hecho»; la pantalla de bloqueo asoma desenfocada
+TL.to("#h2", { y: -215, scale: 0.6, duration: 0.35 }, B(2));
+F("#h3", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35 }, B(2));
+F("#movil", { opacity: 0 }, { opacity: 0.25, duration: 0.6, ease: "power1.out" }, B(2));
+// B3: «todo.» en teal, con temblor y el brillo del fondo sube
+F("#h4", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, B(3));
+F("#h4", { filter: "blur(30px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, B(3));
+F("#h4", { x: 0 }, { x: 8, duration: 0.019, repeat: 7, yoyo: true, ease: "none" }, B(3) + 0.12);
+TL.to("#gT", { opacity: 0.22, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, B(3));
+
+// ════ ESCENA 2 · 10:02 «Ahora · Estudio» → Hecho (B4-B8) ════
+TL.to("#h2, #h3, #h4", { scale: "+=0.15", opacity: 0, filter: "blur(24px)", duration: 0.3, ease: "power2.in" }, B(4) - 0.1);
+F("#movil", { scale: K * 0.92, rotationX: 8, rotationY: -6, filter: "blur(40px)", opacity: 0.25 },
+            { scale: K, rotationX: 3, rotationY: -3, filter: "blur(0px)", opacity: 1, duration: 0.5, ease: "latigo" }, B(4) - 0.1);
+F("#wid", { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, B(4));
+// deriva lenta de cámara en la escena (muy contenida para no sacar nada de la zona segura)
+TL.to("#movil", { scale: K * 1.02, rotationY: 0, duration: B(8) - B(4) - 0.2, ease: "sine.inOut" }, B(4) + 0.4);
+// B5: tic del segundero y el punto late
+rueda("#qA1", "2:57:51", B(5));
+F("#cA1 .top i", { scale: 1 }, { scale: 1.4, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(5));
+// B6: 10:02 → 12:58; la barra corre del 1 % al 96 %
+salto(1, B(6));
+rueda("#qA1", "1:52", B(6) + 0.08);
+barra("#llA1", "96%", B(6));
+// B7: toque en «Hecho»
+hecho(1, B(7));
+TL.to("#btA1 .hc", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, B(7) - 0.06);
+
+// ════ ESCENA 3 · «Libre» (B8-B12) ════
+salto(2, B(8), 1.015);
+estado("#cA1", "#cL", B(8), 161, "#050508", SOMBRA_N);
+// la mañana termina: la mancha lavanda vuelve al tono base
+TL.to("#wL", { backgroundColor: "#4C3FA8", duration: 1.2, ease: "sine.inOut" }, B(8));
+TL.to("#movil", { rotationY: 3, duration: B(12) - B(8), ease: "sine.inOut" }, B(8));
+F("#cL .top i", { scale: 1 }, { scale: 1.4, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(9));
+// B10: 13:05 → 16:28 de un salto; la cuenta atrás cae a «2:00» y avisa en teal (el widget cambia con el reloj)
+salto(3, B(10), 1.015);
+rueda("#qL", "2:00", B(10) + 0.06);
+F("#qL", { color: "#24B6A9" }, { color: "#24B6A9", duration: 0.3 }, B(10) + 0.13);
+TL.to("#qL", { color: "#9A9A9A", duration: 0.3 }, B(10) + 0.5);
+F("#wid", { scale: 1 }, { scale: 1.025, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(10) + 0.06);
+
+// ════ ESCENA 4 · notificación (B11) → «Ahora · Regalos» (B13) → Hecho (B15) ════
+// llega en B11 y se pliega en B13+0,1: ~1 s entera y leíble (antes 0,5 s)
+F("#noti", { opacity: 0, y: 47, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.4)" }, B(11) - 0.05);
+F("#noti", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: 0.26, ease: "power2.out" }, B(11) - 0.05);
+TL.to("#movil", { rotationX: 5, duration: 0.6 }, B(11));
+// B12 (golpe): la notificación se adelanta un poco hacia la cámara y un brillo recorre el cristal
+TL.to("#noti", { scale: 1.03, transformOrigin: "50% 85%", boxShadow: "0 0 0 1px rgba(255,255,255,.18) inset, inset 0 1px 0 rgba(255,255,255,.3), 0 30px 70px rgba(0,0,0,.65)", duration: 0.4, ease: "back.out(2)" }, B(12));
+F("#noti .luz", { x: -160, opacity: 1 }, { x: 520, opacity: 1, duration: 0.5, ease: "power1.inOut" }, B(12));
+TL.set("#noti .luz", { opacity: 0 }, B(12) + 0.51);
+// B13: 16:28 → 16:30; la notificación se pliega dentro del widget, que pasa a verde y crece
+salto(4, B(13));
+TL.to("#noti", { y: -110, scale: 0.86, opacity: 0, filter: "blur(12px)", duration: 0.32, ease: "latigo" }, B(13) + 0.1);
+estado("#cL", "#cA2", B(13) + 0.08, 228, "#0F5B4D", SOMBRA_V);
+TL.to("#movil", { rotationY: -2, rotationX: 3, scale: K * 1.03, duration: B(16) - B(13), ease: "sine.inOut" }, B(13));
+// B14: 16:30 → 17:52; la barra corre
+salto(5, B(14));
+rueda("#qA2", "7:41", B(14) + 0.08);
+barra("#llA2", "92%", B(14));
+// B15: segundo «Hecho», sin dedo: el botón se ilumina solo
+TL.to("#btA2 .hc", { scale: 1.06, boxShadow: "0 0 30px rgba(255,255,255,.55)", duration: 0.1, yoyo: true, repeat: 1 }, B(15) - 0.04);
+hecho(2, B(15), 0.25);
+
+// ════ ESCENA 5 · 20:31 «Siguiente · Cena con amigos» (B16-B20) ════
+salto(6, B(16), 1.035, 24);
+estado("#cA2", "#cS", B(16), 150, "#050508", SOMBRA_N, false);
+gsap.set("#cS .l", { opacity: 0 });
+// cabecera + título entran con el morph (el widget nunca se queda medio vacío); el pie, en B17
+F("#cS .top, #cS .tt", { y: 16, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.32, stagger: 0.07 }, B(16) + 0.14);
+F("#cS .pie", { y: 16, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.32 }, B(17));
+// la noche: el fondo de pantalla baja de luz y la mancha teal sube un poco
+TL.to("#wN", { opacity: 0.25, duration: 0.6 }, B(16))
+  .to("#wT", { opacity: 0.42, duration: 0.6 }, B(16))
+  .to("#movil", { rotationY: 0, rotationX: 2, duration: 0.6 }, B(16))
+  .to("#movil", { scale: K * 1.045, duration: B(20) - B(18), ease: "sine.inOut" }, B(18));
+F("#cS .top i", { scale: 1 }, { scale: 1.5, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(19));
+
+// ── medidas (posiciones reales en el lienzo, tras las transformaciones) ──
+const rectEn = (sel, t) => { TL.seek(t, false); const r = $(sel).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; };
+const rHecho1 = rectEn("#btA1 .hc", B(6) + 0.4);
+const rWid = rectEn("#wid", B(20) - 0.01);
+TL.seek(0, false);
+
+// el dedo (solo en el primer «Hecho»)
+const dx = rHecho1.x + rHecho1.w * 0.84, dy = rHecho1.cy + 14;
+F("#dedo", { opacity: 0, x: dx + 260, y: dy + 380, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, x: dx, y: dy, scale: 1, filter: "blur(0px)", duration: 0.35 }, B(6));
+TL.to("#dedo", { scale: 0.85, duration: 0.08, ease: "power2.in" }, B(7) - 0.08)
+  .to("#dedo", { scale: 1, duration: 0.25, ease: "back.out(3)" }, B(7));
+F("#anillo", { opacity: 0.95, x: dx, y: dy, scale: 0.6 }, { opacity: 0, x: dx, y: dy, scale: 2.8, duration: 0.5, ease: "power2.out" }, B(7));
+TL.to("#dedo", { opacity: 0, x: dx + 160, y: dy + 260, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, B(7) + 0.2);
+
+// las pastillas «✓ …»: la fila «Hecho» se convierte en pastilla y se queda aparcada BAJO el widget (se ve que se guarda);
+// la 1 baja y se guarda en B10, vuelve en B18 y las dos crecen hasta ser las tarjetas 1 y 2 en B20.
+// (coordenadas de la pantalla de bloqueo: top del widget = 538; la cámara las lleva con el móvil)
+const filaY = 538 + $("#btA1").offsetTop + 25;           // centro de la fila «Hecho» del widget verde
+const PH = 46, dockL = 538 + 161 + 14, dockS1 = 538 + 150 + 14, dockS2 = dockS1 + PH + 10;
+gsap.set("#pa1, #pa2", { xPercent: -50, top: filaY - PH / 2 });
+// pastilla 1 · nace en B8 de la fila «Hecho» y se aparca bajo el widget «Libre»
+// el «✓ Hecho» de la fila se apaga justo cuando la pastilla sale de ella (nunca dos checks a la vez)
+TL.to("#btA1 .hc > span", { opacity: 0, duration: 0.08, ease: "none" }, B(8) - 0.05);
+F("#pa1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 0.94, duration: 0.08, ease: "none" }, B(8) - 0.05);
+F("#pa1", { scale: 0.94 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)" }, B(8) + 0.08);
+TL.to("#pa1", { top: dockL, duration: 0.4 }, B(8) + 0.08);
+F("#pa1 .cks", { scale: 1 }, { scale: 1.3, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(9));
+// B10 (el día salta a las 16:28): se guarda hacia abajo con desenfoque, antes de que llegue la notificación
+TL.to("#pa1", { y: 70, scale: 0.9, opacity: 0, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, B(10) + 0.08);
+// pastilla 2 · nace en B15 de la fila «Hecho»; en B16 el widget encoge y ella se queda debajo (lejos del reloj)
+// «✓ Hecho» se lee ~0,3 s y entonces la fila suelta la pastilla
+TL.to("#btA2 .hc > span", { opacity: 0, duration: 0.08, ease: "none" }, B(15) + 0.3);
+F("#pa2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 0.94, duration: 0.08, ease: "none" }, B(15) + 0.3);
+F("#pa2", { scale: 0.94 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)" }, B(15) + 0.36);
+TL.to("#pa2", { top: dockS1, duration: 0.4 }, B(16) + 0.02);
+// B18: la pastilla 1 vuelve desde abajo y se apila: lo hecho del día, debajo de lo siguiente
+F("#pa1", { y: 70, scale: 0.9, opacity: 0, filter: "blur(12px)", top: dockS2 }, { y: 0, scale: 1, opacity: 1, filter: "blur(0px)", top: dockS2, duration: 0.42 }, B(18));
+F("#pa1 .cks, #pa2 .cks", { scale: 1 }, { scale: 1.3, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(19));
+const rPa = [rectEn("#pa1", B(20) - 0.01), rectEn("#pa2", B(20) - 0.01)];
+TL.seek(0, false);
+TL.set("#pa1, #pa2", { opacity: 0 }, B(20));
+
+// ════ ESCENA 6 · remate (B20-B26) ════
+// la cámara se aleja: móvil pequeño, inclinado y desenfocado detrás
+// encargado: el móvil de atrás más tenue y más desenfocado (antes 0,32 / 18 px: el reloj asomaba como manchas entre las tarjetas)
+TL.to("#movil", { scale: 0.8, y: 310, rotationX: 16, rotationY: -12, filter: "blur(28px)", opacity: 0.16, duration: 0.6, ease: "latigo" }, B(20));
+TL.to("#wall", { opacity: 0.4, duration: 0.6 }, B(20));
+TL.set("#wid", { opacity: 0 }, B(20));
+// el widget «Siguiente» se separa del móvil y se convierte en la tarjeta 3
+const KP = [[740, -4], [900, 3], [1060, -2]];
+gsap.set("#k3", { top: KP[2][0] - 75 });
+F("#k3", { opacity: 1, left: rWid.x, top: rWid.y, width: rWid.w, height: rWid.h, borderRadius: 61, backgroundColor: "rgba(5,5,8,1)", rotation: 0 },
+         { opacity: 1, left: 130, top: KP[2][0] - 75, width: 820, height: 150, borderRadius: 36, backgroundColor: "rgba(28,28,34,0.78)", rotation: KP[2][1], duration: 0.6, ease: "latigo" }, B(20));
+F("#k3 > *", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, B(20) + 0.3);
+// las pastillas aparcadas crecen desde donde están hasta ser las tarjetas 1 y 2 (la 2, la de arriba, sale primero)
+["#k1", "#k2"].forEach((k, i) => {
+  gsap.set(k, { top: KP[i][0] - 75 });
+  const r = rPa[i], t = B(20) + 0.1 * (1 - i);
+  F(k, { opacity: 1, x: r.cx - 540, y: r.cy - KP[i][0], scale: r.w / 820, rotation: 0 },
+       { opacity: 1, x: 0, y: 0, scale: 1, rotation: KP[i][1], duration: 0.55, ease: "back.out(1.3)" }, t);
+  // desenfoque de movimiento aparte (nunca dentro del back.out)
+  F(k, { filter: "blur(0px)" }, { filter: "blur(14px)", duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, t);
+});
+// B21: se asientan; los checks laten a la vez
+F(".kt", { scale: 1 }, { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(21));
+F("#k1 .ic, #k2 .ic", { scale: 1 }, { scale: 1.25, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(21));
+// B22-B24: el remate
+F("#r1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(22));
+F("#r2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)" }, B(23));
+F("#r2", { filter: "blur(30px)" }, { filter: "blur(0px)", duration: 0.32, ease: "power2.out" }, B(23));
+F("#k1 .ic, #k2 .ic", { boxShadow: "0 0 22px rgba(36,182,169,.5)", backgroundColor: "#24B6A9" },
+     { boxShadow: "0 0 40px rgba(255,255,255,.9)", backgroundColor: "#7FE3D9", duration: 0.1, yoyo: true, repeat: 1 }, B(23));
+F("#r3", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4 }, B(24));
+TL.to("#k3", { y: -14, borderColor: "rgba(255,255,255,.24)", duration: 0.4 }, B(24));
+// respiran
+KP.forEach(([cy, rot], i) => TL.to("#k" + (i + 1), { y: (i === 2 ? -14 : 0) - 20, rotation: rot * 0.5, duration: B(26) - 0.2 - (B(24) + 0.4), ease: "sine.inOut" }, B(24) + 0.4));
+TL.to("#movil", { y: 280, rotationY: -8, duration: B(26) - B(20.6), ease: "sine.inOut" }, B(20) + 0.6);
+
+// ════ ESCENA 7 · cierre (B26-B31) ════
+const rCk = rectEn("#k2ic", B(26) - 0.21); TL.seek(0, false);
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 22, dotY = wr.top + wr.height * 0.80 - 22;
+TL.set("#k2ic", { opacity: 0 }, B(26) - 0.2);
+F("#punto", { opacity: 1, x: rCk.cx - 22, y: rCk.cy - 22, scale: 1 }, { opacity: 1, scale: 1, duration: 0.01 }, B(26) - 0.2);
+TL.to("#r1, #r2, #k1, #k2, #k3, #r3", { y: "-=160", opacity: 0, filter: "blur(16px)", duration: 0.3, ease: "power2.in", stagger: 0.04 }, B(26) - 0.2)
+  .to("#movil", { y: 900, opacity: 0, filter: "blur(32px)", duration: 0.3, ease: "power2.in" }, B(26) - 0.2)
+  .to("#punto svg", { opacity: 0, scale: 0.4, duration: 0.18 }, B(26) - 0.15)
+  .to("#punto", { scale: 34 / 44, duration: 0.2 }, B(26) - 0.15);
+F("#punto", { x: rCk.cx - 22, y: rCk.cy - 22 }, { x: dotX, y: dotY, duration: 0.55, ease: "latigo" }, B(26));
+F("#punto", { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.27, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(26));
+F("#punto", { scale: 34 / 44 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(26) + 0.55);
+TL.set("#marca", { opacity: 1 }, B(26));
+const sp = new SplitText("#wm", { type: "chars" });
+gsap.set(sp.chars.slice(0, 5), { opacity: 0 });
+F(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.06 }, B(26.5));
+F("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5 }, B(27));
+F("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, B(28));
+F("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B(29));
+F("#punto", { scale: 34 / 44 }, { scale: 1.2 * 34 / 44, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(31));
+TL.to({}, { duration: 0.01 }, 16.59);
+window.DUR = 16.60;
+
+// efectos de sonido (sonido y acabado). Cada efecto se adelanta según dónde tiene su pico el .wav, para que el pico caiga
+// en el instante más rápido del movimiento: whoosh ≈ +0,24 s · whoosh_corto ≈ +0,14 · whoosh_grave ≈ +0,44 · swoosh_entra ≈ +0,35 (sube y acaba
+// en el pico) · riser ≈ +1,48 (acaba en el pico) · check ≈ +0,10 · notificacion ≈ +0,14 · brillo ≈ +0,19. Clic, pop, tick e impacto, al instante.
+// Nunca más de 2 golpes por segundo (los pares clic+check y grave+swoosh se oyen como uno). B9, B12, B19, B21, B25, B27 y B29-B31: aire.
+window.SFX = [
+  // 1 · gancho
+  { t: B(0) - 0.10, s: "whoosh_corto", v: 0.45 },   // «Hoy no he / abierto» entra (pico ≈ 0,18)
+  { t: B(1) - 0.30, s: "swoosh_entra", v: 0.40 },   // «Renna.» entra (pico ≈ B1+0,05, cuando aterriza)
+  { t: B(2) - 0.06, s: "whoosh_corto", v: 0.40 },   // «Renna.» sube y entra «Y lo he hecho»
+  { t: B(3), s: "impacto", v: 0.70 },               // «todo.» en teal + temblor
+  // 2 · 10:02 → Hecho
+  { t: B(4) - 0.12, s: "whoosh", v: 0.85 },         // las palabras salen y la pantalla de bloqueo se enfoca
+  { t: B(5), s: "tick", v: 0.80 },                  // 2:57:52 → 2:57:51
+  { t: B(6), s: "whoosh_corto", v: 0.60 },          // salto 10:02 → 12:58 + barra en latigazo + entra el dedo
+  { t: B(7) - 0.02, s: "clic", v: 0.90 },           // el dedo se hunde en «Hecho»
+  { t: B(7) + 0.08, s: "check", v: 0.60 },          // aparece el check (pico con el back.out)
+  // 3 · Libre
+  { t: B(8) - 0.15, s: "whoosh_grave", v: 0.55 },   // salto 12:58 → 13:05 + morph verde → negro + sale la pastilla
+  { t: B(10), s: "whoosh_corto", v: 0.55 },         // salto 13:05 → 16:28, «2:00» en teal
+  // 4 · notificación → Regalos → Hecho
+  { t: B(11) - 0.05, s: "notificacion", v: 0.75 },  // llega la notificación prioritaria
+  { t: B(13) + 0.10, s: "swoosh_sale", v: 0.50 },   // salto 16:30: la notificación se pliega en el widget, que pasa a verde
+  { t: B(14), s: "whoosh_corto", v: 0.60 },         // salto 16:30 → 17:52 + barra
+  { t: B(15) - 0.04, s: "check", v: 0.65 },         // segundo «Hecho» (pulso del botón y check en el mismo fotograma)
+  // 5 · 20:31 Siguiente
+  { t: B(16) - 0.08, s: "whoosh", v: 0.80 },        // el salto grande 17:52 → 20:31 + morph a negro + baja la luz
+  { t: B(17), s: "pop", v: 0.40 },                  // entra el pie «A las 21:30 · Café Aurora»
+  { t: B(20) - 1.45, s: "riser", v: 0.35 },         // tensión que acaba justo en el latigazo de B20
+  { t: B(18) - 0.20, s: "swoosh_entra", v: 0.32 },  // vuelve la pastilla «✓ Estudio»
+  // 6 · remate
+  { t: B(20) - 0.14, s: "whoosh_grave", v: 0.60 },  // la cámara se aleja (pico en lo más rápido del latigazo)
+  { t: B(20) + 0.10, s: "swoosh_entra", v: 0.35 },  // las pastillas crecen hasta ser tarjetas y se asientan
+  { t: B(22), s: "impacto", v: 0.65 },              // «Sábado,»
+  { t: B(23) - 0.03, s: "check", v: 0.55 },         // «hecho.» + destello de los checks
+  { t: B(24), s: "pop", v: 0.55 },                  // «Ahora, a cenar.»
+  // 7 · cierre
+  { t: B(26) - 0.12, s: "whoosh", v: 0.80 },        // sale todo hacia arriba y el check arranca hacia el punto de «Renna.»
+  { t: B(26) + 0.40, s: "brillo", v: 0.60 },        // el punto aterriza en «Renna.» mientras entran las letras
+  { t: B(28), s: "pop", v: 0.70 },                  // píldora «Ya en el App Store»
+];
+window.listo = true;
+}
+</script>
+</body></html>

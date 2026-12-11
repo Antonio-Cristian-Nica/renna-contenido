@@ -4,7 +4,10 @@ Renna es una app de iOS de productividad ("Reordena tu vida.", "el todo en 1 de 
 El objetivo es que gente real **pruebe la app y pague la suscripción** (9,99 €/mes o 99,99 €/año, con 3 días gratis).
 
 ## Lo que hay que conseguir
-- **UN reel al día, a las 20:00 (hora de Madrid), todos los días** (decisión del dueño del 11-12: uno solo, con todo el esfuerzo del equipo). Las piezas en estado `reserva` se pueden usar si un día falla la producción.
+- **Dos reels al día** (decisión del dueño del 11-12, tarde):
+  - **14:00 → reel animado con música**, como hasta ahora (formatos del catálogo, sin voz).
+  - **20:00 → episodio de la serie «Quedan X días para 2027»** con **Punto** y voz (ver la sección «La serie de las 20:00»). Del 12 al 31 de diciembre.
+  Las piezas en estado `reserva` (carpetas que empiezan por `reserva_`) se pueden usar si un día falla la producción.
 - Se trabaja **un día por delante**: cada mañana el equipo deja listos los dos vídeos de MAÑANA.
   - Si falta algo de HOY, eso va primero.
   - Si no hay forma de terminarlo a tiempo, se deja hueco y se avisa. Nunca se publica algo flojo.
@@ -136,6 +139,28 @@ descripcion: <texto del post: 1-3 frases humanas, sin hashtags (se añaden solos
 - Hace commit y push.
 - Si existe el archivo `aprobacion_manual` en la raíz, la pieza queda en `para-aprobar`. Entonces avisa en el resumen de que el dueño tiene que verla.
 - La subida a Instagram la hace sola la acción de GitHub "publicar reels", más una tarea de respaldo a las 14:07 y a las 20:07. El publicador revisa las ejecuciones recientes y `publicados.txt`, y si algo falló lo relanza.
+
+## La serie de las 20:00: «Quedan X días para 2027» (protagonista: Punto)
+
+**Qué es:** 20 episodios, uno cada día a las 20:00 del 12 al 31 de diciembre. Punto (el punto teal del logo «Renna.», con brazos y piernas) intenta arreglar su vida antes de 2027. En cada episodio hace una pregunta, la refuerza con humor (una situación que todos reconocemos) y da UN truco concreto con valor. Renna sale solo a veces, en una frase, nunca precio ni «descárgala». Gag recurrente: lleva desde marzo sin llamar al dentista.
+
+**El modelo que hay que igualar o superar:** `produccion/2026-12-12_2000/escena.html` (episodio 1, aprobado por el dueño). Ritmo, densidad de chistes visuales, subtítulos, efectos y lipsync: igual o mejor. Ver el vídeo entero (herramientas `pelicula`) antes de empezar.
+
+**Lo que ya está hecho (no se toca):** los guiones y las voces. Cada carpeta `produccion/AAAA-MM-DD_2000/` de la serie trae:
+- `guion.md`: encabezado + el texto exacto de la voz + notas visuales (ideas, no obligación).
+- `voz.mp3` y `voz.json` (cuando el dueño manda los audios; hasta entonces el estado es `esperando-voz`, y con voz pasa a `voz-lista`).
+- Todos los guiones juntos: `produccion/serie/guiones.md`.
+
+**Cómo se hace un episodio (equipo de edición):**
+1. Copia la escena del episodio 1 como punto de partida y **cambia todo el contenido**: mantén el sistema (Punto, subtítulos, SEG, lipsync, efectos) y reinventa las escenas para el guion del día. Nada de reutilizar la lista del episodio 1.
+2. Saca las frases y sus tiempos con `python3 anim/voz.py produccion/<carpeta>/voz.mp3 produccion/<carpeta>` (imprime cada frase detectada con inicio y fin) y rellena `SEG` (inicio, fin, subtítulo). Si el número de frases detectadas no cuadra con el texto, une o parte frases hasta que cada subtítulo caiga con su voz.
+3. La voz va en `window.SFX` como `{ t: 0, s: "voz", v: 1 }` (el render la busca en `voz.mp3` de la carpeta). La música baja sola cuando hay voz.
+4. Punto (`anim/lib/personaje.js`): 10 poses (neutral, señala, encoge, facepalm, pulgar, celebra, presenta, cruzado, jarras, piensa), 8 caras (normal, seco, sorpresa, feliz, triste, enfadado, sospecha, panico), `mirar`, `salto`, `aplastar`, `parpadeos`, `respira`. La boca se mueve sola con `P.frame(t, amp(t))` en `renderAt`. Cambia de pose/cara en cada frase: nunca quieto más de 2 s.
+5. Humor = memes HECHOS CON PUNTO y con nuestros recursos, nunca imágenes ajenas: zoom dramático + `boom`, congelado sepia + `rasguño` + texto blanco con borde negro, `trombon_triste`, `boing` al saltar, `obturador`, contadores absurdos, pegatinas rojas, objetos que se caen. Mínimo 3 momentos de meme por episodio.
+6. Duración: la de la voz + 1,5 s. Sin cortes de la voz. Subtítulos siempre visibles (y 1408). Zona segura y 250–1500.
+7. Publicar: `python3 anim/herramientas.py publicar produccion/<carpeta>` (lee la música del guion: `chill_1_largo.mp3`; navidad en Nochebuena y Navidad).
+
+**El encargado** revisa como espectador nuevo: ¿me río al menos dos veces?, ¿entiendo el truco?, ¿la boca va con la voz?, ¿los subtítulos van a tiempo?, ¿se parece demasiado a otro episodio? Si algo falla, vuelve a edición.
 
 ## Catálogo de formatos (rotarlos: no repetir el mismo dos veces seguidas, ni la misma función protagonista en dos días seguidos)
 1. **Demo en 4 pasos**: titular con etiqueta "01 · …" e interfaz que se mueve (como `modelo` y `modelo-pro`).
