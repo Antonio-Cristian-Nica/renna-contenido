@@ -58,7 +58,7 @@ function servidor() {
     document.getAnimations().forEach((a) => a.pause());
     return +(window.DUR || window.TL.duration());
   });
-  if (!(DUR >= 5 && DUR <= 60)) { console.error(`duración ${DUR}s fuera de rango (5-60 s)`); await browser.close(); process.exit(1); }
+  if (!(DUR >= 5 && DUR <= 90)) { console.error(`duración ${DUR}s fuera de rango (5-90 s)`); await browser.close(); process.exit(1); }
 
   const seek = (t) => page.evaluate((t) => {
     window.TL.seek(t, false);
