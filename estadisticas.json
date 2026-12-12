@@ -1,22 +1,76 @@
 {
- "actualizado": "2026-12-11T20:50:31.564987Z",
+ "actualizado": "2026-12-12T19:38:26.397211Z",
  "reels": [
+  {
+   "id": "17955260175055094",
+   "caption": "Un sábado entero sin abrir la app: la pantalla de bloqueo te dice qué toca, cuánto te queda y qué viene después, y tú solo pulsas «Hecho». Y",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg29ZYixG-a/",
+   "timestamp": "2026-12-12T19:00:04+0000",
+   "insights": {
+    "views": 109,
+    "reach": 92,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1871,
+    "ig_reels_video_view_total_time": 181494
+   }
+  },
+  {
+   "id": "17946477024381677",
+   "caption": "Sabes exactamente lo que tienes que hacer… y aun así lo dejas para luego. 🎯\n\nCada «luego» parece inofensivo. Pero no desaparece: se queda da",
+   "comments_count": 1,
+   "like_count": 124,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg2bjXVogie/",
+   "timestamp": "2026-12-12T13:40:38+0000",
+   "insights": {
+    "views": 1898,
+    "reach": 1679,
+    "saved": 10,
+    "shares": 5,
+    "total_interactions": 155,
+    "ig_reels_avg_watch_time": 11400,
+    "ig_reels_video_view_total_time": 19027974
+   }
+  },
+  {
+   "id": "18111985424204639",
+   "caption": "«Tengo toda la tarde», dices. Luego llegan la comida familiar, el tema 4, los regalos y la cena de las 20:30, y ya no sabes si te da. Renna ",
+   "comments_count": 0,
+   "like_count": 2,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg2UOPRw3Uy/",
+   "timestamp": "2026-12-12T13:00:03+0000",
+   "insights": {
+    "views": 114,
+    "reach": 89,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 2321,
+    "ig_reels_video_view_total_time": 225143
+   }
+  },
   {
    "id": "18136875376865468",
    "caption": "Cena de empresa a las 21:00 y tú todavía en el sofá. Renna calcula cuándo tienes que salir, te avisa desde la isla dinámica y te lleva hasta",
    "comments_count": 0,
-   "like_count": 1,
+   "like_count": 2,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dg0YgrMztpf/",
    "timestamp": "2026-12-11T19:00:04+0000",
    "insights": {
-    "views": 20,
-    "reach": 14,
+    "views": 73,
+    "reach": 55,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 5880,
-    "ig_reels_video_view_total_time": 82330
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 3334,
+    "ig_reels_video_view_total_time": 206711
    }
   },
   {
@@ -28,13 +82,13 @@
    "permalink": "https://www.instagram.com/reel/DgzvV0PT_h0/",
    "timestamp": "2026-12-11T13:00:03+0000",
    "insights": {
-    "views": 51,
-    "reach": 26,
+    "views": 69,
+    "reach": 45,
     "saved": 0,
     "shares": 0,
     "total_interactions": 8,
-    "ig_reels_avg_watch_time": 13449,
-    "ig_reels_video_view_total_time": 416927
+    "ig_reels_avg_watch_time": 8506,
+    "ig_reels_video_view_total_time": 459366
    }
   },
   {
@@ -46,13 +100,13 @@
    "permalink": "https://www.instagram.com/reel/Dgzn2Cqog0O/",
    "timestamp": "2026-12-11T11:29:17+0000",
    "insights": {
-    "views": 385,
-    "reach": 257,
+    "views": 473,
+    "reach": 323,
     "saved": 1,
     "shares": 1,
     "total_interactions": 10,
-    "ig_reels_avg_watch_time": 6672,
-    "ig_reels_video_view_total_time": 1955102
+    "ig_reels_avg_watch_time": 6099,
+    "ig_reels_video_view_total_time": 2293263
    }
   },
   {
@@ -64,13 +118,13 @@
    "permalink": "https://www.instagram.com/reel/DgxzvNshWrq/",
    "timestamp": "2026-12-10T19:00:05+0000",
    "insights": {
-    "views": 58,
-    "reach": 32,
+    "views": 61,
+    "reach": 35,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 6619,
-    "ig_reels_video_view_total_time": 271408
+    "ig_reels_avg_watch_time": 6625,
+    "ig_reels_video_view_total_time": 291531
    }
   },
   {
@@ -82,13 +136,13 @@
    "permalink": "https://www.instagram.com/reel/DgxKo-HhQ1T/",
    "timestamp": "2026-12-10T13:00:04+0000",
    "insights": {
-    "views": 40,
-    "reach": 29,
+    "views": 43,
+    "reach": 31,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 8010,
-    "ig_reels_video_view_total_time": 320411
+    "ig_reels_avg_watch_time": 7585,
+    "ig_reels_video_view_total_time": 326183
    }
   },
   {
@@ -100,13 +154,13 @@
    "permalink": "https://www.instagram.com/reel/DgvPDvgtYPK/",
    "timestamp": "2026-12-09T19:00:04+0000",
    "insights": {
-    "views": 99,
-    "reach": 52,
+    "views": 101,
+    "reach": 54,
     "saved": 0,
     "shares": 0,
     "total_interactions": 7,
-    "ig_reels_avg_watch_time": 9199,
-    "ig_reels_video_view_total_time": 653147
+    "ig_reels_avg_watch_time": 8896,
+    "ig_reels_video_view_total_time": 658345
    }
   },
   {
@@ -136,13 +190,13 @@
    "permalink": "https://www.instagram.com/reel/DfSdKU9IcBr/",
    "timestamp": "2026-11-03T17:50:44+0000",
    "insights": {
-    "views": 267,
+    "views": 269,
     "reach": 185,
     "saved": 1,
     "shares": 0,
     "total_interactions": 12,
-    "ig_reels_avg_watch_time": 8231,
-    "ig_reels_video_view_total_time": 1835585
+    "ig_reels_avg_watch_time": 8234,
+    "ig_reels_video_view_total_time": 1885642
    }
   },
   {
@@ -352,13 +406,13 @@
    "permalink": "https://www.instagram.com/reel/Dep1AEpoONI/",
    "timestamp": "2026-10-18T23:09:23+0000",
    "insights": {
-    "views": 9686,
+    "views": 9690,
     "reach": 8063,
     "saved": 122,
     "shares": 48,
     "total_interactions": 566,
-    "ig_reels_avg_watch_time": 15346,
-    "ig_reels_video_view_total_time": 123798016
+    "ig_reels_avg_watch_time": 15345,
+    "ig_reels_video_view_total_time": 123865063
    }
   },
   {
@@ -442,13 +496,13 @@
    "permalink": "https://www.instagram.com/reel/DeZ2_ruIyPd/",
    "timestamp": "2026-10-12T18:18:50+0000",
    "insights": {
-    "views": 1189,
+    "views": 1190,
     "reach": 844,
     "saved": 0,
     "shares": 5,
     "total_interactions": 41,
-    "ig_reels_avg_watch_time": 10271,
-    "ig_reels_video_view_total_time": 10549186
+    "ig_reels_avg_watch_time": 10234,
+    "ig_reels_video_view_total_time": 10551663
    }
   },
   {
@@ -538,19 +592,19 @@
    "permalink": "https://www.instagram.com/reel/DeXV84nInpj/",
    "timestamp": "2026-10-11T18:51:28+0000",
    "insights": {
-    "views": 1545,
+    "views": 1547,
     "reach": 1068,
     "saved": 1,
     "shares": 4,
     "total_interactions": 44,
-    "ig_reels_avg_watch_time": 7765,
-    "ig_reels_video_view_total_time": 9668030
+    "ig_reels_avg_watch_time": 7756,
+    "ig_reels_video_view_total_time": 9679892
    }
   }
  ],
  "cuenta": {
   "id": "17841475599386372",
-  "followers_count": 130,
-  "media_count": 11
+  "followers_count": 131,
+  "media_count": 12
  }
 }
