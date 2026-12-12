@@ -107,3 +107,32 @@ Todos tienen que leerse enteros en el fotograma 0 y encajar con la estructura 1/
 **Para sonido y encargado:**
 - El cierre queda quieto de 12,7 a 14,7, salvo los dos latidos del punto. Probé un empuje lento, pero descuadraba el punto (es un elemento aparte), así que lo quité.
 - La pausa de 10,2 a 11,3 es quieta a propósito: es la pausa del quiz.
+
+## 2026-12-12 · Edición · sonido y acabado
+
+**Picos de los .wav** (RMS en ventanas de 10 ms, `anim/sfx`): whoosh 0,245 s · whoosh_corto 0,17 · swoosh_entra 0,37 · check 0,10 · tecleo con la primera tecla en 0,08. El brillo suena entero desde el primer instante (meseta de 0,3 s), así que pasa de adelantarse 0,19 a 0,03. Los adelantos de `P` en la escena ya son los medidos.
+
+**`window.SFX`, evento a evento contra la TL (cambios):**
+- pop_agudo del 1/3 en B3 + 0,27 y del 2/3 en B7 + 0,12, con el pop de escala de la cifra (`rueda` lo da en t + 0,13).
+- Clics de «Horario» (B8) y «Hablar» (B12) de 0,6 a 0,8: duran 40 ms y quedaban 19 dB por debajo de la música.
+- B9: fuera el whoosh_corto (las franjas crecen con «suave», no son un latigazo, y había 3 efectos en 0,8 s); queda el pop de los puntos (0,45).
+- 3/3: fuera el pop_agudo del contador; el whoosh cubre la llegada y la pegatina lleva su pop. Antes eran 4 efectos en 0,5 s.
+- Transcripción: el `tecleo` (1,2 s) pisaba «Un segundo…». Nuevo **`tecleo_corto`** (8 teclas cada 0,07 s, una por palabra, 0,6 s), añadido al final de `anim/sfx/generar_sfx.py` con su propio generador (semilla 13), así que el resto de la biblioteca no cambia. v 0,45.
+- «Un segundo…»: tick en B15 + 0,1, con el primer check amarillo.
+- Anillo de «Gimnasio» (B17): pop 0,35, igual que los candados de la 1/3 (el tick no se oía: −30 dB frente a la música).
+- Brillo del logo de 0,6 a 0,75.
+- Sin cambios (ya cuadraban): impacto B1, whoosh del «3» que vuela (pico B3 + 0,08), swoosh_entra B4, pop de los candados B5, latigazos de salida, pegatina, impacto + check de «0 importantes borrados», whoosh B19 e impacto de «¿Cuántas sabías?», pop de «Dímelo», whoosh de la vuelta (arranca en 11,32 con el pico en 11,56) y pop de «Ya en el App Store».
+- **Silencio 10,69-11,32:** ningún efecto (la pista de efectos está a −93 dB en ese tramo). Lo único que suena es la cola de la música, a −28 dB.
+- Densidad: como mucho 2 gestos por segundo; los pares whoosh + pop y impacto + check se oyen como un solo golpe. Todos los efectos van por debajo de la música (−4 a −13 dB de RMS en su pico), salvo el whoosh + impacto del marcador, que queda a −1 dB: es un golpe clave.
+
+**Mezcla** (`/tmp/claude-0/sonido_1400.mp4`, 30 fps, `--inicio 16.51`): −14,8 LUFS integrados, pico real −2,2 dBFS, sin clipping (≤ −1 dBFS ✓).
+
+**Acabado:**
+- Ortografía y tildes de todos los textos, bien («¿Cuántas…?», «sabías?», «Cuéntale», «Dímelo», «Química», «tutoría», «Así quedaría hoy», «Después», «Un segundo…»). El 14 de diciembre de 2026 es lunes ✓.
+- **Contraste:** el «/3» gris #9AA0AE daba 2,4:1 sobre el fondo y 1,7:1 sobre la lavanda del marcador (#CEC6FF, medido en el fotograma). Pasa a **#6B7180** (≥ 3,06:1 en todo el fondo), también en el «3» que vuela. Los días de otro mes del calendario, de #55585E (2,6:1) a #66696F (3,3:1). «Ve contando.» y «Dímelo en comentarios.» (#5E6472) dan ≥ 3,7:1. Los textos de la app sobre oscuro dan ≥ 4,4:1. Ojo: el «_» morado sobre la lavanda da ≈2,7:1, pero es un gráfico grueso y el acento del vídeo, así que se deja.
+- **Tamaños:** lo que cuenta la historia mide ≥ 26 px en el lienzo («Clase · Química» 26,5; «Horario» 26; números del mes 33; «Hablar» 26,5; transcripción 30; «Así quedaría hoy» 55). Lo secundario de la app (subtítulos, horas de la rejilla), entre 18 y 23 px, como en las capturas.
+- **Datos:** todos inventados (Clase · Química, Estudio · tema 4, Tutoría, Gimnasio, Comida, Ritual 19:00). Ninguna persona, calle, comercio ni ciudad.
+- **Cierre:** textos idénticos a `modelo-pro` («Renna.», «Reordena tu vida.», «Ya en el App Store», «3 días gratis · para iPhone»), con el mismo estilo y colores.
+- **Descripción:** humana, 3 frases, invita a comentar cuántas sabías con un número del 0 al 3, sin hashtags ni tono de anuncio. Se deja tal cual.
+
+Estado: `animado`.

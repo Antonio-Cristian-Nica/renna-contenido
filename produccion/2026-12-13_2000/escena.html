@@ -52,7 +52,7 @@
 
   .tt { position:absolute; left:60px; width:880px; text-align:center; font:600 110px/1 "Inter Display"; letter-spacing:-4px; color:#0B0B0B; white-space:nowrap; opacity:0; z-index:20; }
   #t1 { top:322px; }
-  #t2 { top:466px; font-size:64px; letter-spacing:-2px; color:#9AA0AE; }
+  #t2 { top:466px; font-size:64px; letter-spacing:-2px; color:#6E7482; }   /* sonido y acabado: #9AA0AE daba 2,4:1 sobre el claro; #6E7482 ≥ 3,1:1 incluso sobre las manchas */
   #t3 { top:330px; font-size:96px; letter-spacing:-3.5px; }
   #t4 { top:384px; font-size:120px; letter-spacing:-5px; color:#E5484D; }
   #h1 { top:612px; font-size:130px; letter-spacing:-5px; line-height:1.0; }
@@ -96,7 +96,7 @@
   #dia .asa { position:absolute; left:370px; top:20px; width:80px; height:8px; border-radius:4px; background:#4a4a4a; }
   #dia .nav { position:absolute; top:58px; font:400 40px Inter; color:#D0D0D0; }
   #dia .dt { position:absolute; left:80px; top:54px; font:700 46px Inter; letter-spacing:-.6px; white-space:nowrap; }
-  #dia .ds { position:absolute; left:80px; top:114px; width:520px; font:400 24px/1.38 Inter; color:#9A9A9A; }
+  #dia .ds { position:absolute; left:80px; top:114px; width:520px; font:400 26px/1.32 Inter; color:#9A9A9A; }
   #dia .mas { position:absolute; right:36px; top:52px; width:66px; height:66px; border-radius:50%; background:#F2F2F0; color:#0B0B0B; display:grid; place-items:center; font:400 44px/1 Inter; }
   .hl { position:absolute; left:120px; right:30px; height:1px; background:#262626; }
   .hn { position:absolute; left:26px; font:500 26px Inter; color:#8A8F98; font-variant-numeric:tabular-nums; }
@@ -113,7 +113,7 @@
   #marca .wordmark { color:#0B0B0B; font-size:200px; }
   #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; z-index:40; opacity:0; }
   #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#0B0B0B; color:#F5F5F5; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
-  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#7A8090; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#5F6575; z-index:40; opacity:0; }   /* sonido y acabado: #7A8090 daba 2,7:1 sobre la mancha lavanda; texto fijo sin tocar */
   #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#24B6A9; z-index:45; opacity:0; }
 </style></head>
 <body><div id="stage">
@@ -292,7 +292,7 @@ F("#nada", { x: 0 }, { x: 8, duration: 0.019, repeat: 7, yoyo: true, ease: "none
 F("#normal", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3 }, B(6.5));
 // B7: «¿Nada? Normal.» retrocede y la cabeza se llena de dudas a distintas profundidades
 TL.to("#nada, #normal", { scale: 0.9, opacity: 0.7, filter: "blur(4px)", duration: 0.5 }, B(7));
-const FR = [["#f1", B(7), 1.5, 1], ["#f2", B(7.5), 6, 0.45], ["#f3", B(8), 1.5, 1], ["#f4", B(8.5), 10, 0.35], ["#f5", B(9), 1, 1]];
+const FR = [["#f1", B(7), 1.5, 1], ["#f2", B(7.5), 6, 0.45], ["#f3", B(8), 1.5, 1], ["#f4", B(8.5), 10, 0.40], ["#f5", B(9), 1, 1]];
 const dr = renna.rng(7);
 FR.forEach(([s, at, bl, op]) => {
   F(s, { opacity: 0, scale: 1.3, filter: "blur(24px)" }, { opacity: op, scale: 1, filter: `blur(${bl}px)`, duration: 0.35 }, at);
@@ -407,33 +407,34 @@ TL.to("#dedo", { scale: 0.85, duration: 0.08, ease: "power2.in" }, B(13) - 0.08)
 F("#anillo", { opacity: 0.95, x: r16.x + 6, y: r16.y + 10, scale: 0.6 }, { opacity: 0, x: r16.x + 6, y: r16.y + 10, scale: 2.8, duration: 0.45, ease: "power2.out" }, B(13));
 TL.to("#dedo", { opacity: 0, y: r16.y + 120, filter: "blur(10px)", duration: 0.12, ease: "power2.in" }, B(13) + 0.06);
 
-// efectos de sonido (primera versión, tabla del guion). Adelantos al pico del .wav: whoosh +0,24 · whoosh_corto +0,14 ·
-// whoosh_grave +0,44 · swoosh_entra +0,35 · riser +1,48 · brillo +0,19. Clic, pop, tick, toque, glitch e impacto, al instante.
+// efectos de sonido · revisados por sonido y acabado. Pico medido de cada .wav (python, RMS en 10 ms): whoosh 0,24 · whoosh_corto 0,14 ·
+// whoosh_grave 0,38-0,44 (meseta 0,24-0,56; a -42 dB en 0,72) · riser 1,48 · brillo 0,19. Clic, pop, pop_agudo, tick, toque e impacto: pico en 0.
+// En el silencio de la pista (5,75-6,10) SOLO suena el tick. Máx. 2 eventos por segundo (los pares del mismo gesto cuentan como uno).
 window.SFX = [
-  { t: B(0), s: "tick", v: 0.55 },                  // el reloj arranca en 3
-  { t: B(2), s: "tick", v: 0.55 },                  // 3 → 2
-  { t: B(4), s: "tick", v: 0.60 },                  // 2 → 1
-  { t: B(6) - 1.48, s: "riser", v: 0.25 },          // tensión hasta el 0
+  { t: B(0), s: "tick", v: 0.70 },                  // el reloj arranca en 3 (sonido: 0,55 quedaba 12 dB bajo la música)
+  { t: B(2), s: "tick", v: 0.70 },                  // 3 → 2
+  { t: B(4), s: "tick", v: 0.75 },                  // 2 → 1
+  { t: B(6) - 1.48, s: "riser", v: 0.25 },          // tensión hasta el 0 (pico en B6)
   { t: B(6), s: "impacto", v: 0.60 },               // el reloj revienta, «¿Nada?»
   { t: B(7) - 0.14, s: "whoosh_corto", v: 0.45 },   // primer fragmento
   { t: B(8) - 0.14, s: "whoosh_corto", v: 0.40 },   // tercer fragmento
-  { t: B(9), s: "glitch", v: 0.30 },                // la cabeza se agobia
-  { t: 5.60 - 0.44, s: "whoosh_grave", v: 0.55 },   // todo se absorbe al centro
-  { t: B(10), s: "tick", v: 0.70 },                 // en el silencio: «Domingo, 19:00.»
-  { t: 5.90 - 0.35, s: "swoosh_entra", v: 0.30 },   // se abre la cortina de luz
+  // sonido: fuera el glitch de B9 (glitch + whoosh_grave + tick = 3 en 0,6 s y ensuciaba la entrada al silencio); el whoosh_grave ya sube desde 5,2
+  { t: 5.12, s: "whoosh_grave", v: 0.55 },          // todo se absorbe al centro: meseta 5,36-5,68 y cola apagada (-42 dB) en 5,84, antes del tick
+  { t: B(10), s: "tick", v: 0.70 },                 // SOLO, en el silencio: la franja de luz y «Domingo, 19:00.»
+  // sonido: fuera el swoosh_entra de 5,90 (su meseta caía en 5,83-5,95, encima del tick y dentro del silencio)
   { t: B(11), s: "toque", v: 0.40 },                // se ilumina «Ritual 19:00»
-  { t: B(12), s: "pop", v: 0.40 },                  // la semana se coloca
-  { t: B(13), s: "clic", v: 0.80 },                 // el dedo pulsa el 16
-  { t: B(13) + 0.10 - 0.24, s: "whoosh", v: 0.70 }, // sube la hoja del día
-  { t: B(13.5), s: "pop", v: 0.45 },                // los 3 bloques
-  { t: B(15.5) - 0.14, s: "whoosh_corto", v: 0.50 },// baja la hoja, latigazo al 16
-  { t: B(16), s: "impacto", v: 0.60 },              // «¿Y el examen?»
+  { t: B(12) + 0.08, s: "pop", v: 0.40 },           // la semana se coloca: cuando aterriza el primer punto (back.out)
+  { t: B(13), s: "clic", v: 0.80 },                 // el dedo pulsa el 16 (anillo)
+  { t: B(13) + 0.16 - 0.24, s: "whoosh", v: 0.70 }, // sube la hoja (latigo: más velocidad en B13+0,16-0,2); su cola cubre la cascada de bloques
+  // sonido: fuera el pop de los bloques (7,80): con el pop de B12 y el clic + whoosh eran 4 en 0,85 s; la hoja aterriza con el whoosh
+  { t: B(15.5) + 0.12 - 0.14, s: "whoosh_corto", v: 0.50 }, // baja la hoja y latigazo al 16 (pico a media velocidad) → desemboca en el impacto
+  { t: B(16), s: "impacto", v: 0.75 },              // «¿Y el examen?» · golpe clave del giro
   { t: B(18) - 0.12 + 0.15 - 0.44, s: "whoosh_grave", v: 0.50 },  // la tarjeta cae hacia atrás (pico a mitad de la caída)
   { t: B(18) + 0.04, s: "pop", v: 0.40 },           // «¿Has acertado? Guárdalo para el domingo que viene.»
   { t: B(19), s: "pop_agudo", v: 0.60 },            // el marcador se rellena
-  { t: B(20) - 0.24, s: "whoosh", v: 0.80 },        // sale todo, el punto vuela
-  { t: B(20) + 0.50 - 0.19, s: "brillo", v: 0.60 }, // el punto aterriza en «Renna.»
-  { t: B(21.5), s: "pop", v: 0.55 },                // píldora «Ya en el App Store»
+  { t: B(20) + 0.10 - 0.24, s: "whoosh", v: 0.75 }, // sale todo y arranca el vuelo del punto (pico entre la salida y el vuelo)
+  { t: B(20) + 0.50 - 0.19, s: "brillo", v: 0.75 }, // el punto aterriza en «Renna.» (12,03)
+  { t: B(21.5), s: "pop", v: 0.50 },                // píldora «Ya en el App Store»
 ];
 window.listo = true;
 }

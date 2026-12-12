@@ -100,3 +100,11 @@ x[:len(a)] += a; x[int(SR * 0.08):int(SR * 0.08) + len(a)] += a * 0.8; guardar("
 # boing de dibujos (rebote)
 n = int(SR * 0.5); t = np.arange(n) / SR; f = 220 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4)
 guardar("boing", tono(f, 0.5) * env(n, 0.002, 0.25, 3), 0.7)
+# tecleo_corto: 8 teclas cada ~0,07 s (0,6 s), para textos que salen palabra a palabra y no deben pisar lo siguiente.
+# Usa su propio generador para no cambiar el resto de la biblioteca.
+r2 = np.random.default_rng(13); x = np.zeros(int(SR * 0.6))
+tk2 = (lp(r2.standard_normal(int(SR * 0.05)), 3500) + 0.6 * tono(320, 0.05)) * env(int(SR * 0.05), 0.0005, 0.012, 5)
+for i in range(8):
+    p = int(SR * (i * 0.07 + 0.012 * r2.random())); g = 0.65 + 0.35 * r2.random()
+    if p + len(tk2) < len(x): x[p:p + len(tk2)] += tk2 * g
+guardar("tecleo_corto", x, 0.6)

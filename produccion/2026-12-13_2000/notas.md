@@ -122,3 +122,32 @@ Todos se leen enteros en el fotograma 0 y dejan la tensión abierta hasta la res
 **Para el encargado:**
 - los tiempos de lectura quedan justos pero dentro de lo pedido (0,77-0,84 s quietos) porque la duración está fijada por la frase musical (13,85);
 - si hace falta más aire, la palanca es la del revisor: quitar «¿Has acertado?».
+
+## Edición · sonido y acabado
+**Picos medidos de cada .wav** (python, RMS en ventanas de 10 ms): whoosh 0,24 · whoosh_corto 0,14 · whoosh_grave 0,38-0,44 (meseta 0,24-0,56; a −42 dB en 0,72) · swoosh_entra 0,35 · riser 1,48 · brillo 0,19 · glitch, meseta de 0 a 0,32. Clic, pop, pop_agudo, tick, toque e impacto tienen el pico en 0. Los adelantos que ya había en la escena eran correctos.
+
+**`window.SFX` revisado evento a evento contra la TL** (ahora 20 efectos, comentados en la escena):
+- **Silencio (5,75-6,10): solo el tick de B10.** He quitado el swoosh_entra de 5,90, porque su meseta caía en 5,83-5,95, justo encima del tick. El whoosh_grave de la absorción ahora arranca en 5,12: meseta en 5,36-5,68 y cola apagada (−42 dB) en 5,84. Medido en el mp4: RMS de −30/−32 dB en 5,75-5,90 (con la música, −18 dB).
+- **Fuera el glitch de B9.** Glitch, whoosh_grave y tick sumaban 3 efectos en 0,6 s y ensuciaban la entrada al silencio. La subida del whoosh_grave ya acompaña la aceleración.
+- **Fuera el pop de los bloques (7,80).** Con el pop de B12, el clic y el whoosh eran 4 efectos en 0,85 s. La cola del whoosh cubre la cascada.
+- **Recolocados con su animación:**
+  - pop de la semana a B12 + 0,08, cuando aterriza el primer punto (`back.out`);
+  - whoosh de la hoja con pico en B13 + 0,16, máxima velocidad del `latigo`;
+  - whoosh_corto del latigazo al 16 con pico en B15,5 + 0,12, que desemboca en el impacto;
+  - whoosh del cierre con pico en B20 + 0,10, entre la salida y el vuelo del punto.
+- **Volúmenes:** comparé el stem de SFX con la música, pico contra pico. Todos quedan de 7 a 14 dB por debajo. He subido lo que se perdía: ticks del reloj 0,70/0,70/0,75, impacto del giro 0,75 y brillo del logo 0,75.
+- **Densidad:** como mucho 2 eventos por segundo, contando como uno los pares del mismo gesto (riser + impacto en B6, clic + whoosh en B13, whoosh_grave + pop en 10,45). Única excepción aceptada: el cierre (whoosh 11,63, brillo 12,03 y pop 12,32). Son tres timbres distintos separados ≥ 0,29 s y no se pueden mover sin descoserlos de la animación.
+
+**Mezcla** (`/tmp/claude-0/sonido_2000.mp4`, 30 fps, chill_1 con `--inicio 4.05`): −14,6 LUFS integrados, true peak −4,6 dBFS, ninguna muestra a 0 dBFS. Sin clipping.
+
+**Acabado:**
+- **Ortografía y tildes:** revisados todos los textos (gancho, fragmentos, interfaz, giro, recompensa y cierre). Todo correcto. Fechas coherentes: el 1 de diciembre de 2026 cae en martes, así que el 13 es domingo y el 16 miércoles en la cuadrícula.
+- **Contraste:**
+  - «La semana, colocada.» estaba en #9AA0AE, que da 2,4:1 sobre el claro. Lo he cambiado a #6E7482: 3,6-4,1:1 medido en el fotograma.
+  - «3 días gratis · para iPhone» estaba en #7A8090, que da 2,7:1 sobre la mancha lavanda. Lo he cambiado a #5F6575 (≥ 3,5:1). El texto no cambia.
+  - El fragmento de fondo «¿tenía gym?» pasa de opacidad 0,35 a 0,40 (3,4:1).
+  - Sobre oscuro: «Sin mirar el móvil.» 6,1:1, «Normal.» al 70 % 3,5:1, coral 5,1:1.
+- **Tamaños:** el subtítulo real de la vista Día pasa de 24 a 26 px. El resto ya cumple (bloques 38, horas 26).
+- **Datos:** todos inventados. No sale ninguna persona ni ningún sitio real. «Café Aurora» es el genérico del manual.
+- **Cierre:** los textos fijos son exactos, como en modelo-pro.
+- **Descripción del guion:** está bien así. Son 3 frases humanas que invitan a guardarlo para el domingo que viene o a mandárselo a alguien, sin hashtags ni tono de anuncio.

@@ -19,7 +19,7 @@
   #b2 { width:1000px; height:1000px; right:-420px; top:700px; background:#D8D2FF; }
   #b3 { width:800px; height:800px; left:-200px; bottom:-300px; background:#BCD3FF; }
   #fondo { position:absolute; inset:0; }
-  .mor { color:#AC58E2; } .gris { color:#9AA0AE; }
+  .mor { color:#AC58E2; } .gris { color:#6B7180; }
 
   /* 1 · gancho (entero en el fotograma 0) */
   #gW { position:absolute; inset:0; z-index:30; transform-origin:500px 760px; }
@@ -32,13 +32,13 @@
   #vuela { position:absolute; left:0; top:0; font:600 560px/1 "Inter Display"; letter-spacing:-5px; color:#AC58E2; transform-origin:0 0; z-index:31; opacity:0;
            font-variant-numeric:tabular-nums; white-space:nowrap; }
 
-  /* contador persistente */
+  /* contador persistente. «/3» en #6B7180 (no #9AA0AE): sobre la lavanda del marcador (#CEC6FF) el gris claro daba 1,7:1; así, ≥ 3:1 en todo el fondo */
   #cont { position:absolute; left:60px; width:880px; top:260px; height:200px; text-align:center; z-index:26; transform-origin:500px 100px; transform-origin:50% 50%; }
   #contIn { display:inline-block; font:600 200px/1 "Inter Display"; letter-spacing:-6px; white-space:nowrap; font-variant-numeric:tabular-nums; transform-origin:50% 60%; }
   #cif { position:relative; display:inline-block; width:124px; height:200px; vertical-align:top; }
   #cif .d { position:absolute; left:0; top:0; width:100%; text-align:center; color:#AC58E2; opacity:0; }
   #cif #us { position:absolute; left:30px; width:89px; top:164px; height:9px; border-radius:4px; background:#AC58E2; opacity:0; }
-  #sl, #t3 { color:#9AA0AE; opacity:0; display:inline-block; vertical-align:top; }
+  #sl, #t3 { color:#6B7180; opacity:0; display:inline-block; vertical-align:top; }
 
   /* titulares */
   .tit { position:absolute; left:60px; width:880px; top:490px; text-align:center; font:600 72px/1.05 "Inter Display"; letter-spacing:-2.5px; color:#0B0B0B; z-index:24; opacity:0; white-space:nowrap; }
@@ -94,7 +94,7 @@
   .cab7 div { text-align:center; font:500 24px Inter; color:#8A8F98; height:40px; }
   .fila7 { height:72px; }
   .fila7 .c { position:relative; display:grid; place-items:center; padding-bottom:8px; font:500 33px Inter; color:#F5F5F5; z-index:2; font-variant-numeric:tabular-nums; }
-  .fila7 .c.g { color:#55585E; }
+  .fila7 .c.g { color:#66696F; }
   .fila7 .c.hoy span { display:grid; place-items:center; width:62px; height:62px; border-radius:18px; background:#F2F2F0; color:#0B0B0B; }
   .fila7 .c i { position:absolute; left:50%; bottom:2px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#4A8FC0; transform:scale(0); }
   .franja { position:absolute; left:6px; top:5px; bottom:5px; border-radius:18px; background:rgba(74,143,192,.22); transform:scaleX(0); transform-origin:0 50%; z-index:1; }
@@ -342,7 +342,7 @@ const t3 = B(3) - 0.12;
 TL.to(["#h1", "#h3", "#h4"], { y: -300, opacity: 0, filter: BL(24), duration: 0.24, ease: "power2.in", stagger: 0.03 }, t3)
   .set("#g3", { opacity: 0 }, t3)
   .fromTo("#vuela", { opacity: 1, x: rG.left, y: rG.top, scale: rG.height / 560, color: "#AC58E2" },
-                    { x: rT3.left, y: rT3.top, scale: rT3.height / 560, color: "#9AA0AE", duration: 0.4, ease: "latigo", immediateRender: false }, t3)
+                    { x: rT3.left, y: rT3.top, scale: rT3.height / 560, color: "#6B7180", duration: 0.4, ease: "latigo", immediateRender: false }, t3)
   .fromTo("#vuela", { filter: BL(0) }, { filter: BL(12), duration: 0.2, ease: "power2.in", immediateRender: false }, t3)
   .to("#vuela", { filter: BL(0), duration: 0.2, ease: "power2.out" }, t3 + 0.2)
   .set("#vuela", { opacity: 0 }, t3 + 0.4).set("#t3", { opacity: 1 }, t3 + 0.4)
@@ -455,34 +455,36 @@ TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.4
   .to({}, { duration: 0.01 }, 14.69);
 window.DUR = 14.70;
 
-// efectos de sonido (primera versión, sobre la tabla del guion). Cada .wav se adelanta lo que tarda en llegar a su pico
-// (whoosh 0,24 · whoosh_corto 0,14 · swoosh_entra 0,35 · check 0,10 · brillo 0,19) para que el pico caiga en el movimiento.
-const P = { whoosh: 0.24, whoosh_corto: 0.14, swoosh_entra: 0.35, check: 0.1, brillo: 0.19 };
+// efectos de sonido (revisados por sonido y acabado). Cada .wav se adelanta lo que tarda en llegar a su pico, medido en
+// anim/sfx con ventanas RMS de 10 ms: whoosh 0,245 · whoosh_corto 0,17 · swoosh_entra 0,37 · check 0,10. El brillo
+// llega a su nivel desde el primer instante (meseta de 0,3 s), así que solo se adelanta 0,03 s para que brille al aterrizar.
+const P = { whoosh: 0.245, whoosh_corto: 0.17, swoosh_entra: 0.37, check: 0.1, brillo: 0.03 };
 const fx = (pico, s, v) => ({ t: +Math.max(0, pico - (P[s] || 0)).toFixed(3), s, v });
 window.SFX = [
   fx(B(1), "impacto", 0.45),                       // late el «3» y entra «Ve contando.»
   fx(B(3) + 0.08, "whoosh", 0.8),                  // el gancho sale y el «3» vuela al contador (mitad del latigazo)
-  fx(B(3) + 0.25, "pop_agudo", 0.5),               // el contador marca 1/3
+  fx(B(3) + 0.27, "pop_agudo", 0.5),               // el contador marca 1/3 (aterriza en B3+0,30; pop de escala en +0,28)
   fx(B(4), "swoosh_entra", 0.4),             // Estudio y Comida se recolocan solos
   fx(B(5), "pop", 0.4),                            // laten los candados
   fx(B(7) + 0.05, "whoosh_corto", 0.6),            // latigazo de salida
-  fx(B(7) + 0.1, "pop_agudo", 0.5),                // 2/3
-  fx(B(8), "clic", 0.6),                           // toque en «Horario»
-  fx(B(9) + 0.1, "whoosh_corto", 0.45), fx(B(9) + 0.25, "pop", 0.4),   // franjas de cada semana y puntos
+  fx(B(7) + 0.12, "pop_agudo", 0.5),               // 2/3 (pop de escala en B7+0,13)
+  fx(B(8), "clic", 0.8),                           // toque en «Horario» (el clic dura 40 ms: a 0,6 se perdía bajo la música)
+  fx(B(9) + 0.25, "pop", 0.45),                    // puntos de cada semana y leyenda «Clase» (fuera el whoosh_corto: las franjas crecen
+                                                   // con «suave», no son un latigazo, y con él había 3 efectos en 0,8 s)
   fx(B(11) + 0.05, "whoosh", 0.75),                // latigazo de salida
-  fx(B(11) + 0.1, "pop_agudo", 0.5),               // 3/3
+  // 3/3: sin pop_agudo; el whoosh cubre la llegada y la pegatina lleva el pop (si no, 4 efectos en 0,5 s)
   fx(B(11.5) + 0.05, "pop", 0.35),                 // pegatina
-  fx(B(12), "clic", 0.6),                          // toque en «Hablar»
-  fx(B(13), "tecleo", 0.3),                        // transcripción
-  fx(B(15) + 0.05, "tick", 0.35),                  // «Un segundo…»
+  fx(B(12), "clic", 0.8),                          // toque en «Hablar»
+  fx(B(13), "tecleo_corto", 0.45),                  // transcripción: 8 teclas cada 0,07 s, una por palabra (el tecleo largo pisaba «Un segundo…»)
+  fx(B(15) + 0.1, "tick", 0.35),                   // «Un segundo…»: con el primer check amarillo
   fx(B(16), "impacto", 0.6), fx(B(16) + 0.2, "check", 0.55),   // píldora «0 importantes borrados» y su check
-  fx(B(17), "tick", 0.35),                         // anillo en «Gimnasio»
+  fx(B(17), "pop", 0.35),                          // anillo en «Gimnasio»: el mismo pop que los candados de la 1/3 (el tick no se oía)
   fx(B(19) - 0.05, "whoosh", 0.8),                 // sale la 3/3 (B18,5) y el contador baja al centro
   fx(B(19) + 0.12, "impacto", 0.55),               // «¿Cuántas sabías? _/3»
   fx(B(20), "pop", 0.45),                          // «Dímelo en comentarios.»
   // 10,40-11,32: silencio (pausa del quiz)
   fx(VUELTA + 0.2, "whoosh", 0.8),                 // el «_» se hace punto y vuela
-  fx(11.8, "brillo", 0.6),                         // aterriza en «Renna.»
+  fx(11.8, "brillo", 0.75),                         // aterriza en «Renna.»
   fx(B(25), "pop", 0.55),                          // «Ya en el App Store»
 ];
 window.listo = true;
