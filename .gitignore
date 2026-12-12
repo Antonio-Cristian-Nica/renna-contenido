@@ -4,3 +4,5 @@ produccion/**/*.mp4
 produccion/**/*.jpg
 *.mudo.mp4
 anim/modelos/Remy.glb
+produccion/disparo/
+anim/musica/eye_of_ra.mp3
