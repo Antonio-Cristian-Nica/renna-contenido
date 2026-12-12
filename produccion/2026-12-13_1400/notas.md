@@ -82,3 +82,28 @@ Todos tienen que leerse enteros en el fotograma 0 y encajar con la estructura 1/
 - Los cruces de 0,1-0,15 s en 9,7 (el «/3» bajando por delante del móvil que cae) y en 11,45 (el «/3» saliendo mientras entra la «R») son de movimiento; conviene mirarlos en el mp4 a 60 fps.
 - La franja de la última fila (28-31) cubre también el «1» de enero, en gris y sin punto, para que la franja sea idéntica en todas las filas como pide el guion.
 - Los adelantos de los efectos están calculados con los picos de las notas del 12-12; montaje y sonido deberían comprobarlos en el mp4 con música.
+
+## 2026-12-12 · Edición · montaje y ritmo
+
+**Comprobación de beats:** la tabla `BT` coincide exactamente con `beats` de langease − 16,51 (30 beats, 0,00 → 14,58). Golpes fuertes relativos: 0,51 · 10,12 · 10,52 · 11,40 · 11,80 · 13,19 · 13,68 · 14,19. Con música en el mp4: la pista cae en silencio de 10,7 a 11,3 y vuelve en 11,3-11,4 (RMS medido), así que la vuelta de 11,36 está bien. Todo lo demás ya caía en beat o en corchea (el «1/3» y el «3» que vuela aterrizan en 1,78-1,81 = B3,5, igual que el pop_agudo; se deja así para que el gancho tenga sitio para salir).
+
+**Cambios en `escena.html`:**
+- **B4 (recolocado de bloques):** antes, el latigazo empezaba en B4 y su centro caía en 2,24, entre beats. Ahora empieza en B4 − 0,17, dura 0,36 s y lleva blur de 10 px: el centro del movimiento cae en B4 y las horas cambian en B4. El swoosh_entra va en B4.
+- **Transcripción:** una palabra cada 0,07 s (antes 0,09). La frase completa se lee 0,3 s antes de «Un segundo…» (antes eran 0,15 s).
+- **Cruce de 9,7:** el móvil, el titular, la píldora y la pegatina se van en **B18,5** (9,375), con `power2.in` y blur de 20-24. La píldora ya no sube contra el contador: cae hacia atrás con el móvil. La pegatina sube. Cuando el contador baja (9,48-9,88), el centro está vacío y no cruza nada nítido. El whoosh se adelanta a B19 − 0,05.
+- **Cruce de 11,45:** el marcador sale en 0,16 s (antes 0,2) con blur de 18, y «Renna» empieza en 11,52 (antes 11,48), cuando del «/3» ya no queda nada. El punto sigue aterrizando en el golpe de 11,80.
+- **Parpadeo del «_»:** ahora va en la rejilla de la pista: apagado en B21, encendido en B21,5, apagado en B22 y encendido en 11,28. El punto lo releva en 11,36.
+- **Pegatina:** ya no tapa el «3». Va entre el contador y el titular (left 500, top 444, rotación 3°). Para dejarle sitio, el titular de la 3/3 baja a top 522 y el móvil de la 3/3 baja 40 px. Queda dentro de x ≤ 940.
+- **Franja del 1 de enero:** la última fila acaba en el 31 (4/7). El 1 de enero es de otro mes y está en gris; una «Clase» ese día leía como un error. Las tres filas completas ya cuentan «cada semana».
+
+**Comprobado:**
+- Fotograma 0 con el gancho entero.
+- Nada aparece antes de tiempo (los `fromTo` posteriores llevan `immediateRender: false`; `from` en las letras de «Renna»).
+- Tiempo de lectura de las frases clave: gancho de 0 a 1,41; titulares de 1/3, 2/3 y 3/3 durante ≈1,8 / 1,8 / 3,7 s; «¿Cuántas sabías?» durante 1,6 s; «Dímelo en comentarios.» durante 1,1 s.
+- Duración: 14,70 s, que acaba cuando se apaga la pista (31,21).
+- Zona segura, en las 4 hojas de `pelicula` y en fotogramas sueltos (1,95; 2,1; 4,9; 6,0; 7,35; 9,45-9,9; 11,42-11,6).
+- Mp4 de prueba con música en /tmp/claude-0/prueba_1400.mp4. Para reproducirlo hay que pasar `--inicio 16.51` a render.js.
+
+**Para sonido y encargado:**
+- El cierre queda quieto de 12,7 a 14,7, salvo los dos latidos del punto. Probé un empuje lento, pero descuadraba el punto (es un elemento aparte), así que lo quité.
+- La pausa de 10,2 a 11,3 es quieta a propósito: es la pausa del quiz.

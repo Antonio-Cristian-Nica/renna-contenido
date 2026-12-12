@@ -313,7 +313,7 @@ F("#luz", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease
 TL.set("#claro", { visibility: "visible" }, B(10) - 0.01);
 F("#claro", { clipPath: "inset(896px 580px 1016px 500px)" }, { clipPath: "inset(896px 0px 1016px 0px)", duration: 0.12, ease: "power2.out" }, B(10));
 F("#luz", { scaleX: 1, opacity: 1 }, { scaleX: 20, opacity: 0, duration: 0.14, ease: "power2.out" }, B(10));
-F("#claro", { clipPath: "inset(896px 0px 1016px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.3, ease: "latigo" }, B(10) + 0.12);
+F("#claro", { clipPath: "inset(896px 0px 1016px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: R - B(10) - 0.12, ease: "latigo" }, B(10) + 0.12);   // montaje: la luz termina de abrirse justo en el golpe de vuelta (R)
 F("#t1", { opacity: 0, y: 30, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4 }, B(10) + 0.06);
 F("#t2", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3 }, R);
 
@@ -337,7 +337,8 @@ TL.to("#t1, #t2", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.3, eas
 TL.to("#mes", { scale: 0.96, filter: "blur(6px)", duration: 0.4 }, B(13));
 F("#dia", { y: 1300, opacity: 1, rotationY: -3, rotationX: 4, filter: "blur(24px)" }, { y: 0, opacity: 1, rotationY: -3, rotationX: 4, filter: "blur(0px)", duration: 0.4, ease: "latigo" }, B(13));
 F("#t3", { opacity: 0, scale: 1.2, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(13) + 0.15);
-F("#dia .blq > *", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, stagger: 0.05 }, B(13.5));
+// montaje: cascada por bloque (título y hora juntos) para que los 3 estén enteros en 8,21 y quietos ~0,8 s hasta el latigazo
+F("#dia .blq > *", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25, stagger: (i) => Math.floor(i / 2) * 0.08 }, B(13.5));
 F("#dia .blq", { borderLeftColor: "#5C8BAE" }, { borderLeftColor: "#9CC3E0", duration: 0.15, yoyo: true, repeat: 1, stagger: 0.1 }, B(13.5));
 F("#dia", { scale: 1 }, { scale: 1.015, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(14));
 TL.to("#dia", { rotationY: -1, duration: B(15.5) - B(14) - 0.3, ease: "sine.inOut" }, B(14) + 0.3);
@@ -355,16 +356,19 @@ F("#pc", { scale: 1 }, { scale: 2.2, duration: 0.14, ease: "power2.out" }, B(16)
 TL.to("#pc", { scale: 1.4, duration: 0.3, ease: "back.out(2)" }, B(16) + 0.14);
 F("#onda16", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 7, duration: 0.6, ease: "power2.out" }, B(16));
 F("#ley", { opacity: 0, y: 20, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25 }, B(16));
-F("#t4", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(16));
-F("#t4", { x: 0 }, { x: 6, duration: 0.03, repeat: 7, yoyo: true, ease: "none" }, B(16) + 0.28);
-F("#t4", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(17) - 0.03);
+// montaje: entrada de 0,2 s y sin temblor después → titular y leyenda enteros y QUIETOS de 9,46 a 10,30 (0,84 s).
+// El golpe de B17 (9,81) lo marca el punto coral, no el titular, para que el texto no se mueva mientras se lee.
+F("#t4", { opacity: 0, scale: 1.4, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, B(16));
+F("#pc", { scale: 1.4 }, { scale: 1.9, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, B(17) - 0.03);
 
 // ════ ESCENA 5 · recompensa (B18-B20) ════
-TL.to("#t4", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.22, ease: "power2.in" }, B(18) - 0.18);
-TL.to("#camMes", { scale: 1, x: 0, y: 0, duration: 0.32, ease: "power2.in" }, B(18) - 0.25);
-TL.to("#mes", { scale: 0.78, y: 300, rotationX: 14, filter: "blur(16px)", opacity: 0.16, duration: 0.32, ease: "power2.in" }, B(18) - 0.25);
-F("#h1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25 }, B(18) + 0.02);
-F("#g1, #g2", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25, stagger: 0.05 }, B(18) + 0.15);
+// montaje: el giro sale y la tarjeta cae a la vez (B18 − 0,12); «¿Has acertado?» y «Guárdalo…» entran juntos en B18
+// para que la recompensa quede entera y quieta de 10,72 a 11,53 (0,81 s).
+TL.to("#t4", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.2, ease: "power2.in" }, B(18) - 0.12);
+TL.to("#camMes", { scale: 1, x: 0, y: 0, duration: 0.3, ease: "power2.in" }, B(18) - 0.12);
+TL.to("#mes", { scale: 0.78, y: 300, rotationX: 14, filter: "blur(16px)", opacity: 0.16, duration: 0.3, ease: "power2.in" }, B(18) - 0.12);
+F("#h1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22 }, B(18));
+F("#g1, #g2", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.04 }, B(18) + 0.04);
 F("#bookF", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.15, ease: "power2.out" }, B(19) - 0.05);
 F("#book", { scale: 1 }, { scale: 1.25, duration: 0.12, ease: "power2.out" }, B(19));
 TL.to("#book", { scale: 1, duration: 0.3, ease: "back.out(3)" }, B(19) + 0.12);
@@ -383,20 +387,21 @@ F("#punto", { opacity: 0, x: rBook.cx - 17, y: rBook.cy - 17, scale: 1.6, backgr
 F("#punto", { x: rBook.cx - 17, y: rBook.cy - 17 }, { x: dotX, y: dotY, duration: 0.35, ease: "latigo" }, B(20) + 0.15);
 F("#punto", { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.17, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(20) + 0.15);
 F("#punto", { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(21));
+// montaje: cierre medio beat antes que en la animación (letras B20,5 · lema B21 con el aterrizaje · píldora y «3 días gratis» B21,5)
+// → cierre ENTERO y QUIETO de 12,72 a 13,85 (1,13 s). Fuera el latido final del punto: el cierre no se mueve.
 const sp = new SplitText("#wm", { type: "chars" });
 gsap.set(sp.chars.slice(0, 5), { opacity: 0 });
-F(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, stagger: 0.04 }, B(20.6));
-F("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35 }, B(21.5));
-F("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, B(22));
-F("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B(22) + 0.12);
-F("#punto", { scale: 1 }, { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(24) - 0.09);
+F(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, stagger: 0.04 }, B(20.5));
+F("#lema", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35 }, B(21));
+F("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, B(21.5));
+F("#gratis", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, B(21.5) + 0.1);
 TL.to({}, { duration: 0.01 }, 13.84);
 window.DUR = 13.85;
 
 // ── el dedo: se posa en el 16 y pulsa en B13 ──
 const r16 = (() => { TL.seek(B(13) - 0.02, false); const r = $("#d16").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })();
 TL.seek(0, false);
-F("#dedo", { opacity: 0, x: r16.x + 220, y: r16.y + 420, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, x: r16.x + 6, y: r16.y + 10, scale: 1, filter: "blur(0px)", duration: 0.4 }, B(12.4));
+F("#dedo", { opacity: 0, x: r16.x + 220, y: r16.y + 420, scale: 1.2, filter: "blur(12px)" }, { opacity: 1, x: r16.x + 6, y: r16.y + 10, scale: 1, filter: "blur(0px)", duration: 0.3 }, B(12.2));   // montaje: posado en 7,37, antes de hundirse (7,43)
 TL.to("#dedo", { scale: 0.85, duration: 0.08, ease: "power2.in" }, B(13) - 0.08)
   .to("#dedo", { scale: 1, duration: 0.2, ease: "back.out(3)" }, B(13));
 F("#anillo", { opacity: 0.95, x: r16.x + 6, y: r16.y + 10, scale: 0.6 }, { opacity: 0, x: r16.x + 6, y: r16.y + 10, scale: 2.8, duration: 0.45, ease: "power2.out" }, B(13));
@@ -423,12 +428,12 @@ window.SFX = [
   { t: B(13.5), s: "pop", v: 0.45 },                // los 3 bloques
   { t: B(15.5) - 0.14, s: "whoosh_corto", v: 0.50 },// baja la hoja, latigazo al 16
   { t: B(16), s: "impacto", v: 0.60 },              // «¿Y el examen?»
-  { t: 10.30 - 0.44, s: "whoosh_grave", v: 0.50 },  // la tarjeta cae hacia atrás
-  { t: B(18) + 0.15, s: "pop", v: 0.40 },           // «Guárdalo para el domingo que viene.»
+  { t: B(18) - 0.12 + 0.15 - 0.44, s: "whoosh_grave", v: 0.50 },  // la tarjeta cae hacia atrás (pico a mitad de la caída)
+  { t: B(18) + 0.04, s: "pop", v: 0.40 },           // «¿Has acertado? Guárdalo para el domingo que viene.»
   { t: B(19), s: "pop_agudo", v: 0.60 },            // el marcador se rellena
   { t: B(20) - 0.24, s: "whoosh", v: 0.80 },        // sale todo, el punto vuela
   { t: B(20) + 0.50 - 0.19, s: "brillo", v: 0.60 }, // el punto aterriza en «Renna.»
-  { t: B(22), s: "pop", v: 0.55 },                  // píldora «Ya en el App Store»
+  { t: B(21.5), s: "pop", v: 0.55 },                // píldora «Ya en el App Store»
 ];
 window.listo = true;
 }

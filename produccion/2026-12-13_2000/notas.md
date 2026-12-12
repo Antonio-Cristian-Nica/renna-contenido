@@ -98,3 +98,27 @@ Todos se leen enteros en el fotograma 0 y dejan la tensión abierta hasta la res
 - **Cierre:** las letras de «Renna» empiezan en B20,6 (≈ 11,84) y el punto aterriza en B21. Si montaje lo quiere exacto en B21, hay que retrasar 0,2 s.
 - **En la cortina,** el punto de luz y la franja salen en x = 500 (centro de la zona segura), no en 540.
 - **Para el encargado:** comprobar el mp4 con música, sobre todo el tick solo en el silencio de 5,84.
+
+## Edición · montaje y ritmo
+**Comprobación de beats.** `BT` de la escena = beats de `musica.json` − 4,05, uno a uno (0,06 … 13,64): coinciden. Golpes fuertes desplazados: 0,06 · 1,24 · 1,96 · 4,24 · 5,03 · 6,19 · 7,51 · 8,07 · 9,81 · 10,58 · 11,04 · 13,55 · 13,92. Todos los cortes, palabras, etiquetas y latigazos caen en B(n) enteros o en medios beats (B6,5, B7,5, B11,5, B13,5, B15,5, B20,5, B21,5).
+**Silencio real** (RMS de la pista cada 50 ms): la música cae en 5,55, el silencio va de 5,75 a 6,10 (RMS ≈ 0,05, frente a 0,35) y el golpe de vuelta llega en 6,15-6,20. La absorción (5,55-5,85) acompaña la caída. La franja de luz (5,84) cae dentro del silencio. Nada del caos queda visible tras 5,85.
+**Final:** el RMS tiene su mínimo en 13,80-13,85 y el golpe siguiente es el de 13,92. `DUR = 13,85` está bien: final de frase y sin cortar ningún golpe.
+
+**Cambios** (cada uno comentado con «montaje:» en `escena.html`):
+- **Cortina:** la apertura completa ahora dura `R − B10 − 0,12` y la luz termina de encenderse justo en el golpe de vuelta, 6,20 (antes, en 6,26).
+- **Dedo:** entra en B12,2 en 0,3 s y se posa en 7,37. Antes seguía en vuelo cuando empezaba a hundirse (7,43).
+- **4a:** los bloques entran en cascada por bloque (título y hora juntos, 0,08 s entre bloques) y no por línea. Los 3 están enteros en 8,21 y quietos hasta el latigazo de 8,98 (0,77 s; legibles desde ≈ 7,9).
+- **Giro:** «¿Y el examen?» entra en 0,2 s (`power3.out`). Le he quitado el temblor posterior y el pulso de B17. El golpe de 9,81 lo marca ahora el punto coral del 16 (1,4 → 1,9 → 1,4). El titular sale en B18 − 0,12, a la vez que la tarjeta cae. **Queda entero y quieto de 9,46 a 10,30 (0,84 s**; antes, ≈ 0,5 s con movimiento).
+- **Recompensa:** «¿Has acertado?» entra en B18, y «Guárdalo para / el domingo que viene.» en B18 + 0,04/0,08, con 0,22 s (antes iba en B18 + 0,15). **Queda entera y quieta de 10,72 a 11,53 (0,81 s**; antes, 0,66 s).
+- **Cierre:** las letras entran en B20,5, el lema en B21 (con el aterrizaje del punto), y la píldora y «3 días gratis» en B21,5 (antes, en B22). **Cierre entero y quieto de 12,72 a 13,85 (1,13 s**; antes, 0,85 s). He quitado el latido final del punto para que el cierre no se mueva.
+- **SFX recolocados con su animación:** el whoosh_grave tiene su pico a mitad de la caída de la tarjeta, el pop de la recompensa va en B18 + 0,04 y el pop de la píldora, en B21,5. El brillo sigue en el aterrizaje (12,03).
+
+**Comprobado en `/tmp/claude-0/prueba_2000.mp4`** (30 fps, chill_1 con `--inicio 4.05`, 13,87 s) y en las 4 hojas de `pelicula`. Fotogramas sueltos en 0 · 5,70 · 5,90 · 6,05 · 6,20 · 8,25 · 8,90 · 9,46 · 10,0 · 10,28 · 10,5 · 10,72 · 11,4 · 12,72 · 13,8:
+- el gancho está entero en t = 0;
+- los latigazos llevan blur (rueda del reloj, palabras, hoja arriba y abajo, cámara al 16, caída de la tarjeta, vuelo del punto);
+- no hay huecos muertos ni nada que aparezca antes de tiempo;
+- todo el texto está dentro de y 250-1500 y x 60-940 (la leyenda con zoom queda en y ≈ 1375).
+
+**Para el encargado:**
+- los tiempos de lectura quedan justos pero dentro de lo pedido (0,77-0,84 s quietos) porque la duración está fijada por la frase musical (13,85);
+- si hace falta más aire, la palanca es la del revisor: quitar «¿Has acertado?».

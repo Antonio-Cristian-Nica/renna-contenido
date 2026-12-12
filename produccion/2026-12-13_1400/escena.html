@@ -136,8 +136,8 @@
   #dedo .an { position:absolute; inset:-3px; border-radius:50%; border:3px solid rgba(255,255,255,.9); opacity:0; }
 
   /* pegatina y píldora */
-  #pega { position:absolute; left:552px; top:262px; padding:14px 24px; border-radius:30px; background:#0B0B0B; color:#FFFFFF; font:600 30px Inter; letter-spacing:-.3px;
-          white-space:nowrap; transform:rotate(5deg); z-index:28; opacity:0; box-shadow:0 14px 30px rgba(20,25,45,.25); }
+  #pega { position:absolute; left:500px; top:444px; padding:14px 24px; border-radius:30px; background:#0B0B0B; color:#FFFFFF; font:600 30px Inter; letter-spacing:-.3px;
+          white-space:nowrap; transform:rotate(3deg); z-index:28; opacity:0; box-shadow:0 14px 30px rgba(20,25,45,.25); }
   #pilW { position:absolute; left:60px; width:880px; top:1150px; text-align:center; z-index:35; }
   #pil { display:inline-flex; align-items:center; gap:22px; padding:28px 44px 28px 34px; border-radius:48px; background:#FFFFFF; color:#0B0B0B; font:600 62px/1 "Inter Display";
          letter-spacing:-2px; white-space:nowrap; box-shadow:0 40px 90px rgba(172,88,226,.25), 0 8px 20px rgba(40,50,90,.08); opacity:0; }
@@ -175,7 +175,7 @@
 
   <div class="tit" id="tt1">Con candado,<br><span class="mor">no se mueve.</span></div>
   <div class="tit" id="tt2">Lo pones una vez.<br>Se repite <span class="mor">cada semana.</span></div>
-  <div class="tit" id="tt3">Cuéntale el imprevisto<br><span class="mor">en voz alta.</span></div>
+  <div class="tit" id="tt3" style="top:522px">Cuéntale el imprevisto<br><span class="mor">en voz alta.</span></div>
 
   <div id="pilW"><div id="pil">
     <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="29" fill="#AC58E2"/><path id="pilCk" d="M17 30l8 8 16-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>
@@ -243,7 +243,7 @@ $("#tarj").innerHTML = `
   <div class="r2"><div class="mes">Diciembre<br>2026</div><div class="fls"><span>‹</span><span>›</span></div></div>
   <div class="seg"><div class="on">Todo</div><div>Fechas clave</div></div>
   <div id="mesG"><div class="cab7">${"LMXJVSD".split("").map((d) => `<div>${d}</div>`).join("")}</div>
-  ${semanas.map((s, i) => `<div class="fila7" id="sem${i}">${i > 0 ? `<div class="franja" style="width:calc(${5 / 7 * 100}% - 12px)"></div>` : ""}${s.map((d, j) => {
+  ${semanas.map((s, i) => `<div class="fila7" id="sem${i}">${i > 0 ? `<div class="franja" style="width:calc(${(i === 4 ? 4 : 5) / 7 * 100}% - 12px)"></div>` : ""}${s.map((d, j) => {
       const gris = Array.isArray(d), n = gris ? d[0] : d, hoy = !gris && n === 13;
       return `<div class="c${gris ? " g" : ""}${hoy ? " hoy" : ""}">${hoy ? `<span>${n}</span>` : n}${i > 0 && j < 5 && !gris ? "<i></i>" : ""}</div>`; }).join("")}</div>`).join("")}</div>
   <div id="leyenda"><span id="lyA"><b style="background:#F2A03D"></b>Comida</span><span id="lyB" style="opacity:0"><b style="background:#4A8FC0"></b>Clase</span></div>`;
@@ -284,6 +284,7 @@ const centro = (s) => { const r = rect(s); return [r.left + r.width / 2, r.top +
 const M_REP = { x: 0, y: 0, scale: 1.15, rotationX: 4, rotationY: -6, rotationZ: 0 };
 const T_REP = { x: 0, y: 0, scale: 1, rotationX: 4, rotationY: -6 };
 gsap.set(["#m1", "#m3"], M_REP); gsap.set("#tarj", T_REP);
+gsap.set("#m3", { y: 40 });   // 3/3: el móvil baja 40 px para dejar sitio a la pegatina entre el contador y el titular
 const pHablar = centro("#sgH");
 gsap.set("#pC", { opacity: 1 }); const pResu = centro("#resu"); gsap.set("#pC", { opacity: 0 });
 const pChip = centro("#chH");
@@ -353,14 +354,15 @@ titIn("#tt1", B(3) + 0.08);
 TL.fromTo("#m1", { opacity: 1, y: 1100, rotationX: 14, rotationY: -6, filter: BL(24) },
                  { y: 0, rotationX: 4, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(3));
 // B4: el día se reordena solo; los bloques con candado, quietos
-TL.to(["#bqE", "#bqM"], { scale: 1.03, boxShadow: "0 16px 30px rgba(0,0,0,.6)", duration: 0.12, ease: "power2.out" }, B(4) - 0.1)
-  .to("#bqE", { y: hy(15.5) - hy(11.5), duration: 0.4, ease: "latigo" }, B(4))
-  .to("#bqM", { y: hy(13) - hy(14), duration: 0.4, ease: "latigo" }, B(4))
-  .to(["#bqE", "#bqM"], { filter: BL(8), duration: 0.2, ease: "power2.in" }, B(4))
-  .to(["#bqE", "#bqM"], { filter: BL(0), duration: 0.2, ease: "power2.out" }, B(4) + 0.2)
-  .to(["#bqE", "#bqM"], { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.2 }, B(4) + 0.4)
-  .to(["#eA", "#mA"], { opacity: 0, duration: 0.15 }, B(4) + 0.2)
-  .to(["#eB", "#mB"], { opacity: 1, duration: 0.15 }, B(4) + 0.25);
+const t4 = B(4) - 0.17;
+TL.to(["#bqE", "#bqM"], { scale: 1.03, boxShadow: "0 16px 30px rgba(0,0,0,.6)", duration: 0.12, ease: "power2.out" }, t4 - 0.1)
+  .to("#bqE", { y: hy(15.5) - hy(11.5), duration: 0.36, ease: "latigo" }, t4)
+  .to("#bqM", { y: hy(13) - hy(14), duration: 0.36, ease: "latigo" }, t4)
+  .to(["#bqE", "#bqM"], { filter: BL(10), duration: 0.17, ease: "power2.in" }, t4)
+  .to(["#bqE", "#bqM"], { filter: BL(0), duration: 0.19, ease: "power2.out" }, B(4))
+  .to(["#bqE", "#bqM"], { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.2 }, B(4) + 0.2)
+  .to(["#eA", "#mA"], { opacity: 0, duration: 0.12 }, B(4) - 0.05)
+  .to(["#eB", "#mB"], { opacity: 1, duration: 0.12 }, B(4));
 // B5: los candados laten y sueltan su anillo morado
 TL.to(["#lk1", "#lk2"], { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(5))
   .fromTo(["#lk1 .ring", "#lk2 .ring"], { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, B(5));
@@ -388,7 +390,7 @@ latigoIzq(["#tarj", "#tt2"], B(11) - 0.12);
 rueda("#d2", "#d3", B(11));
 titIn("#tt3", B(11) + 0.08);
 TL.fromTo("#m3", { opacity: 1, x: 1300, rotationY: -14, filter: BL(24) }, { x: 0, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(11) - 0.06)
-  .fromTo("#pega", { opacity: 0, scale: 0, rotation: 5 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.3, ease: "back.out(3)", immediateRender: false }, B(11.5));
+  .fromTo("#pega", { opacity: 0, scale: 0, rotation: 3 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.3, ease: "back.out(3)", immediateRender: false }, B(11.5));
 // B12: toque en «Hablar»
 toque(pHablar[0], pHablar[1], B(12), B(13) - 0.1);
 TL.to("#m3 #psg", { x: "100%", duration: 0.25, ease: "suave" }, B(12))
@@ -400,7 +402,7 @@ document.querySelectorAll("#onda b").forEach((b, i) => {
 });
 // B13: la transcripción, palabra a palabra
 document.querySelectorAll("#trans span").forEach((w, i) => {
-  TL.fromTo(w, { opacity: 0, filter: BL(8) }, { opacity: 1, filter: BL(0), duration: 0.2, immediateRender: false }, B(13) + i * 0.09);
+  TL.fromTo(w, { opacity: 0, filter: BL(8) }, { opacity: 1, filter: BL(0), duration: 0.2, immediateRender: false }, B(13) + i * 0.07);
 });
 // B15: «Un segundo…» (valle de la música)
 TL.to("#pA", { opacity: 0, filter: BL(8), duration: 0.2 }, B(15) - 0.05)
@@ -423,26 +425,28 @@ TL.to("#lk3", { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power
   .to("#pilW", { y: -12, scale: 1.04, duration: B(19) - 0.12 - B(17), ease: "sine.inOut" }, B(17));
 
 // ── 5 · marcador (B19-11,36) ──
-const t19 = B(19) - 0.12;
-TL.to("#m3", { scale: "-=0.2", y: "+=200", opacity: 0, filter: BL(20), duration: 0.35, ease: "power3.in" }, t19)
-  .to("#tt3", { scale: 0.8, y: "+=120", opacity: 0, filter: BL(20), duration: 0.22, ease: "power3.in" }, t19 - 0.04)
-  .to(["#pilW", "#pega"], { y: "-=260", opacity: 0, filter: BL(20), duration: 0.25, ease: "power3.in" }, t19 - 0.04)
+const t19 = B(19) - 0.12, t185 = B(18.5) - 0.02;
+TL.to("#m3", { scale: "-=0.2", y: "+=260", duration: 0.32, ease: "power3.in" }, t185)
+  .to("#m3", { opacity: 0, filter: BL(24), duration: 0.24, ease: "power2.in" }, t185)
+  .to("#tt3", { scale: 0.8, y: "+=120", opacity: 0, filter: BL(20), duration: 0.2, ease: "power2.in" }, t185)
+  .to("#pilW", { scale: 0.8, y: "+=220", opacity: 0, filter: BL(20), duration: 0.24, ease: "power2.in" }, t185 + 0.03)
+  .to("#pega", { y: "-=160", opacity: 0, filter: BL(20), duration: 0.2, ease: "power2.in" }, t185)
   .to("#cont", { y: Y_MARC, scale: S_MARC, duration: 0.4, ease: "latigo" }, t19 - 0.04);
 rueda("#d3", "#us", B(19));
 TL.fromTo("#preg", { opacity: 0, scale: 1.3, filter: BL(28) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.32, immediateRender: false }, B(19) + 0.08)
   .to("#b2", { backgroundColor: "#CFC7FF", duration: 0.5 }, B(19))
   .fromTo("#dime", { opacity: 0, y: 30, filter: BL(12) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3, immediateRender: false }, B(20))
   // la pausa del quiz: solo parpadea el «_»
-  .set("#us", { opacity: 0 }, 10.62).set("#us", { opacity: 1 }, 10.87).set("#us", { opacity: 0 }, 11.12).set("#us", { opacity: 1 }, 11.3);
+  .set("#us", { opacity: 0 }, B(21)).set("#us", { opacity: 1 }, B(21.5)).set("#us", { opacity: 0 }, B(22)).set("#us", { opacity: 1 }, 11.28);
 
 // ── 6 · cierre: el «_» se hace punto teal y vuela a «Renna.» ──
-TL.to(["#preg", "#contIn", "#dime"], { y: "-=220", opacity: 0, filter: BL(16), duration: 0.2, ease: "power2.in", stagger: 0.02 }, VUELTA - 0.04)
+TL.to(["#preg", "#contIn", "#dime"], { y: "-=220", opacity: 0, filter: BL(18), duration: 0.16, ease: "power2.in", stagger: 0.02 }, VUELTA - 0.04)
   .set("#us", { opacity: 0 }, VUELTA)
   .fromTo("#punto", { opacity: 1, x: rUs.left, y: rUs.top, width: rUs.width, height: rUs.height, borderRadius: rUs.height / 2, backgroundColor: "#AC58E2" },
                     { x: dotX, y: dotY, width: 34, height: 34, borderRadius: 17, backgroundColor: "#24B6A9", duration: 0.44, ease: "latigo", immediateRender: false }, VUELTA)
   .to("#b2", { backgroundColor: "#D8D2FF", duration: 0.6 }, VUELTA);
 const sp = new SplitText("#wm", { type: "chars" });
-TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, VUELTA + 0.12)
+TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, VUELTA + 0.16)
   .fromTo("#lema", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.45, immediateRender: false }, B(24))
   .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, B(25))
   .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, B(26))
@@ -459,7 +463,7 @@ window.SFX = [
   fx(B(1), "impacto", 0.45),                       // late el «3» y entra «Ve contando.»
   fx(B(3) + 0.08, "whoosh", 0.8),                  // el gancho sale y el «3» vuela al contador (mitad del latigazo)
   fx(B(3) + 0.25, "pop_agudo", 0.5),               // el contador marca 1/3
-  fx(B(4) + 0.2, "swoosh_entra", 0.4),             // Estudio y Comida se recolocan solos
+  fx(B(4), "swoosh_entra", 0.4),             // Estudio y Comida se recolocan solos
   fx(B(5), "pop", 0.4),                            // laten los candados
   fx(B(7) + 0.05, "whoosh_corto", 0.6),            // latigazo de salida
   fx(B(7) + 0.1, "pop_agudo", 0.5),                // 2/3
@@ -473,7 +477,7 @@ window.SFX = [
   fx(B(15) + 0.05, "tick", 0.35),                  // «Un segundo…»
   fx(B(16), "impacto", 0.6), fx(B(16) + 0.2, "check", 0.55),   // píldora «0 importantes borrados» y su check
   fx(B(17), "tick", 0.35),                         // anillo en «Gimnasio»
-  fx(B(19) + 0.05, "whoosh", 0.8),                 // sale la 3/3 y el contador baja al centro
+  fx(B(19) - 0.05, "whoosh", 0.8),                 // sale la 3/3 (B18,5) y el contador baja al centro
   fx(B(19) + 0.12, "impacto", 0.55),               // «¿Cuántas sabías? _/3»
   fx(B(20), "pop", 0.45),                          // «Dímelo en comentarios.»
   // 10,40-11,32: silencio (pausa del quiz)
