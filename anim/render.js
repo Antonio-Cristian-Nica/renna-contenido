@@ -79,14 +79,16 @@ function servidor() {
 
   // 1) vídeo sin audio desde los fotogramas; 2) se le añade la música en otra pasada
   const musica = opt("musica"), inicio = opt("inicio", "0");
-  const mudo = salida.replace(/\.mp4$/, "") + ".mudo.mp4";
-  const proc = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
+  // --solo-audio <video.mp4>: no vuelve a dibujar; reutiliza la imagen de un render anterior y solo rehace el audio
+  const soloAudio = opt("solo-audio");
+  const mudo = soloAudio ? path.resolve(soloAudio) : salida.replace(/\.mp4$/, "") + ".mudo.mp4";
+  const proc = soloAudio ? { stdin: { write: () => true, end: () => {}, on: () => {}, once: () => {} }, on: (e, cb) => cb(0) } : spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
     "-c:v", "libx264", "-preset", "medium", "-b:v", "8000k", "-maxrate", "10000k", "-bufsize", "16000k",
     "-pix_fmt", "yuv420p", "-r", String(FPS), mudo], { stdio: ["pipe", "inherit", "inherit"] });
   const fin = new Promise((r) => proc.on("exit", (c) => r(c)));
   proc.stdin.on("error", () => {});
   const total = Math.round(DUR * FPS);
-  for (let f = 0; f < total; f++) {
+  for (let f = 0; f < (soloAudio ? 0 : total); f++) {
     if (f % 90 == 0) console.error(`fotograma ${f}/${total}`);
     await seek(f / FPS);
     const buf = await page.screenshot({ type: "jpeg", quality: 94 });
@@ -121,7 +123,7 @@ function servidor() {
     }
     ff.push("-c:v", "copy", "-movflags", "+faststart", salida);
     code = require("child_process").spawnSync("ffmpeg", ff, { stdio: "inherit" }).status;
-    fs.rmSync(mudo, { force: true });
+    if (!soloAudio) fs.rmSync(mudo, { force: true });
   }
   if (code) { console.error("ffmpeg falló"); process.exit(1); }
   console.log("ok", path.basename(salida), DUR.toFixed(1) + "s", (fs.statSync(salida).size / 1e6).toFixed(1) + "MB");
