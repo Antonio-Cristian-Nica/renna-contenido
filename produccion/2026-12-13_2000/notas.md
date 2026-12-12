@@ -72,3 +72,29 @@ Todos se leen enteros en el fotograma 0 y dejan la tensión abierta hasta la res
 - **Tiempos de lectura** (comprobar en la película): bloques del miércoles ≈ 1 s; giro ≥ 0,75 s quieto; «Guárdalo para el domingo que viene.» quieto de 10,82 a 11,55; cierre completo de 12,75 a 13,85. Si la recompensa se queda corta, la opción es quitar `¿Has acertado?` y subir «Guárdalo…» a 96 px. **No se recorta el cierre.**
 - **Distinto de las 14:00** (mismo día, también reto): aquí no hay contador, ni lista, ni «_/3», ni «en comentarios». El CTA es **guardar**, no comentar.
 - Caos: los 5 fragmentos no tienen que leerse todos, pero 2 delante sí (`¿era el jueves?`, `mañana lo miro`). Fantasmas en gris, sin saturar.
+
+## Edición · animación
+**Qué he hecho** (`escena.html`, 13,85 s, chill_1 desde 4,05; B(n) interpola los beats reales de `musica.json` − 4,05, R = 6,20):
+- **Escena 1:** fotograma 0 con `RETO`, «Di qué tienes / el miércoles.» (126 px, ajustado por código a ≤ 860 px), «Sin mirar el móvil.» y el reloj en «3», todo nítido y sin entrada. El arco coral se vacía en sentido horario de B0 a B6 (lineal); el 2 y el 1 ruedan con blur en B2 y B4 y el anillo late. La cámara empuja de 1 a 1,03.
+- **Escena 2 (oscuro):** el reloj revienta; las palabras del gancho salen disparadas con `renna.rng(13)`; «¿Nada?» con temblor y «Normal.». Los 5 fragmentos van a 3 profundidades (blur 1–10), con deriva que acelera en B9, más 8 «fantasmas» ilegibles y una cámara con mareo suave (rotateZ ±0,8°).
+- **Cortina:** a las 5,55 todo se absorbe hacia un punto de luz en (500, 900). En B10 (silencio) el claro se abre con `clip-path`: primero una franja de 8 px y luego se abre en vertical. «Domingo, 19:00.» entra con la luz y «La semana, colocada.» en R.
+- **Escena 3:** vista mes calcada de `calendario_mes.jpg` (chips `Ritual 19:00` y `Horario`, `Todo | Fechas clave` fijo en Todo, cuadrícula 30 nov–3 ene, hoy 13 con baldosa clara). En R se enfoca. En B11 se ilumina el chip, en B11,5 se dibuja la banda 14–20 y en B12 caen los puntos gris azulado más el punto coral del 16. El dedo se posa en el 16.
+- **4a · vista Día:** hoja calcada de `dia_bloques.jpg` (tirador, ‹ ›, botón +, subtítulo real y eje 09:00/10:00/17:00/18:00/19:00/20:45). Tiene 3 bloques en gris azulado (#1C2731, barra #5C8BAE) que se encienden en cascada. Debajo, «Tu miércoles:».
+- **4b · giro:** latigazo de cámara a la cuadrícula (×1,25, la tarjeta se endereza y la cabecera se desenfoca como profundidad de campo). El punto coral estalla con una onda, aparece la leyenda «● Examen de inglés / Fecha clave · mié 16» (48 px de base → 60 px efectivos) y «¿Y el examen?» en coral de 120 px, dentro de la tarjeta oscura. Se ve quieto de ≈9,6 a 10,2.
+- **5 · recompensa:** la tarjeta cae hacia atrás (desenfocada, al 16 %). Entran «¿Has / acertado?» (130 px) y «Guárdalo para / el domingo que viene.», con el icono de guardar, que se rellena de abajo arriba en B19 con un pop.
+- **6 · cierre:** textos fijos de modelo-pro. El marcador se convierte en el punto teal y vuela al punto de «Renna.». Píldora en B22 y CTA completa y quieta de ≈12,8 a 13,85.
+- **`window.SFX`:** primera versión con los 24 efectos de la tabla del guion, adelantados a su pico (whoosh +0,24, whoosh_corto +0,14, whoosh_grave +0,44, swoosh_entra +0,35, riser +1,48, brillo +0,19). El tick de B10 suena solo, en el silencio.
+- **Revisado con `pelicula`, hoja a hoja.** He corregido:
+  - la hoja del día, que asomaba por abajo;
+  - el dedo, que cruzaba la hoja al subir;
+  - el zoom del giro: a ×1,45 cortaba la columna D;
+  - «¿Y el examen?», que quedaba a caballo del borde de la tarjeta;
+  - el solape entre el giro y «¿Has acertado?»;
+  - el fragmento de la derecha, que se salía de x = 940.
+
+**Desviaciones del guion y dudas para montaje y sonido**
+- **Giro:** el zoom es ×1,25 y no ×1,7, para que no se corte la cuadrícula. El titular va dentro de la tarjeta (y ≈ 384) para no quedarse a medias sobre el borde.
+- **Recompensa:** «¿Y el examen?» sale en B18 − 0,18 y la tarjeta cae en B18 − 0,25, un poco antes que en el guion, para que no se pise con «¿Has acertado?». Por eso el giro queda quieto ≈ 0,6 s, no 0,75.
+- **Cierre:** las letras de «Renna» empiezan en B20,6 (≈ 11,84) y el punto aterriza en B21. Si montaje lo quiere exacto en B21, hay que retrasar 0,2 s.
+- **En la cortina,** el punto de luz y la franja salen en x = 500 (centro de la zona segura), no en 540.
+- **Para el encargado:** comprobar el mp4 con música, sobre todo el tick solo en el silencio de 5,84.

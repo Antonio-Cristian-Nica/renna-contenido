@@ -62,3 +62,23 @@ Todos tienen que leerse enteros en el fotograma 0 y encajar con la estructura 1/
 - **Duración 14,70 s;** `immediateRender: false` en los `fromTo` posteriores. Datos inventados; nada de las capturas (ni «Trabajo», ni «Peluquería», ni las sugerencias del asistente).
 
 **Estado: `guion-ok`.**
+
+## 2026-12-12 · Edición · animación
+
+**Qué he hecho (`escena.html`, 14,70 s, langease desde 16,51):**
+- Estructura de `modelo-pro` (fondo con manchas que respiran, `B(n)` sobre la tabla `BT` del guion, latigazos con blur, cierre fijo) y kit `renna-ui`.
+- **Fotograma 0:** «¿Cuántas de estas / 3 / sabías?» entero, opacidad 1 y sin blur (solo respira 1,05 → 1). Ajuste automático para que ninguna línea pase de 830 px.
+- **«3» → «/3»:** un clon del «3» gigante viaja (medido con `getBoundingClientRect`) y se encoge hasta el «3» del contador, de morado a gris, con blur en tránsito. El contador rueda 1 → 2 → 3 → «_» (sale arriba con blur, entra desde abajo, pop de escala).
+- **1/3:** vista día recreada de `dia_bloques.jpg` (lunes 14 dic): Estudio y Comida se recolocan solos en B4 (blur, sombra); los dos candados quietos y con anillo morado en B5; empuje lento hacia «Clase · Química».
+- **2/3:** tarjeta del Calendario de `calendario_mes.jpg` (diciembre 2026 real, 13 marcado); dedo en «Horario» (chip se invierte, icono gira), franja azul idéntica fila a fila + puntos, leyenda «Comida» → «Clase».
+- **3/3:** hoja del asistente (`imprevisto_1`), pegatina «la que casi nadie sabe», toque en «Hablar» (píldora que se desliza, onda de 24 barras con semilla), transcripción palabra a palabra, «Un segundo…» con checks amarillos nativos, «Así quedaría hoy» y píldora blanca «✓ 0 importantes borrados» que sale de la línea de resumen con el móvil desenfocado detrás; anillo en «Gimnasio» en B17.
+- **Marcador:** el contador baja al centro (×1,9), «¿Cuántas sabías?» + «Dímelo en comentarios.»; en el silencio solo parpadea el «_». En 11,36 el «_» se hace punto teal y vuela a «Renna.»; lema B24, píldora B25, «3 días gratis» B26, el punto late en B27 y B28.
+- **`window.SFX`** (primera versión): la tabla del guion, con cada .wav adelantado lo que tarda en llegar a su pico (función `fx`). Nada suena en el silencio 10,69-11,32 (el whoosh de la vuelta arranca en 11,32).
+- Revisado con `pelicula` (las 4 hojas) y fotogramas sueltos (0; 1,5-1,8; 9,6-9,9; 11,4-11,9): corregido el «1» que asomaba sobre el gancho, la salida del titular de la 3/3 que se solapaba con «¿Cuántas sabías?», el «/3» que seguía visible cuando entraba «Renna», la transcripción completa (que se veía solo 0,1 s) y la pegatina (por encima de y=250).
+
+**Dudas para montaje y encargado:**
+- El móvil está centrado en x=500 (no en 540 como pone el guion) para que todo quede dentro de x 60-940.
+- La pegatina tapa un poco la esquina del último «3» del «3/3» (es lo que pide el guion); el «3/3» se sigue leyendo. Si molesta, se puede bajar a y≈440, entre el contador y el titular.
+- Los cruces de 0,1-0,15 s en 9,7 (el «/3» bajando por delante del móvil que cae) y en 11,45 (el «/3» saliendo mientras entra la «R») son de movimiento; conviene mirarlos en el mp4 a 60 fps.
+- La franja de la última fila (28-31) cubre también el «1» de enero, en gris y sin punto, para que la franja sea idéntica en todas las filas como pide el guion.
+- Los adelantos de los efectos están calculados con los picos de las notas del 12-12; montaje y sonido deberían comprobarlos en el mp4 con música.

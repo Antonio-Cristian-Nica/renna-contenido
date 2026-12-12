@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- 2026-12-13 14:00 · Formato 5 · «¿Cuántas de estas 3 sabías?» (1/3 candado · 2/3 Horario · 3/3 imprevisto por voz · marcador _/3)
+     Música: anim/musica/langease.mp3 desde inicio_musica 16,51 -> BT = beats de musica.json − 16,51 (tabla del guion).
+     Fondo claro como modelo-pro, acento único morado #AC58E2 (fuera del móvil); dentro del móvil, colores nativos de la app.
+     Transiciones con intención: el «3» del gancho se convierte en el «/3» del contador; el «_» del marcador, en el punto de «Renna.».
+     Sin 3D (2,5D con CSS). Datos inventados: lunes 14 dic, Clase · Química, Estudio · tema 4, Tutoría 17:00, Gimnasio. -->
+<link rel="stylesheet" href="../../anim/lib/renna.css">
+<link rel="stylesheet" href="../../anim/lib/renna-ui.css">
+<script src="../../anim/vendor/gsap.min.js"></script>
+<script src="../../anim/vendor/SplitText.min.js"></script>
+<script src="../../anim/vendor/CustomEase.min.js"></script>
+<script src="../../anim/lib/renna.js"></script>
+<script src="../../anim/lib/renna-ui.js"></script>
+<style>
+  #stage { background:#F3F5FA; color:#0B0B0B; }
+  .bl { position:absolute; border-radius:50%; filter:blur(120px); }
+  #b1 { width:900px; height:900px; left:-300px; top:-200px; background:#BDEBE5; }
+  #b2 { width:1000px; height:1000px; right:-420px; top:700px; background:#D8D2FF; }
+  #b3 { width:800px; height:800px; left:-200px; bottom:-300px; background:#BCD3FF; }
+  #fondo { position:absolute; inset:0; }
+  .mor { color:#AC58E2; } .gris { color:#9AA0AE; }
+
+  /* 1 · gancho (entero en el fotograma 0) */
+  #gW { position:absolute; inset:0; z-index:30; transform-origin:500px 760px; }
+  .gl { position:absolute; left:60px; width:880px; text-align:center; white-space:nowrap; font-family:"Inter Display"; font-weight:600; color:#0B0B0B; }
+  #h1 { top:330px; font-size:110px; line-height:1; letter-spacing:-5px; }
+  #h2 { top:470px; font-size:560px; line-height:1; letter-spacing:-5px; }
+  #g3 { display:inline-block; color:#AC58E2; text-shadow:0 40px 90px rgba(172,88,226,.18); transform-origin:50% 60%; font-variant-numeric:tabular-nums; }
+  #h3 { top:1030px; font-size:150px; line-height:1; letter-spacing:-5px; }
+  #h4 { top:1250px; font:500 56px/1 Inter; letter-spacing:-1px; color:#5E6472; opacity:0; }
+  #vuela { position:absolute; left:0; top:0; font:600 560px/1 "Inter Display"; letter-spacing:-5px; color:#AC58E2; transform-origin:0 0; z-index:31; opacity:0;
+           font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+  /* contador persistente */
+  #cont { position:absolute; left:60px; width:880px; top:260px; height:200px; text-align:center; z-index:26; transform-origin:500px 100px; transform-origin:50% 50%; }
+  #contIn { display:inline-block; font:600 200px/1 "Inter Display"; letter-spacing:-6px; white-space:nowrap; font-variant-numeric:tabular-nums; transform-origin:50% 60%; }
+  #cif { position:relative; display:inline-block; width:124px; height:200px; vertical-align:top; }
+  #cif .d { position:absolute; left:0; top:0; width:100%; text-align:center; color:#AC58E2; opacity:0; }
+  #cif #us { position:absolute; left:30px; width:89px; top:164px; height:9px; border-radius:4px; background:#AC58E2; opacity:0; }
+  #sl, #t3 { color:#9AA0AE; opacity:0; display:inline-block; vertical-align:top; }
+
+  /* titulares */
+  .tit { position:absolute; left:60px; width:880px; top:490px; text-align:center; font:600 72px/1.05 "Inter Display"; letter-spacing:-2.5px; color:#0B0B0B; z-index:24; opacity:0; white-space:nowrap; }
+
+  /* cámara */
+  #mundo { position:absolute; inset:0; z-index:10; transform-origin:500px 1100px; }
+  #cam { position:absolute; inset:0; perspective:2400px; perspective-origin:50% 45%; }
+  .iphone { left:230px; top:660px; transform-origin:50% 0%;
+            box-shadow: 0 0 0 2px #3d3d3b inset, 0 0 0 5px #121212 inset, 0 90px 140px rgba(40,50,90,.30), 0 30px 50px rgba(40,50,90,.18) !important; }
+  .iphone .pantalla { background:#000; }
+  .iphone .barra-estado { background:linear-gradient(#000 72%, rgba(0,0,0,0)); }
+
+  /* 1/3 · vista día (dia_bloques.jpg) */
+  .hojaD { position:absolute; left:0; right:0; top:62px; bottom:0; border-radius:40px 40px 0 0; background:#151515; }
+  .hojaD .asa { width:70px; height:7px; border-radius:4px; background:#4a4a4a; margin:14px auto 0; }
+  .hojaD .cabD { position:absolute; left:20px; right:20px; top:40px; display:flex; align-items:center; gap:12px; }
+  .hojaD .fl { font:400 30px Inter; color:#C9CCD3; }
+  .hojaD .td { font:700 29px Inter; color:#F5F5F5; letter-spacing:-.5px; white-space:nowrap; }
+  .hojaD .mas { margin-left:auto; width:58px; height:58px; border-radius:50%; background:#F5F5F5; color:#0B0B0B; display:grid; place-items:center; font:400 36px/1 Inter; }
+  .hojaD .subD { position:absolute; left:52px; right:90px; top:94px; font:400 17px/1.35 Inter; color:#8A8F98; }
+  .rej { position:absolute; left:0; right:0; top:0; }
+  .rej .hl { position:absolute; left:64px; right:14px; height:1px; background:#262626; }
+  .rej .hn { position:absolute; left:8px; font:500 16px Inter; color:#8c8c8c; transform:translateY(-50%); }
+  .bq { position:absolute; left:72px; right:16px; border-radius:12px; border-left:5px solid; padding:9px 14px; font:500 23px Inter; color:#EDEDED; overflow:visible; }
+  .bq .nm { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .bq .hr { font:400 17px Inter; color:#B8B8B8; margin-top:4px; position:relative; height:22px; }
+  .bq .hr span { position:absolute; left:0; top:0; white-space:nowrap; }
+  .bq .hrR { position:absolute; right:14px; top:12px; font:400 17px Inter; color:#B8B8B8; height:22px; width:110px; }
+  .bq .hrR span { position:absolute; right:0; top:0; white-space:nowrap; }
+  .bq.az { background:#1B2A36; border-color:#4A8FC0; }
+  .bq.ma { background:#3A2A1C; border-color:#C98A3E; }
+  .bq.ve { background:#2A3320; border-color:#7FA65A; }
+  .lk { position:relative; display:inline-grid; place-items:center; width:22px; height:22px; }
+  .lk .ring { position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; border:3px solid #AC58E2; opacity:0; }
+
+  /* 2/3 · calendario (calendario_mes.jpg) */
+  #tarj { position:absolute; left:70px; top:676px; width:860px; border-radius:44px; background:#151515; color:#F5F5F5; padding:34px 40px 30px; font-family:Inter;
+          box-shadow:0 60px 120px rgba(40,50,90,.28), 0 0 0 1px rgba(255,255,255,.05) inset; opacity:0; transform-origin:50% 40%;
+          background-image: radial-gradient(90% 50% at 50% 100%, rgba(60,80,130,.22), rgba(0,0,0,0) 65%); }
+  #tarj .r1 { display:flex; align-items:center; gap:12px; height:56px; }
+  #tarj .r1 .cl { font:500 26px Inter; color:#8A8F98; margin-right:auto; }
+  .chip { display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 22px; border-radius:28px; background:#2A2A2E; font:500 26px Inter; color:#F5F5F5; white-space:nowrap; }
+  #chR { opacity:.45; }
+  #chH .ic { display:inline-grid; place-items:center; }
+  #tarj .r2 { display:flex; align-items:center; justify-content:space-between; margin-top:20px; }
+  #tarj .mes { font:700 60px/1.03 "Inter Display"; letter-spacing:-1.2px; }
+  #tarj .fls { font:400 40px Inter; color:#C9CCD3; display:flex; gap:44px; margin-right:12px; }
+  #tarj .seg { display:flex; height:66px; border-radius:33px; background:#1E1E1E; border:1px solid rgba(255,255,255,.07); padding:5px; margin-top:22px; }
+  #tarj .seg div { flex:1; display:grid; place-items:center; border-radius:30px; font:600 26px Inter; color:#A8A8A8; }
+  #tarj .seg .on { background:#F2F2F0; color:#0B0B0B; }
+  #mesG { margin-top:20px; }
+  .cab7, .fila7 { position:relative; display:grid; grid-template-columns:repeat(7, 1fr); }
+  .cab7 div { text-align:center; font:500 24px Inter; color:#8A8F98; height:40px; }
+  .fila7 { height:72px; }
+  .fila7 .c { position:relative; display:grid; place-items:center; padding-bottom:8px; font:500 33px Inter; color:#F5F5F5; z-index:2; font-variant-numeric:tabular-nums; }
+  .fila7 .c.g { color:#55585E; }
+  .fila7 .c.hoy span { display:grid; place-items:center; width:62px; height:62px; border-radius:18px; background:#F2F2F0; color:#0B0B0B; }
+  .fila7 .c i { position:absolute; left:50%; bottom:2px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#4A8FC0; transform:scale(0); }
+  .franja { position:absolute; left:6px; top:5px; bottom:5px; border-radius:18px; background:rgba(74,143,192,.22); transform:scaleX(0); transform-origin:0 50%; z-index:1; }
+  #leyenda { position:relative; margin-top:8px; height:34px; font:500 24px Inter; color:#B9BDC6; }
+  #leyenda span { position:absolute; left:6px; top:0; display:flex; align-items:center; gap:12px; white-space:nowrap; }
+  #leyenda b { width:12px; height:12px; border-radius:50%; }
+
+  /* 3/3 · asistente (imprevisto_1, _3, _4) */
+  .hoja { top:62px !important; padding:22px 28px 0 !important; }
+  .hoja .cab { font:500 20px Inter !important; }
+  .hoja .cab .cerrar { font:600 22px Inter !important; }
+  .pag { position:absolute; left:28px; right:28px; top:92px; }
+  .pag h2 { font:700 48px/1.08 "Inter Display" !important; letter-spacing:-1px; margin:26px 0 12px !important; }
+  .pag .sb { font:400 20px/1.4 Inter; color:#A8A8A8; }
+  .pag .segmento { margin:24px 0 18px; height:66px; position:relative; }
+  .pag .segmento > div { font:600 23px Inter; position:relative; z-index:2; background:none !important; }
+  .pag .segmento .on { color:#0B0B0B; }
+  .pildoraSeg { position:absolute; left:5px; top:5px; bottom:5px; width:calc(50% - 5px); border-radius:30px; background:#F2F2F0; z-index:1; }
+  .caja-texto { min-height:168px !important; padding:20px 24px !important; }
+  #onda { display:flex; align-items:center; gap:6px; height:44px; opacity:0; }
+  #onda b { display:block; width:5px; height:40px; border-radius:3px; background:#8A8F98; transform:scaleY(.15); }
+  #trans { font:500 26px/1.32 Inter; color:#F5F5F5; margin-top:10px; }
+  #trans span { opacity:0; display:inline-block; margin-right:.26em; }
+  .btnR { margin-top:22px; }
+  .check { font:500 24px Inter !important; }
+  .check .c { width:32px !important; height:32px !important; background:#F2C230 !important; }
+  .pag .pt { font:500 19px Inter; color:#8A8F98; margin-top:24px; }
+  .pag .resumen { font:500 20px Inter; color:#F2C230; margin-top:2px; }
+  .fila-plan { padding:16px 0 !important; gap:20px !important; }
+  .fila-plan .hh { font:500 20px Inter !important; width:66px !important; }
+  .fila-plan .tt { font:500 25px Inter !important; display:flex; align-items:center; gap:8px; }
+  .fila-plan .antes { font:400 18px Inter !important; }
+  .tag-movido, .tag-nuevo { font:500 18px Inter !important; padding:4px 12px !important; }
+  .tag-nuevo { color:#F2C230 !important; background:rgba(242,194,48,.16) !important; }
+
+  /* dedo */
+  #dedo { position:absolute; left:0; top:0; width:74px; height:74px; margin:-37px 0 0 -37px; border-radius:50%; background:rgba(255,255,255,.85); z-index:50; opacity:0;
+          box-shadow:0 12px 30px rgba(20,25,45,.35), 0 0 0 1px rgba(0,0,0,.05); }
+  #dedo .an { position:absolute; inset:-3px; border-radius:50%; border:3px solid rgba(255,255,255,.9); opacity:0; }
+
+  /* pegatina y píldora */
+  #pega { position:absolute; left:552px; top:262px; padding:14px 24px; border-radius:30px; background:#0B0B0B; color:#FFFFFF; font:600 30px Inter; letter-spacing:-.3px;
+          white-space:nowrap; transform:rotate(5deg); z-index:28; opacity:0; box-shadow:0 14px 30px rgba(20,25,45,.25); }
+  #pilW { position:absolute; left:60px; width:880px; top:1150px; text-align:center; z-index:35; }
+  #pil { display:inline-flex; align-items:center; gap:22px; padding:28px 44px 28px 34px; border-radius:48px; background:#FFFFFF; color:#0B0B0B; font:600 62px/1 "Inter Display";
+         letter-spacing:-2px; white-space:nowrap; box-shadow:0 40px 90px rgba(172,88,226,.25), 0 8px 20px rgba(40,50,90,.08); opacity:0; }
+  #pil svg { flex:none; }
+
+  /* 5 · marcador */
+  #preg { position:absolute; left:60px; width:880px; top:420px; text-align:center; font:600 150px/1 "Inter Display"; letter-spacing:-6px; color:#0B0B0B; z-index:27; opacity:0; white-space:nowrap; }
+  #dime { position:absolute; left:60px; width:880px; top:1272px; text-align:center; font:500 56px/1 Inter; letter-spacing:-1px; color:#5E6472; z-index:27; opacity:0;
+          display:flex; justify-content:center; align-items:center; gap:18px; white-space:nowrap; }
+
+  /* 6 · cierre (como modelo-pro) */
+  #marca { position:absolute; left:0; right:0; top:780px; text-align:center; z-index:40; }
+  #marca .wordmark { color:#0B0B0B; font-size:200px; }
+  #lema { position:absolute; left:0; right:0; top:1010px; text-align:center; font:600 64px "Inter Display"; letter-spacing:-2px; z-index:40; opacity:0; }
+  #pill { position:absolute; left:50%; top:1140px; transform:translateX(-50%); padding:26px 52px; border-radius:60px; background:#0B0B0B; color:#F5F5F5; font:600 40px Inter; white-space:nowrap; z-index:40; opacity:0; }
+  #gratis { position:absolute; left:0; right:0; top:1255px; text-align:center; font:500 30px Inter; color:#7A8090; z-index:40; opacity:0; }
+  #punto { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:17px; background:#AC58E2; z-index:45; opacity:0; }
+</style></head>
+<body><div id="stage">
+  <div id="fondo"><div class="bl" id="b1"></div><div class="bl" id="b2"></div><div class="bl" id="b3"></div></div>
+
+  <div id="mundo"><div id="cam"></div></div>
+
+  <!-- gancho: a opacidad 1 desde el fotograma 0 -->
+  <div id="gW">
+    <div class="gl" id="h1">¿Cuántas de estas</div>
+    <div class="gl" id="h2"><span id="g3">3</span></div>
+    <div class="gl" id="h3">sabías?</div>
+    <div class="gl" id="h4">Ve contando.</div>
+  </div>
+  <div id="vuela">3</div>
+
+  <div id="cont"><span id="contIn"><span id="cif"><span class="d" id="d1">1</span><span class="d" id="d2">2</span><span class="d" id="d3">3</span><span id="us"></span></span><span id="sl">/</span><span id="t3">3</span></span></div>
+  <div id="pega">la que casi nadie sabe</div>
+
+  <div class="tit" id="tt1">Con candado,<br><span class="mor">no se mueve.</span></div>
+  <div class="tit" id="tt2">Lo pones una vez.<br>Se repite <span class="mor">cada semana.</span></div>
+  <div class="tit" id="tt3">Cuéntale el imprevisto<br><span class="mor">en voz alta.</span></div>
+
+  <div id="pilW"><div id="pil">
+    <svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="29" fill="#AC58E2"/><path id="pilCk" d="M17 30l8 8 16-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>
+    <span><span class="mor">0</span> importantes borrados</span></div></div>
+
+  <div id="preg">¿Cuántas<br>sabías?</div>
+  <div id="dime">Dímelo en comentarios.
+    <svg width="52" height="52" viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="#5E6472" stroke-width="3.2" stroke-linejoin="round"/></svg></div>
+
+  <div id="dedo"><div class="an"></div></div>
+
+  <div id="punto"></div>
+  <div id="marca"><span class="wordmark" id="wm">Renna<span class="punto" style="opacity:0">.</span></span></div>
+  <div id="lema">Reordena tu vida.</div>
+  <div id="pill">Ya en el App Store</div>
+  <div id="gratis">3 días gratis · para iPhone</div>
+</div>
+<script>
+window.listo = false;
+const $ = (s) => document.querySelector(s), U = renna.ui;
+Promise.all([
+  document.fonts.load("600 160px 'Inter Display'"), document.fonts.load("700 200px 'Inter Display'"),
+  document.fonts.load("400 22px Inter"), document.fonts.load("500 22px Inter"), document.fonts.load("600 36px Inter"), document.fonts.load("700 36px Inter"),
+]).then(() => document.fonts.ready).then(construir);
+
+function construir() {
+// beats de langease relativos al vídeo (inicio_musica 16,51); B(n) interpola fracciones
+const BT = [0.00,0.51,1.02,1.53,2.04,2.55,3.04,3.55,4.06,4.57,5.04,5.57,6.08,6.59,7.10,7.62,8.13,8.64,9.15,9.64,10.12,10.66,11.19,11.70,12.19,12.70,13.19,13.68,14.19,14.58];
+const B = (n) => { const i = Math.floor(n), f = n - i; return i >= BT.length - 1 ? BT[BT.length - 1] : +(BT[i] + f * (BT[i + 1] - BT[i])).toFixed(3); };
+const BL = (px) => `blur(${px}px)`;
+const VUELTA = 11.36;   // golpe que rompe el silencio de la pista (B22,33)
+
+// ajuste de seguridad: ninguna línea del gancho pasa de 880 px
+["#h1", "#h3", "#preg"].forEach((s) => { const el = $(s); let fs = parseFloat(getComputedStyle(el).fontSize);
+  const ancho = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  while (ancho() > 830 && fs > 60) { fs -= 2; el.style.fontSize = fs + "px"; } });
+
+// ── móviles ──
+$("#cam").innerHTML = U.movil("m1") + U.movil("m3") + `<div id="tarj"></div>`;
+$("#m1 .barra-estado .h").textContent = "13:52";
+$("#m3 .barra-estado .h").textContent = "16:07";
+
+// 1/3 · vista día. Rejilla: 09:00 en y=215 (pantalla), 48 px por hora
+const Y0 = 215, PH = 48, hy = (h) => Y0 + (h - 9) * PH;
+const candado = (id) => `<span class="lk" id="${id}">${U.icono("candado", "#F5F5F5", 22)}<span class="ring"></span></span>`;
+let rej = "";
+for (let h = 9; h <= 23; h++) rej += `<div class="hl" style="top:${hy(h)}px"></div><div class="hn" style="top:${hy(h)}px">${String(h).padStart(2, "0")}:00</div>`;
+$("#m1 .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="hojaD"><div class="asa"></div>
+    <div class="cabD"><span class="fl">‹</span><span class="td">Lunes, 14 de diciembre</span><span class="fl">›</span><span class="mas">+</span></div>
+    <div class="subD">Toca un hueco para añadir · un bloque para verlo</div>
+  </div>
+  <div class="rej">${rej}
+    <div class="bq az" id="bqC" style="top:${hy(9) + 2}px;height:${2 * PH - 4}px"><div class="nm">${candado("lk1")}Clase · Química</div><div class="hr"><span>09:00–11:00</span></div></div>
+    <div class="bq az" id="bqE" style="top:${hy(11.5) + 2}px;height:${2 * PH - 4}px"><div class="nm">Estudio · tema 4</div><div class="hr"><span id="eA">11:30–13:30</span><span id="eB" style="opacity:0">15:30–17:30</span></div></div>
+    <div class="bq ma" id="bqM" style="top:${hy(14) + 2}px;height:${PH - 4}px;padding-top:7px"><div class="nm">Comida</div><div class="hrR"><span id="mA">14:00–15:00</span><span id="mB" style="opacity:0">13:00–14:00</span></div></div>
+    <div class="bq ve" id="bqG" style="top:${hy(18) + 2}px;height:${PH - 4}px;padding-top:7px"><div class="nm">${candado("lk2")}Gimnasio</div></div>
+  </div>`);
+
+// 2/3 · calendario del mes: diciembre de 2026 (el 1 cae en martes)
+const semanas = [[[30, 1], 1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17, 18, 19, 20], [21, 22, 23, 24, 25, 26, 27], [28, 29, 30, 31, [1, 1], [2, 1], [3, 1]]];
+const repetir = '<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$("#tarj").innerHTML = `
+  <div class="r1"><span class="cl">Calendario</span><span class="chip" id="chR">${U.icono("reloj", "#F5F5F5", 24)}Ritual 19:00</span><span class="chip" id="chH"><span class="ic" id="chIc">${repetir}</span>Horario</span></div>
+  <div class="r2"><div class="mes">Diciembre<br>2026</div><div class="fls"><span>‹</span><span>›</span></div></div>
+  <div class="seg"><div class="on">Todo</div><div>Fechas clave</div></div>
+  <div id="mesG"><div class="cab7">${"LMXJVSD".split("").map((d) => `<div>${d}</div>`).join("")}</div>
+  ${semanas.map((s, i) => `<div class="fila7" id="sem${i}">${i > 0 ? `<div class="franja" style="width:calc(${5 / 7 * 100}% - 12px)"></div>` : ""}${s.map((d, j) => {
+      const gris = Array.isArray(d), n = gris ? d[0] : d, hoy = !gris && n === 13;
+      return `<div class="c${gris ? " g" : ""}${hoy ? " hoy" : ""}">${hoy ? `<span>${n}</span>` : n}${i > 0 && j < 5 && !gris ? "<i></i>" : ""}</div>`; }).join("")}</div>`).join("")}</div>
+  <div id="leyenda"><span id="lyA"><b style="background:#F2A03D"></b>Comida</span><span id="lyB" style="opacity:0"><b style="background:#4A8FC0"></b>Clase</span></div>`;
+
+// 3/3 · asistente de imprevistos
+const ond = renna.rng(1213);
+$("#m3 .pantalla").insertAdjacentHTML("beforeend", `
+  <div class="hoja"><div class="asa"></div>
+    <div class="cab"><span style="display:flex;gap:14px;align-items:center">${U.icono("rayo", "#F2C230", 24)}Asistente de imprevistos</span><span class="cerrar">Cerrar</span></div>
+    <div class="pag" id="pA">
+      <h2>¿Qué ha pasado?</h2>
+      <div class="sb">Cuéntamelo como te salga. Reorganizo el resto sin borrar nada importante.</div>
+      <div class="segmento"><span class="pildoraSeg" id="psg"></span><div id="sgE" class="on">Escribir</div><div id="sgH">Hablar</div></div>
+      <div class="caja-texto"><div id="onda">${Array.from({ length: 24 }, () => "<b></b>").join("")}</div>
+        <div id="trans">${"Me ha salido una tutoría a las 17:00".split(" ").map((w) => `<span>${w}</span>`).join("")}</div></div>
+      <div class="btn btnR">Reorganizar</div>
+    </div>
+    <div class="pag" id="pB" style="opacity:0">
+      <h2>Un segundo…</h2>
+      <div class="check" id="k1"><div class="c">✓</div>Leyendo tu agenda</div>
+      <div class="check" id="k2"><div class="c">✓</div>Protegiendo lo importante</div>
+      <div class="check" id="k3"><div class="c">✓</div>Moviendo bloques</div>
+    </div>
+    <div class="pag" id="pC" style="opacity:0">
+      <div class="pt" style="margin-top:20px">Propuesta · hoy</div>
+      <h2 style="margin-top:8px !important">Así quedaría hoy</h2>
+      <div class="resumen" id="resu">1 nuevo · 1 movido · 0 importantes borrados</div>
+      <div class="segmento" style="margin:18px 0 6px"><span class="pildoraSeg" style="left:auto;right:5px"></span><div>Antes</div><div class="on">Después</div></div>
+      <div class="fila-plan"><div class="hh">15:00<span>17:00</span></div><div><div class="tt">Estudio · tema 4</div><div class="antes">Antes 15:30–17:30</div><span class="tag-movido">Movido</span></div></div>
+      <div class="fila-plan"><div class="hh">17:00<span>18:00</span></div><div><div class="tt">Tutoría</div><span class="tag-nuevo">Nuevo</span></div></div>
+      <div class="fila-plan"><div class="hh">18:00<span>19:00</span></div><div><div class="tt">${candado("lk3")}Gimnasio</div></div></div>
+    </div>
+  </div>`);
+
+// ── estados de reposo y medidas reales ──
+const rect = (s) => (typeof s === "string" ? $(s) : s).getBoundingClientRect();
+const centro = (s) => { const r = rect(s); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const M_REP = { x: 0, y: 0, scale: 1.15, rotationX: 4, rotationY: -6, rotationZ: 0 };
+const T_REP = { x: 0, y: 0, scale: 1, rotationX: 4, rotationY: -6 };
+gsap.set(["#m1", "#m3"], M_REP); gsap.set("#tarj", T_REP);
+const pHablar = centro("#sgH");
+gsap.set("#pC", { opacity: 1 }); const pResu = centro("#resu"); gsap.set("#pC", { opacity: 0 });
+const pChip = centro("#chH");
+const pPil = centro("#pil");
+// gancho en su estado de B3 − 0,12 (empuje 1,02) y destino del «3» (el 3 del contador)
+gsap.set("#gW", { scale: 1.02 }); const rG = rect("#g3"); gsap.set("#gW", { scale: 1 });
+const rT3 = rect("#t3");
+// marcador: el contador baja al centro y crece a 380 px
+const S_MARC = 1.9, Y_MARC = 630;
+gsap.set("#cont", { y: Y_MARC, scale: S_MARC }); gsap.set("#us", { opacity: 1 });
+const rUs = rect("#us");
+gsap.set("#cont", { y: 0, scale: 1 }); gsap.set("#us", { opacity: 0 });
+// punto del wordmark
+const pr = $("#wm .punto").getBoundingClientRect(), wr = $("#wm").getBoundingClientRect();
+const dotX = pr.left + pr.width / 2 - 17, dotY = wr.top + wr.height * 0.80 - 17;
+
+// estados iniciales (fuera de cuadro)
+gsap.set("#m1", { opacity: 0, y: 1100 }); gsap.set("#m3", { opacity: 0, x: 1300 }); gsap.set("#tarj", { opacity: 0, x: 1300 });
+
+CustomEase.create("suave", "0.22,1,0.36,1");
+CustomEase.create("latigo", "0.7,0,0.2,1");
+const TL = gsap.timeline({ paused: true, defaults: { ease: "suave" } });
+window.TL = TL;
+
+// fondo vivo
+TL.to("#b1", { x: 160, y: 130, duration: 14.7, ease: "sine.inOut" }, 0)
+  .to("#b2", { x: -190, y: -150, duration: 14.7, ease: "sine.inOut" }, 0)
+  .to("#b3", { x: 140, y: -110, duration: 14.7, ease: "sine.inOut" }, 0)
+  .to("#mundo", { rotation: 0.8, duration: 9.5, ease: "sine.inOut" }, 1.5);
+
+// helpers
+const titIn = (s, t) => TL.fromTo(s, { opacity: 0, y: 30, filter: BL(16) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.35, immediateRender: false }, t);
+const latigoIzq = (sel, t) => TL.to(sel, { x: "-=1300", filter: BL(28), opacity: 0, duration: 0.35, ease: "latigo" }, t);
+function rueda(viejo, nuevo, t) {
+  if (viejo) TL.to(viejo, { y: -120, opacity: 0, filter: BL(18), duration: 0.3, ease: "latigo" }, t - 0.15);
+  TL.fromTo(nuevo, { y: 120, opacity: 0, filter: BL(18) }, { y: 0, opacity: 1, filter: BL(0), duration: 0.3, ease: "latigo", immediateRender: false }, t - 0.15)
+    .fromTo("#contIn", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)", immediateRender: false }, t + 0.13);
+}
+function toque(x, y, t, tSale) {
+  TL.fromTo("#dedo", { x: x + 40, y: y + 60, opacity: 0, scale: 1.3, filter: BL(10) }, { x, y, opacity: 1, scale: 1, filter: BL(0), duration: 0.22, ease: "power2.out", immediateRender: false }, t - 0.25)
+    .to("#dedo", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, t - 0.03)
+    .fromTo("#dedo .an", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, t)
+    .to("#dedo", { x: x + 60, y: y + 140, opacity: 0, filter: BL(10), duration: 0.25, ease: "power2.in" }, tSale);
+}
+
+// ── 1 · gancho (B0-B3): ya está entero en t=0; solo respira ──
+TL.fromTo("#gW", { scale: 1.05 }, { scale: 1, duration: B(1), ease: "suave" }, 0)
+  .to("#gW", { scale: 1.02, duration: B(3) - 0.12 - B(1), ease: "sine.inOut" }, B(1))
+  .to("#g3", { scale: 1.08, duration: 0.12, ease: "power2.out" }, B(1))
+  .to("#g3", { scale: 1, duration: 0.3, ease: "back.out(2)" }, B(1) + 0.12)
+  .fromTo("#h4", { opacity: 0, y: 30, filter: BL(12) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3, immediateRender: false }, B(1));
+
+// ── transición B3 − 0,12: el gancho sube; el «3» viaja y se hace el «/3» del contador ──
+const t3 = B(3) - 0.12;
+TL.to(["#h1", "#h3", "#h4"], { y: -300, opacity: 0, filter: BL(24), duration: 0.24, ease: "power2.in", stagger: 0.03 }, t3)
+  .set("#g3", { opacity: 0 }, t3)
+  .fromTo("#vuela", { opacity: 1, x: rG.left, y: rG.top, scale: rG.height / 560, color: "#AC58E2" },
+                    { x: rT3.left, y: rT3.top, scale: rT3.height / 560, color: "#9AA0AE", duration: 0.4, ease: "latigo", immediateRender: false }, t3)
+  .fromTo("#vuela", { filter: BL(0) }, { filter: BL(12), duration: 0.2, ease: "power2.in", immediateRender: false }, t3)
+  .to("#vuela", { filter: BL(0), duration: 0.2, ease: "power2.out" }, t3 + 0.2)
+  .set("#vuela", { opacity: 0 }, t3 + 0.4).set("#t3", { opacity: 1 }, t3 + 0.4)
+  .fromTo("#sl", { opacity: 0, filter: BL(10) }, { opacity: 1, filter: BL(0), duration: 0.25, immediateRender: false }, t3 + 0.25);
+rueda(null, "#d1", B(3) + 0.15);   // el «1» cae cuando el gancho ya ha dejado libre la franja de arriba
+
+// ── 2 · 1/3 · el candado (B3-B7) ──
+titIn("#tt1", B(3) + 0.08);
+TL.fromTo("#m1", { opacity: 1, y: 1100, rotationX: 14, rotationY: -6, filter: BL(24) },
+                 { y: 0, rotationX: 4, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(3));
+// B4: el día se reordena solo; los bloques con candado, quietos
+TL.to(["#bqE", "#bqM"], { scale: 1.03, boxShadow: "0 16px 30px rgba(0,0,0,.6)", duration: 0.12, ease: "power2.out" }, B(4) - 0.1)
+  .to("#bqE", { y: hy(15.5) - hy(11.5), duration: 0.4, ease: "latigo" }, B(4))
+  .to("#bqM", { y: hy(13) - hy(14), duration: 0.4, ease: "latigo" }, B(4))
+  .to(["#bqE", "#bqM"], { filter: BL(8), duration: 0.2, ease: "power2.in" }, B(4))
+  .to(["#bqE", "#bqM"], { filter: BL(0), duration: 0.2, ease: "power2.out" }, B(4) + 0.2)
+  .to(["#bqE", "#bqM"], { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.2 }, B(4) + 0.4)
+  .to(["#eA", "#mA"], { opacity: 0, duration: 0.15 }, B(4) + 0.2)
+  .to(["#eB", "#mB"], { opacity: 1, duration: 0.15 }, B(4) + 0.25);
+// B5: los candados laten y sueltan su anillo morado
+TL.to(["#lk1", "#lk2"], { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(5))
+  .fromTo(["#lk1 .ring", "#lk2 .ring"], { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, B(5));
+// B6 → B7: empuje lento hacia «Clase · Química»
+TL.to("#m1", { scale: 1.2, rotationY: -2, duration: B(7) - 0.12 - B(6), ease: "sine.inOut" }, B(6));
+
+// ── 3 · 2/3 · el Horario (B7-B11) ──
+latigoIzq(["#m1", "#tt1"], B(7) - 0.12);
+rueda("#d1", "#d2", B(7));
+titIn("#tt2", B(7) + 0.08);
+TL.fromTo("#tarj", { opacity: 1, x: 1300, rotationY: -14, filter: BL(24) }, { x: 0, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(7) - 0.06);
+toque(pChip[0], pChip[1], B(8), B(9));
+TL.to("#chH", { backgroundColor: "#F5F5F5", color: "#0B0B0B", duration: 0.12 }, B(8))
+  .fromTo("#chIc", { rotation: 0 }, { rotation: 360, duration: 0.4, ease: "power2.inOut", immediateRender: false }, B(8));
+[1, 2, 3, 4].forEach((i, k) => {
+  TL.to(`#sem${i} .franja`, { scaleX: 1, duration: 0.3, ease: "suave" }, B(9) + k * 0.08)
+    .to(`#sem${i} i`, { scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.02 }, B(9) + 0.2 + k * 0.08);
+});
+TL.to("#lyA", { opacity: 0, y: -10, duration: 0.15 }, B(9) + 0.2)
+  .fromTo("#lyB", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, B(9) + 0.25)
+  .to("#tarj", { scale: 1.04, duration: B(11) - 0.12 - B(10), ease: "sine.inOut" }, B(10));
+
+// ── 4 · 3/3 · el imprevisto contado por voz (B11-B19) ──
+latigoIzq(["#tarj", "#tt2"], B(11) - 0.12);
+rueda("#d2", "#d3", B(11));
+titIn("#tt3", B(11) + 0.08);
+TL.fromTo("#m3", { opacity: 1, x: 1300, rotationY: -14, filter: BL(24) }, { x: 0, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(11) - 0.06)
+  .fromTo("#pega", { opacity: 0, scale: 0, rotation: 5 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.3, ease: "back.out(3)", immediateRender: false }, B(11.5));
+// B12: toque en «Hablar»
+toque(pHablar[0], pHablar[1], B(12), B(13) - 0.1);
+TL.to("#m3 #psg", { x: "100%", duration: 0.25, ease: "suave" }, B(12))
+  .to("#sgE", { color: "#A8A8A8", duration: 0.2 }, B(12)).to("#sgH", { color: "#0B0B0B", duration: 0.2 }, B(12) + 0.05)
+  .to("#onda", { opacity: 1, duration: 0.2 }, B(12) + 0.1);
+document.querySelectorAll("#onda b").forEach((b, i) => {
+  const alto = 0.35 + ond() * 0.65, d = 0.11 + ond() * 0.1, n = Math.ceil((B(15) - B(12) - 0.2) / d);
+  TL.fromTo(b, { scaleY: 0.15 }, { scaleY: alto, duration: d, repeat: n, yoyo: true, ease: "sine.inOut", immediateRender: false }, B(12) + 0.12 + (i % 5) * 0.02);
+});
+// B13: la transcripción, palabra a palabra
+document.querySelectorAll("#trans span").forEach((w, i) => {
+  TL.fromTo(w, { opacity: 0, filter: BL(8) }, { opacity: 1, filter: BL(0), duration: 0.2, immediateRender: false }, B(13) + i * 0.09);
+});
+// B15: «Un segundo…» (valle de la música)
+TL.to("#pA", { opacity: 0, filter: BL(8), duration: 0.2 }, B(15) - 0.05)
+  .fromTo("#pB", { opacity: 0, filter: BL(8) }, { opacity: 1, filter: BL(0), duration: 0.2, immediateRender: false }, B(15));
+["#k1", "#k2", "#k3"].forEach((k, i) => {
+  TL.fromTo(k, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.2, immediateRender: false }, B(15) + 0.05 + i * 0.12)
+    .fromTo(k + " .c", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, B(15) + 0.1 + i * 0.12);
+});
+// B16: la recompensa (pico de la pista)
+TL.to("#pB", { opacity: 0, filter: BL(8), duration: 0.15 }, B(16) - 0.12)
+  .fromTo("#pC", { opacity: 0, filter: BL(8) }, { opacity: 1, filter: BL(0), duration: 0.18, immediateRender: false }, B(16) - 0.08)
+  .fromTo("#pil", { opacity: 0, x: pResu[0] - pPil[0], y: pResu[1] - pPil[1], scale: 0.4 },
+                  { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, B(16))
+  .fromTo("#pil", { filter: BL(20) }, { filter: BL(0), duration: 0.3, ease: "power2.out", immediateRender: false }, B(16))
+  .to("#pilCk", { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, B(16) + 0.1)
+  .to("#m3", { filter: BL(4), scale: 1.12, duration: 0.4, ease: "power2.out" }, B(16));
+// B17: guiño a la 1/3, el Gimnasio sigue fijo
+TL.to("#lk3", { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(17))
+  .fromTo("#lk3 .ring", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, B(17))
+  .to("#pilW", { y: -12, scale: 1.04, duration: B(19) - 0.12 - B(17), ease: "sine.inOut" }, B(17));
+
+// ── 5 · marcador (B19-11,36) ──
+const t19 = B(19) - 0.12;
+TL.to("#m3", { scale: "-=0.2", y: "+=200", opacity: 0, filter: BL(20), duration: 0.35, ease: "power3.in" }, t19)
+  .to("#tt3", { scale: 0.8, y: "+=120", opacity: 0, filter: BL(20), duration: 0.22, ease: "power3.in" }, t19 - 0.04)
+  .to(["#pilW", "#pega"], { y: "-=260", opacity: 0, filter: BL(20), duration: 0.25, ease: "power3.in" }, t19 - 0.04)
+  .to("#cont", { y: Y_MARC, scale: S_MARC, duration: 0.4, ease: "latigo" }, t19 - 0.04);
+rueda("#d3", "#us", B(19));
+TL.fromTo("#preg", { opacity: 0, scale: 1.3, filter: BL(28) }, { opacity: 1, scale: 1, filter: BL(0), duration: 0.32, immediateRender: false }, B(19) + 0.08)
+  .to("#b2", { backgroundColor: "#CFC7FF", duration: 0.5 }, B(19))
+  .fromTo("#dime", { opacity: 0, y: 30, filter: BL(12) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.3, immediateRender: false }, B(20))
+  // la pausa del quiz: solo parpadea el «_»
+  .set("#us", { opacity: 0 }, 10.62).set("#us", { opacity: 1 }, 10.87).set("#us", { opacity: 0 }, 11.12).set("#us", { opacity: 1 }, 11.3);
+
+// ── 6 · cierre: el «_» se hace punto teal y vuela a «Renna.» ──
+TL.to(["#preg", "#contIn", "#dime"], { y: "-=220", opacity: 0, filter: BL(16), duration: 0.2, ease: "power2.in", stagger: 0.02 }, VUELTA - 0.04)
+  .set("#us", { opacity: 0 }, VUELTA)
+  .fromTo("#punto", { opacity: 1, x: rUs.left, y: rUs.top, width: rUs.width, height: rUs.height, borderRadius: rUs.height / 2, backgroundColor: "#AC58E2" },
+                    { x: dotX, y: dotY, width: 34, height: 34, borderRadius: 17, backgroundColor: "#24B6A9", duration: 0.44, ease: "latigo", immediateRender: false }, VUELTA)
+  .to("#b2", { backgroundColor: "#D8D2FF", duration: 0.6 }, VUELTA);
+const sp = new SplitText("#wm", { type: "chars" });
+TL.from(sp.chars.slice(0, 5), { opacity: 0, y: 60, filter: BL(18), duration: 0.45, stagger: 0.06 }, VUELTA + 0.12)
+  .fromTo("#lema", { opacity: 0, y: 30, filter: BL(14) }, { opacity: 1, y: 0, filter: BL(0), duration: 0.45, immediateRender: false }, B(24))
+  .fromTo("#pill", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, B(25))
+  .fromTo("#gratis", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, B(26))
+  .to("#punto", { scale: 1.15, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, B(27))
+  .to("#punto", { scale: 1.15, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, B(28))
+  .to({}, { duration: 0.01 }, 14.69);
+window.DUR = 14.70;
+
+// efectos de sonido (primera versión, sobre la tabla del guion). Cada .wav se adelanta lo que tarda en llegar a su pico
+// (whoosh 0,24 · whoosh_corto 0,14 · swoosh_entra 0,35 · check 0,10 · brillo 0,19) para que el pico caiga en el movimiento.
+const P = { whoosh: 0.24, whoosh_corto: 0.14, swoosh_entra: 0.35, check: 0.1, brillo: 0.19 };
+const fx = (pico, s, v) => ({ t: +Math.max(0, pico - (P[s] || 0)).toFixed(3), s, v });
+window.SFX = [
+  fx(B(1), "impacto", 0.45),                       // late el «3» y entra «Ve contando.»
+  fx(B(3) + 0.08, "whoosh", 0.8),                  // el gancho sale y el «3» vuela al contador (mitad del latigazo)
+  fx(B(3) + 0.25, "pop_agudo", 0.5),               // el contador marca 1/3
+  fx(B(4) + 0.2, "swoosh_entra", 0.4),             // Estudio y Comida se recolocan solos
+  fx(B(5), "pop", 0.4),                            // laten los candados
+  fx(B(7) + 0.05, "whoosh_corto", 0.6),            // latigazo de salida
+  fx(B(7) + 0.1, "pop_agudo", 0.5),                // 2/3
+  fx(B(8), "clic", 0.6),                           // toque en «Horario»
+  fx(B(9) + 0.1, "whoosh_corto", 0.45), fx(B(9) + 0.25, "pop", 0.4),   // franjas de cada semana y puntos
+  fx(B(11) + 0.05, "whoosh", 0.75),                // latigazo de salida
+  fx(B(11) + 0.1, "pop_agudo", 0.5),               // 3/3
+  fx(B(11.5) + 0.05, "pop", 0.35),                 // pegatina
+  fx(B(12), "clic", 0.6),                          // toque en «Hablar»
+  fx(B(13), "tecleo", 0.3),                        // transcripción
+  fx(B(15) + 0.05, "tick", 0.35),                  // «Un segundo…»
+  fx(B(16), "impacto", 0.6), fx(B(16) + 0.2, "check", 0.55),   // píldora «0 importantes borrados» y su check
+  fx(B(17), "tick", 0.35),                         // anillo en «Gimnasio»
+  fx(B(19) + 0.05, "whoosh", 0.8),                 // sale la 3/3 y el contador baja al centro
+  fx(B(19) + 0.12, "impacto", 0.55),               // «¿Cuántas sabías? _/3»
+  fx(B(20), "pop", 0.45),                          // «Dímelo en comentarios.»
+  // 10,40-11,32: silencio (pausa del quiz)
+  fx(VUELTA + 0.2, "whoosh", 0.8),                 // el «_» se hace punto y vuela
+  fx(11.8, "brillo", 0.6),                         // aterriza en «Renna.»
+  fx(B(25), "pop", 0.55),                          // «Ya en el App Store»
+];
+window.listo = true;
+}
+</script>
+</body></html>
