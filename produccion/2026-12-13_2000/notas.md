@@ -151,3 +151,23 @@ Todos se leen enteros en el fotograma 0 y dejan la tensión abierta hasta la res
 - **Datos:** todos inventados. No sale ninguna persona ni ningún sitio real. «Café Aurora» es el genérico del manual.
 - **Cierre:** los textos fijos son exactos, como en modelo-pro.
 - **Descripción del guion:** está bien así. Son 3 frases humanas que invitan a guardarlo para el domingo que viene o a mandárselo a alguien, sin hashtags ni tono de anuncio.
+
+## Encargado
+**Mirada de espectador (película entera antes de leer guion y notas, y luego el mp4 con música):**
+- **Primer segundo:** me para. En el fotograma 0 ya están enteros y nítidos `RETO`, «Di qué tienes / el **miércoles**.», «Sin mirar el móvil.» y el reloj en «3». Me pide algo a mí, no me vende nada. El reloj que se vacía (3 · 2 · 1, con tick) me da 3 s para intentarlo de verdad.
+- **Sin sonido:** se entiende. «¿Nada? Normal.» + las dudas flotando (se leen «¿era el jueves?», «¿cena… o comida?», «mañana lo miro») → se enciende la luz: «Domingo, 19:00. La semana, colocada.» → el dedo toca el 16 → «Tu miércoles:» con los 3 bloques legibles → **giro**: «¿Y el examen?» en coral, con el punto coral del 16 y «Examen de inglés · Fecha clave · mié 16». Lo entiendo sin audio: lo que yo no habría dicho y la app sí tenía. Lo que se siembra en 6,96 (el punto coral) es lo que estalla en 9,26: está bien construido.
+- **Ritmo:** no me aburro ni me pierdo. El tramo más quieto es el reloj (0-3,5 s), pero es la mecánica del reto y lo sostienen el arco, los ticks y la rueda de números. El silencio de la pista con la cortina de luz es el mejor momento del vídeo.
+- **Final:** «¿Has acertado?» + «Guárdalo para el domingo que viene.» (el marcador se rellena) obliga a llegar al final y pide guardar. Cierre de modelo-pro con la CTA quieta 1,1 s.
+- **Nivel:** a la altura de modelo-pro (tipografía cinética con blur, interfaz real como protagonista, profundidad de campo, paleta contenida con un solo acento coral, marca en teal).
+- **Mejora del día aplicada:** reto entero en el fotograma 0, sin entrada; respuesta y recompensa al final; 13,85 s. **No repite:** formato 3 (antes/después) es nuevo en la cuenta, la función (Ritual del domingo + vista Día + Fecha clave) también; distinto de las 14:00 de hoy (allí lista numerada 1/3 y «_/3 en comentarios»; aquí reloj de 3 s, una sola respuesta y CTA de guardar).
+
+**Lo que he arreglado en `escena.html` (comentado con «encargado:»):**
+1. **Giro:** «¿Y el examen?» quedaba encima del fantasma desenfocado de «Diciembre 2026» y del segmento (cabecera al 18 %): se leía como dos capas solapadas. Ahora la cabecera se va del todo (opacidad 0) y el titular queda sobre negro limpio.
+2. **Giro, composición:** con la cabecera fuera quedaba un hueco negro desequilibrado bajo el titular. `#t4` baja de y=384 a y=490: titular y cuadrícula equilibrados, dentro de zona segura.
+3. **Paso a la recompensa:** en 10,5 s «¿Has acertado?» (negro) entraba encima de la tarjeta aún gris oscura. Ahora la tarjeta se apaga en 0,16 s (antes 0,3 s), así que el titular negro entra ya sobre claro.
+
+**Sonido** (`/tmp/claude-0/enc_2000.mp4`, 30 fps, chill_1 desde 4,05): window.SFX revisado contra la película, efecto a efecto. Ticks del reloj en B0/B2/B4, impacto con «¿Nada?», tick solo en el silencio con la franja de luz, clic + whoosh al pulsar el 16, impacto del giro, pop_agudo del marcador, whoosh + brillo del logo. Nada sobra ni falta; máx. ~2 por segundo. **−14,6 LUFS integrados, pico −4,6 dBFS**, sin clipping.
+
+**Fotogramas del mp4 final revisados a 1080×1920:** 0,0 (gancho entero) · 8,6 (el miércoles, 3 bloques) · 9,35 y 9,9 (giro) · 11,3 (recompensa) · 13,8 (cierre completo). Todo nítido, sin cortes ni solapes; el texto importante, dentro de la zona segura. Nota menor aceptada: en el giro la tarjeta llega a x≈1060 y la columna D roza el margen derecho, pero ahí no hay información clave (el 16 y la leyenda quedan en x 110-660).
+
+**Veredicto: APROBADO → `publicable`.**

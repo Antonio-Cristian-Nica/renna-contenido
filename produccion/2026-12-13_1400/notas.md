@@ -136,3 +136,24 @@ Todos tienen que leerse enteros en el fotograma 0 y encajar con la estructura 1/
 - **Descripción:** humana, 3 frases, invita a comentar cuántas sabías con un número del 0 al 3, sin hashtags ni tono de anuncio. Se deja tal cual.
 
 Estado: `animado`.
+
+## 2026-12-12 · Encargado
+
+**Mirada de espectador (película antes de leer guion y notas; luego mp4 de prueba a 30 fps con langease desde 16,51):**
+- **Primer segundo:** me para. «¿Cuántas de estas / 3 / sabías?» está entero, nítido y a opacidad 1 en el fotograma 0 (comprobado en el 0,0 s del mp4), con un «3» morado enorme. Es un reto que habla de mí, no de la app.
+- **Sin sonido** se entiende todo: el contador 1/3 · 2/3 · 3/3 marca el progreso y cada titular dice la función en 2 líneas. El «3» del gancho se convierte en el «/3» del contador y el «_» final en el punto de «Renna.»: transiciones con intención, al nivel de modelo-pro.
+- **Ritmo:** no me aburro. 1/3 y 2/3 duran 2 s cada una, y la 3/3, que es «la que casi nadie sabe», el doble, con su recompensa («0 importantes borrados»). El marcador «_/3» con «Dímelo en comentarios.» aguanta en el silencio real de la pista, y la marca entra con el golpe de 11,36.
+- **Legibilidad y zona segura:** titulares de 72 px, contador de 200 px, rejilla del mes ≥ 30 px, la interfaz legible a resolución completa. Todo lo importante está entre y=260 e y=1500 y entre x=60 y x=940. Fechas coherentes: 1 de diciembre de 2026 en martes, el 13 en domingo y el lunes 14. Datos inventados.
+- **¿Me dan ganas de probarla?** Sí: tres cosas concretas y creíbles, y la tercera (contarle el imprevisto en voz alta) despierta curiosidad.
+
+**Lo que fallaba y he arreglado en `escena.html`:**
+1. **1/3 no se llegaba a ver.** Estudio y Comida se recolocaban en B4 (1,87-2,04 s), justo mientras el móvil entraba desenfocado (aterriza en B3+0,5 = 2,03). El espectador nunca veía el «antes», así que «no se mueve» no se demostraba. Ahora, con el móvil ya quieto, los candados laten con su anillo en **B4** (el ojo va a lo fijo) y en **B5** los demás bloques saltan con sombra y desenfoque mientras Clase · Química y Gimnasio siguen quietos. Los SFX se intercambian igual: `pop` en B4 y `swoosh_entra` en B5.
+2. **La pegatina «la que casi nadie sabe»** tapaba el pie de la barra y del «3» del contador 3/3. La he movido (left 548, top 452, 28 px, padding 12/22). Ahora queda limpia entre el contador y el titular, y su borde derecho sigue dentro de x=940.
+
+**Sonido:** he revisado `window.SFX` contra la película. Cada latigazo lleva su whoosh, cada toque su clic, el contador y las etiquetas su pop, la píldora su impacto + check, y la marca su brillo. Nunca hay más de 2 efectos por segundo, y el silencio del quiz (10,4-11,3) queda limpio. Picos del mp4 final: −2,5 dBFS (loudnorm, TP −1,5), sin saturación.
+
+**Mejora del día y memoria:** se cumple. El reto está entero en el fotograma 0, la respuesta del espectador se pide al final («_/3» + comentarios) y dura 14,7 s. El formato 5 no ha salido antes y la anterior fue formato 6. langease no se repite seguida (la última fue el 12-10). Las funciones (candado, Horario, imprevisto por voz) no salen en las piezas del 12-12. Dos ojos para mañana: el 20:00 del mismo día también usa la vista mes con el chip «Ritual 19:00», con otra función y otra mecánica, y la 3/3 repite la pantalla del asistente de modelo-pro, aquí en modo «Hablar».
+
+**Fotogramas del mp4 final revisados a 1080×1920:** 0,0 s (gancho), 2,15 s (candados laten, «antes»), 2,9 s («después», fijos quietos), 7,0 s (3/3 con la pegatina y la transcripción), 9,9 s (marcador «_/3») y 14,3 s (cierre completo).
+
+**Veredicto: APROBADO → `publicable`.**

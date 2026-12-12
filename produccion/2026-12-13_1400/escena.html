@@ -136,7 +136,7 @@
   #dedo .an { position:absolute; inset:-3px; border-radius:50%; border:3px solid rgba(255,255,255,.9); opacity:0; }
 
   /* pegatina y píldora */
-  #pega { position:absolute; left:500px; top:444px; padding:14px 24px; border-radius:30px; background:#0B0B0B; color:#FFFFFF; font:600 30px Inter; letter-spacing:-.3px;
+  #pega { position:absolute; left:548px; top:452px; padding:12px 22px; border-radius:28px; background:#0B0B0B; color:#FFFFFF; font:600 28px Inter; letter-spacing:-.3px;
           white-space:nowrap; transform:rotate(3deg); z-index:28; opacity:0; box-shadow:0 14px 30px rgba(20,25,45,.25); }
   #pilW { position:absolute; left:60px; width:880px; top:1150px; text-align:center; z-index:35; }
   #pil { display:inline-flex; align-items:center; gap:22px; padding:28px 44px 28px 34px; border-radius:48px; background:#FFFFFF; color:#0B0B0B; font:600 62px/1 "Inter Display";
@@ -353,19 +353,20 @@ rueda(null, "#d1", B(3) + 0.15);   // el «1» cae cuando el gancho ya ha dejado
 titIn("#tt1", B(3) + 0.08);
 TL.fromTo("#m1", { opacity: 1, y: 1100, rotationX: 14, rotationY: -6, filter: BL(24) },
                  { y: 0, rotationX: 4, rotationY: -6, filter: BL(0), duration: 0.5, ease: "latigo", immediateRender: false }, B(3));
-// B4: el día se reordena solo; los bloques con candado, quietos
-const t4 = B(4) - 0.17;
+// B4: los candados laten y sueltan su anillo morado (el ojo va a lo fijo con el móvil ya quieto, aterriza en B3+0,5)
+TL.to(["#lk1", "#lk2"], { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(4))
+  .fromTo(["#lk1 .ring", "#lk2 .ring"], { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, B(4));
+// B5: el día se reordena solo; los bloques con candado, quietos (encargado: antes ocurría en B4, durante la entrada
+// desenfocada del móvil, y no se llegaba a ver el «antes»)
+const t4 = B(5) - 0.17;
 TL.to(["#bqE", "#bqM"], { scale: 1.03, boxShadow: "0 16px 30px rgba(0,0,0,.6)", duration: 0.12, ease: "power2.out" }, t4 - 0.1)
   .to("#bqE", { y: hy(15.5) - hy(11.5), duration: 0.36, ease: "latigo" }, t4)
   .to("#bqM", { y: hy(13) - hy(14), duration: 0.36, ease: "latigo" }, t4)
   .to(["#bqE", "#bqM"], { filter: BL(10), duration: 0.17, ease: "power2.in" }, t4)
-  .to(["#bqE", "#bqM"], { filter: BL(0), duration: 0.19, ease: "power2.out" }, B(4))
-  .to(["#bqE", "#bqM"], { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.2 }, B(4) + 0.2)
-  .to(["#eA", "#mA"], { opacity: 0, duration: 0.12 }, B(4) - 0.05)
-  .to(["#eB", "#mB"], { opacity: 1, duration: 0.12 }, B(4));
-// B5: los candados laten y sueltan su anillo morado
-TL.to(["#lk1", "#lk2"], { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, B(5))
-  .fromTo(["#lk1 .ring", "#lk2 .ring"], { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out", immediateRender: false }, B(5));
+  .to(["#bqE", "#bqM"], { filter: BL(0), duration: 0.19, ease: "power2.out" }, B(5))
+  .to(["#bqE", "#bqM"], { scale: 1, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.2 }, B(5) + 0.2)
+  .to(["#eA", "#mA"], { opacity: 0, duration: 0.12 }, B(5) - 0.05)
+  .to(["#eB", "#mB"], { opacity: 1, duration: 0.12 }, B(5));
 // B6 → B7: empuje lento hacia «Clase · Química»
 TL.to("#m1", { scale: 1.2, rotationY: -2, duration: B(7) - 0.12 - B(6), ease: "sine.inOut" }, B(6));
 
@@ -464,8 +465,8 @@ window.SFX = [
   fx(B(1), "impacto", 0.45),                       // late el «3» y entra «Ve contando.»
   fx(B(3) + 0.08, "whoosh", 0.8),                  // el gancho sale y el «3» vuela al contador (mitad del latigazo)
   fx(B(3) + 0.27, "pop_agudo", 0.5),               // el contador marca 1/3 (aterriza en B3+0,30; pop de escala en +0,28)
-  fx(B(4), "swoosh_entra", 0.4),             // Estudio y Comida se recolocan solos
-  fx(B(5), "pop", 0.4),                            // laten los candados
+  fx(B(4), "pop", 0.4),                            // laten los candados (encargado: candados en B4, recolocación en B5)
+  fx(B(5), "swoosh_entra", 0.4),                   // Estudio y Comida se recolocan solos
   fx(B(7) + 0.05, "whoosh_corto", 0.6),            // latigazo de salida
   fx(B(7) + 0.12, "pop_agudo", 0.5),               // 2/3 (pop de escala en B7+0,13)
   fx(B(8), "clic", 0.8),                           // toque en «Horario» (el clic dura 40 ms: a 0,6 se perdía bajo la música)

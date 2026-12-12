@@ -54,7 +54,7 @@
   #t1 { top:322px; }
   #t2 { top:466px; font-size:64px; letter-spacing:-2px; color:#6E7482; }   /* sonido y acabado: #9AA0AE daba 2,4:1 sobre el claro; #6E7482 ≥ 3,1:1 incluso sobre las manchas */
   #t3 { top:330px; font-size:96px; letter-spacing:-3.5px; }
-  #t4 { top:384px; font-size:120px; letter-spacing:-5px; color:#E5484D; }
+  #t4 { top:490px; font-size:120px; letter-spacing:-5px; color:#E5484D; }
   #h1 { top:612px; font-size:130px; letter-spacing:-5px; line-height:1.0; }
   .gl { position:absolute; left:60px; width:880px; text-align:center; font:600 72px/1.1 "Inter Display"; letter-spacing:-2.5px; color:#0B0B0B; white-space:nowrap; opacity:0; z-index:20; }
   #g1 { top:980px; display:flex; justify-content:center; align-items:center; gap:18px; }
@@ -350,7 +350,7 @@ TL.to("#t3", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.25, ease: "
 TL.to("#camMes", { scale: ZS, x: ZX, y: ZY, duration: 0.35, ease: "latigo" }, B(15.5));
 F("#camMes", { filter: "blur(0px)" }, { filter: "blur(18px)", duration: 0.17, yoyo: true, repeat: 1, ease: "sine.inOut" }, B(15.5));
 TL.to("#mes", { rotationX: 0, rotationY: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "latigo" }, B(15.5));
-TL.to("#mesCab", { opacity: 0.18, filter: "blur(10px)", duration: 0.35 }, B(15.5));
+TL.to("#mesCab", { opacity: 0, filter: "blur(10px)", duration: 0.3 }, B(15.5));   // encargado: la cabecera se va del todo; «¿Y el examen?» quedaba encima del fantasma de «Diciembre 2026»
 // B16: EL GIRO
 F("#pc", { scale: 1 }, { scale: 2.2, duration: 0.14, ease: "power2.out" }, B(16));
 TL.to("#pc", { scale: 1.4, duration: 0.3, ease: "back.out(2)" }, B(16) + 0.14);
@@ -366,7 +366,8 @@ F("#pc", { scale: 1.4 }, { scale: 1.9, duration: 0.1, yoyo: true, repeat: 1, eas
 // para que la recompensa quede entera y quieta de 10,72 a 11,53 (0,81 s).
 TL.to("#t4", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.2, ease: "power2.in" }, B(18) - 0.12);
 TL.to("#camMes", { scale: 1, x: 0, y: 0, duration: 0.3, ease: "power2.in" }, B(18) - 0.12);
-TL.to("#mes", { scale: 0.78, y: 300, rotationX: 14, filter: "blur(16px)", opacity: 0.16, duration: 0.3, ease: "power2.in" }, B(18) - 0.12);
+TL.to("#mes", { scale: 0.78, y: 300, rotationX: 14, filter: "blur(16px)", duration: 0.3, ease: "power2.in" }, B(18) - 0.12);
+TL.to("#mes", { opacity: 0.16, duration: 0.16, ease: "power1.out" }, B(18) - 0.12);   // encargado: la tarjeta se apaga antes de que entre «¿Has acertado?» (negro sobre la tarjeta gris en 10,5)
 F("#h1", { opacity: 0, scale: 1.25, filter: "blur(24px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22 }, B(18));
 F("#g1, #g2", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, stagger: 0.04 }, B(18) + 0.04);
 F("#bookF", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.15, ease: "power2.out" }, B(19) - 0.05);
