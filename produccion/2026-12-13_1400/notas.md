@@ -1,0 +1,64 @@
+## 2026-12-12 · Guion · 5 ganchos
+
+Todos tienen que leerse enteros en el fotograma 0 y encajar con la estructura 1/3 → 2/3 → 3/3 → marcador. Ninguno nombra a Renna ni empieza con el logo: hablan de la agenda del espectador.
+
+| # | Tipo | Fotograma 0 (texto exacto) | Cómo enlaza con 1/3-2/3-3/3 |
+|---|---|---|---|
+| 1 ★ | **Reto** | `¿Cuántas de estas` / **`3`** (gigante, en morado) / `sabías?` (y en B1, debajo: `Ve contando.`) | El «3» gigante se encoge y se convierte en el «/3» del contador. El espectador lleva la cuenta él solo hasta el marcador final «¿Cuántas sabías? _/3». |
+| 2 | Pregunta concreta | `¿Tu agenda sabe que` / `tu clase de las 9` / `no se puede mover?` | Lo responde la 1/3 (candado). La 2/3 y la 3/3 entran como «y además…». Engancha fuerte, pero la pregunta solo cubre la primera cosa. |
+| 3 | Dato sorprendente | `3 cosas que ya hace` / `una agenda` / `y casi nadie usa.` | Lista numerada pura. Sin cifras de uso inventadas: lo sorprendente es que existan, no un porcentaje. |
+| 4 | Situación reconocible | `Domingo, 23:40.` / `Apuntando otra vez` / `las mismas clases.` | Lo resuelve la 2/3 (Horario). Muy de estudiante y muy de domingo noche (la pieza sale en domingo), pero obliga a esperar hasta el segundo 4 para el alivio, y la 1/3 parece desviarse del tema. |
+| 5 | Error que cometes | `Rehaces el día a mano` / `cada vez que algo` / `se tuerce. Error.` | Lo resuelve la 3/3 (imprevisto por voz). La 1/3 y la 2/3 quedan como «antes, dos más». Riesgo: tono de sermón. |
+
+**Favorito: el 1, «¿Cuántas de estas 3 sabías?».**
+- Es un **reto** al espectador, el tipo de gancho del mejor reel de la cuenta («¿has aguantado hasta el choque?»). Además, es una **lista numerada**, que según aprendizajes.md (12-12) es el gancho con más datos a favor en Reels.
+- **Cinco palabras y un número enorme:** se lee en menos de 1 s sin sonido.
+- La tensión solo se resuelve al final. El espectador cuenta, y el marcador «_/3» con «Dímelo en comentarios» le pide la respuesta. Es la MEJORA DEL DÍA: recompensa al final que obliga a llegar al último segundo y a comentar.
+- Habla del espectador («sabías»), no de la app. Ninguna promesa de anuncio.
+- Es el único de los cinco que cubre las tres cosas por igual; los otros solo cubren una (2, 4 y 5) o son más flojos sin sonido (3).
+- Segunda opción, si el revisor quiere variar: el 4, situación de domingo noche. Encaja con el día de publicación, pero el gancho solo cubre la 2/3.
+
+**Decisiones del guion que conviene que mire el revisor:**
+- **Acento morado #AC58E2** (los dos últimos días fueron teal; además, va con el lavanda del fondo y con la referencia de LangEase). Para que haya **un solo acento**, dentro de la app los amarillos nativos del asistente (rayo, checks, línea de resumen) se pintan en gris claro, y lo único morado es «0 importantes borrados». Las etiquetas Movido / Nuevo van en gris neutro. El punto de la marca sigue en el teal de marca (cierre fijo).
+- **Horario:** no hay captura propia, solo el chip «⟳ Horario» de `calendario_mes.jpg` (pendiente apuntado en aprendizajes del 12-12). Se recrea con la estética de `dia_bloques.jpg`: tarjeta oscura con la semana L-V y bloques. **No se inventan controles** (ni interruptores ni menús): solo el chip real y la semana que se repite.
+- **Música:** langease desde 16,51 s (beat 32). El hueco de silencio real de la pista (27,20-27,83 → t=10,69-11,32) cae justo sobre el marcador «_/3»: es la pausa del quiz. El golpe que lo rompe (t=11,36) lanza la marca. El vídeo acaba cuando se apaga la pista (31,21 → t=14,70).
+
+## 2026-12-12 · Revisor
+
+**Gancho elegido: el n.º 1, reto «¿Cuántas de estas / 3 / sabías?»** (coincide con el guionista).
+- Sin sonido se lee en <1 s: cinco palabras y un «3» enorme.
+- La tensión solo se cierra al final (el espectador cuenta y el «_/3» le pide su número): es justo la MEJORA DEL DÍA del 12-12.
+- Habla del espectador («sabías»), no de Renna. Los otros: el 2, 4 y 5 solo cubren una de las tres cosas; el 3 es una afirmación sin tensión, y el 5 tiene tono de sermón.
+- Ojo de contexto: el 20:00 del mismo día también es reto con respuesta al final («Di qué tienes el miércoles»). Se acepta porque es la mejora del día y el formato (5 frente a 3), la función y la mecánica (contar frente a adivinar) son distintos; mañana se compara cuál retiene más.
+
+**Puntuaciones (primera lectura → tras mis cambios):**
+| Criterio | Antes | Después |
+|---|---|---|
+| Gancho del primer segundo | 5 | 5 |
+| Claridad sin sonido | 4 | 4 |
+| Conexión real con funciones de Renna | **3** | 4 |
+| Potencial de descarga | 4 | 4 |
+| Originalidad frente a lo publicado | 4 | 4 |
+| Encaje con las referencias | 4 | 4 |
+| Viabilidad técnica | 4 | 4 |
+
+**Por qué la conexión sacaba 3 y qué he cambiado en `guion.md`:**
+1. **1/3 · candado:** el guion enseñaba arrastrar bloques con el dedo y un bloque que rebota «como una goma». Las capturas no muestran arrastrar («Toca un hueco… un bloque para verlo»). Ahora el día **se reordena solo** (B4) y los bloques con candado no se mueven; los candados laten con su anillo en B5. Titular, más prudente: «Con candado, / no se mueve.» (no sabemos cómo se pone el candado, así que no se enseña). Lo que sí está comprobado: el icono de candado en bloques (`dia_bloques.jpg`) y que el asistente deja intacto lo importante (`imprevisto_3`/`_4`).
+2. **2/3 · Horario:** se inventaba una pantalla «Tu horario», 4 copias en abanico y «y así hasta junio». No hay captura de Horario: solo el chip «⟳ Horario» de `calendario_mes.jpg`. Ahora se usa la **pantalla real del Calendario**: toque en el chip y, fila a fila, aparece la misma franja azul de L-V en cada semana del mes. Fuera «hasta junio». La afirmación «se repite cada semana» se apoya en el icono ⟳ y en el patrón «Se repite cada semana» de la app; **pendiente pedir al dueño una captura de Horario**.
+3. **3/3 · voz:** el segmento «Hablar» existe; el modo voz no tiene captura. Fuera el icono de micrófono inventado: solo una onda gris discreta dentro de la misma caja de texto.
+4. Tablas de datos, efectos de sonido y comprobaciones, actualizadas con lo anterior.
+
+**Decisión sobre la paleta (la duda del guionista):**
+- **Acento morado #AC58E2: SÍ**, pero solo fuera del móvil: el «3», el contador, la palabra clave de los titulares, el anillo de los candados y la píldora grande «0 importantes borrados». Va con el fondo lavanda y con LangEase, y el morado no sale desde el 12-10 20:00.
+- **Pintar en gris los amarillos nativos del asistente: NO.** Dentro del móvil se respeta la app tal cual: rayo, checks y línea de resumen en amarillo; «Movido» azul y «Nuevo» amarillo. Igual que los tonos de los bloques, es interfaz real y no cuenta como acento: va dentro de una hoja oscura, es pequeño y dura ≈2,5 s. Además, en la app el check gris significa «pendiente» (`imprevisto_3`): unos checks grises contarían lo contrario de lo que queremos.
+
+**Notas para edición:**
+- **Fotograma 0:** el gancho, entero, a opacidad 1 y sin blur. Comprobadlo en la primera hoja de `pelicula`: si hay una sola entrada, se repite.
+- **Las dos transformaciones son el alma del vídeo:** el «3» → «/3» del contador (B3) y el «_» → punto teal de «Renna.» (11,36). Sin cortes: que se vea que es el mismo objeto.
+- **1/3:** nada de dedo. Al recolocarse, que se note que los bloques con candado no se mueven (los demás con sombra y blur; los fijos, quietos y nítidos).
+- **2/3:** la rejilla del mes, legible (números ≥ 30 px). La franja azul tiene que ser idéntica en cada fila: es lo que cuenta «cada semana». El chip «Ritual 19:00», apagado.
+- **3/3:** amarillos nativos sin tocar. La píldora grande fuera del móvil en blanco con check y «0» morados; el móvil detrás, desenfocado.
+- **Silencio 10,69-11,32:** ni un efecto, solo parpadea el «_». La marca salta exactamente en 11,36.
+- **Duración 14,70 s;** `immediateRender: false` en los `fromTo` posteriores. Datos inventados; nada de las capturas (ni «Trabajo», ni «Peluquería», ni las sugerencias del asistente).
+
+**Estado: `guion-ok`.**

@@ -1,0 +1,74 @@
+# Notas · 2026-12-13 20:00 · «Di qué tienes el miércoles. Sin mirar.»
+
+## Guion · 5 ganchos
+
+Todos se leen enteros en el fotograma 0 y dejan la tensión abierta hasta la respuesta del miércoles. Encajan con la misma estructura: reto, 3 s de cuenta, caos, ritual, respuesta, giro y recompensa. Hablan del espectador, no de Renna.
+
+1. **Reto** ★ FAVORITO
+   `Di qué tienes` / `el miércoles.` / `Sin mirar el móvil.`
+   («miércoles» en coral; debajo, el reloj de 3 s ya marcando «3»)
+2. **Pregunta concreta**
+   `¿Qué tienes el miércoles` / `a las 9:00?` / `Tienes 3 segundos.`
+3. **Dato sorprendente** (cierto y comprobable: hoy es domingo)
+   `Quedan 3 días` / `para el miércoles.` / `¿Sabes qué tienes?`
+4. **Situación reconocible**
+   `Domingo, 20:00.` / `Mañana empieza la semana` / `y no sabes ni qué tienes el miércoles.`
+5. **Error que cometes**
+   `Tu error de cada domingo:` / `creer que te sabes la semana.` / `A ver: ¿qué tienes el miércoles?`
+
+**Por qué el 1:**
+- Es un **reto físico** («dilo en voz alta»). Es lo único que ha funcionado de verdad en la cuenta («¿has aguantado hasta el choque?»: ~9.700 vistas, 122 guardados) y es la mejora del día de aprendizajes.md.
+- Se entiende en 1 s y sin sonido: 7 palabras.
+- La tensión solo se resuelve viendo el vídeo: la respuesta llega en el segundo 8,7 y el giro (el examen), en el 9,8.
+- Habla del espectador, no de la app.
+- El 2 es casi igual de bueno, pero «a las 9:00» ya adelanta parte de la respuesta.
+- El 3 y el 4 son más flojos como parada de dedo: describen algo en vez de pedir algo.
+- El 5 es largo para el fotograma 0 (3 líneas densas).
+- **Recambio si el revisor lo pide:** el 2.
+
+## Decisiones del guionista
+- **Música:** `chill_1.mp3` desde **4,05 s**. Es pieza calmada de domingo (familia chill); la última chill no ha salido aún esta semana y ayer a las 20:00 sonó apple_music_concept. Con ese inicio:
+  - el golpe de 4,11 cae en el fotograma 0,06;
+  - la pista **se para en seco** en 9,75-10,15 (vídeo 5,70-6,10): ese silencio es la cortina entre el caos y el ritual;
+  - la frase se apaga en 17,25-17,90 (vídeo 13,2-13,85), antes de que arranque la siguiente (18,2). **Duración: 13,85 s.**
+- **Claro/oscuro:** el «antes» va en **oscuro** (la cabeza a oscuras, domingo de noche, como `netflix_movil_oscuro`). La cortina **enciende la luz**: el «después» y el cierre van en **claro**, como `modelo-pro`, con la interfaz oscura de la app encima. El antes/después se lee también por la luz.
+- **Acento único: coral #E5484D** («miércoles», el reloj y el examen olvidado). Ayer las dos piezas fueron teal. El coral también avisa de que algo se te escapaba. El punto de la marca sigue en teal (fijo).
+- **No repetir las 14:00** (contador 1/3, 2/3, 3/3, marcador): aquí no hay ni contador numerado ni lista. Hay un **reloj circular que se vacía** (3 · 2 · 1) y luego una sola respuesta.
+- Datos inventados, sin nombres de personas.
+- Fechas coherentes: sáb 12 → dom 13 → **miércoles 16 de diciembre**. Semana: 14-20 dic.
+- Pendiente (de aprendizajes.md): no hay captura de la pantalla del Ritual. Se recrea con el chip «Ritual 19:00» de `calendario_mes.jpg` y los bloques de `dia_bloques.jpg`.
+
+## Revisor
+
+**Gancho elegido: n.º 1 (reto)** `RETO · Di qué tienes / el miércoles. / Sin mirar el móvil.` + reloj en «3».
+- Se lee en 1 s (7 palabras) y obliga a hacer algo: es el único tipo de gancho que nos ha funcionado de verdad («¿has aguantado hasta el choque?») y es la mejora del día.
+- Solo se resuelve viendo: la respuesta llega en 7,8 s y el giro, en 9,3 s. Habla del espectador, no de Renna.
+- El 2 adelanta la respuesta («a las 9:00»); el 3 y el 4 describen en vez de pedir; el 5 no cabe en el fotograma 0. Se descarta cambiar.
+
+**Puntuaciones (1-5)**
+
+| Criterio | 1.ª lectura | Tras corregir |
+|---|---|---|
+| Gancho del primer segundo | 5 | 5 |
+| Claridad sin sonido | 3 | 4 |
+| Conexión real con una función | 3 | 4 |
+| Potencial de descarga | 4 | 4 |
+| Originalidad frente a lo publicado | 4 | 4 |
+| Encaje con las referencias | 4 | 4 |
+| Viabilidad técnica | 4 | 5 |
+
+**Por qué bajaban y qué he cambiado en `guion.md`:**
+1. **Pantallas inventadas que contradicen la app (conexión, 3).** La «vista Semana» de 7 columnas no existe; la línea «Fechas clave · 1» sustituía al subtítulo real de la vista Día; el chip del Ritual se convertía en ✓. **Fuera las tres.** Ahora la escena 3 es la **vista mes real** (`calendario_mes.jpg`: chips `Ritual 19:00` y `Horario`, segmento `Todo | Fechas clave` con «Todo» fijo y cuadrícula). El chip del Ritual solo **se ilumina**; la semana 14-20 se marca y se llena de puntos. Al pulsar el 16 sube la **vista Día** como hoja (`dia_bloques.jpg`, con su subtítulo real).
+2. **El giro duraba 0,58 s (claridad, 3).** Ahora el giro vuelve al **punto coral del 16 que se sembró en B12**: la hoja baja, latigazo al 16, el punto estalla, sale la leyenda `Examen de inglés` / `Fecha clave · mié 16` (UI real: punto y leyenda bajo la cuadrícula, como «• Comida») y el titular coral `¿Y el examen?`. Entra en B16 (9,26) y está quieto hasta 10,30. Se entiende sin sonido por triple vía: titular, punto y leyenda. No se pulsa el segmento «Fechas clave» (ya salió el 11-12).
+3. **El cierre (decisión): se adelanta a B20 (11,55) y dura 2,3 s.** Antes, «3 días gratis · para iPhone» solo se veía 0,6 s. Ahora el cierre entero está quieto 1,1 s (12,75-13,85). La duración no cambia (13,85, final de frase). Para pagarlo, la escena 3 arranca ya en la cortina (la tarjeta asoma desenfocada en 5,84 y se enfoca en R), y los 3 bloques del miércoles entran en cascada en un solo beat.
+4. SFX rehechos y sin amontonarse (tabla nueva): fuera el whoosh de R, el check del chip, el swoosh_entra de 10,42 y el swoosh_sale del punto.
+
+**Notas concretas para edición**
+- **Fotograma 0 = gancho entero y nítido.** Mirar el fotograma 0,00 de la película: `RETO`, las 2 líneas, el subtítulo y el «3». Si algo entra con fundido, se rehace.
+- **La cortina tiene que funcionar sin sonido.** El silencio de la pista (5,70-6,10, comprobado: la energía cae a ~1/8) con el tick solo es el mejor momento sonoro del vídeo. Pero en mudo lo que se tiene que ver es un corte claro: todo absorbido a un punto de luz → franja de 8 px → luz. Nada del caos puede quedar visible tras 5,85.
+- **El giro es lo que se comparte:** `¿Y el examen?` a 120 px en coral y la leyenda `Examen de inglés` a ≥ 60 px efectivos con el zoom. En la hoja de fotogramas, entre 9,5 y 10,3, tiene que leerse de un vistazo en la miniatura. Si no, más zoom, no más texto.
+- **Fidelidad:** calcar la vista mes y la vista Día de las capturas (tipos, radios, chips, tirador). Datos inventados. No añadir pantallas ni estados que no salgan en `anim/app_capturas/`.
+- **Coral solo** en «miércoles», el arco, el punto del 16, la leyenda del examen y «¿Y el examen?». Los puntos normales y los bloques, en gris azulado.
+- **Tiempos de lectura** (comprobar en la película): bloques del miércoles ≈ 1 s; giro ≥ 0,75 s quieto; «Guárdalo para el domingo que viene.» quieto de 10,82 a 11,55; cierre completo de 12,75 a 13,85. Si la recompensa se queda corta, la opción es quitar `¿Has acertado?` y subir «Guárdalo…» a 96 px. **No se recorta el cierre.**
+- **Distinto de las 14:00** (mismo día, también reto): aquí no hay contador, ni lista, ni «_/3», ni «en comentarios». El CTA es **guardar**, no comentar.
+- Caos: los 5 fragmentos no tienen que leerse todos, pero 2 delante sí (`¿era el jueves?`, `mañana lo miro`). Fantasmas en gris, sin saturar.
