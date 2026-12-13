@@ -135,7 +135,7 @@ def cmd_informe():
     for x in est.get("reels", []):
         ins = x.get("insights") or {}
         t = datetime.datetime.strptime(x["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(MAD)
-        r = porhora.get((t.date().isoformat(), f"{t.hour:02d}:00"))
+        r = porhora.get((t.date().isoformat(), f"{t.hour:02d}:00")) if t.minute < 15 else None   # los reels manuales (p. ej. 14:40) no son del calendario
         archivo = r["archivo"] if r else "?"; dur = 0
         v = os.path.join(ROOT, "videos", archivo)
         if os.path.exists(v):
@@ -145,7 +145,7 @@ def cmd_informe():
         if os.path.exists(os.path.join(c, "guion.md")):
             m = re.search(r"^formato:\s*(.+)$", open(os.path.join(c, "guion.md"), encoding="utf-8").read(), re.M); formato = (m.group(1) if m else "")[:40]
         aw = (ins.get("ig_reels_avg_watch_time") or 0) / 1000
-        filas.append(dict(fecha=t.strftime("%a %d-%m %H:%M"), formato=formato or ("antiguo" if not r or r.get("pantallas") != "animacion" else ""), gancho=(r["texto del video"] if r else x["caption"]).replace("\n", " ")[:60],
+        filas.append(dict(fecha=t.strftime("%a %d-%m %H:%M"), formato=formato or (("manual (dueño)" if t.date() >= datetime.date(2026, 12, 9) else "antiguo") if not r or r.get("pantallas") != "animacion" else ""), gancho=(r["texto del video"] if r else x["caption"]).replace("\n", " ")[:60],
                           vistas=ins.get("views") or 0, alcance=ins.get("reach") or 0, visto_s=round(aw, 1), visto_pct=round(100 * aw / dur) if dur else None,
                           guardados=ins.get("saved") or 0, compartidos=ins.get("shares") or 0, likes=x.get("like_count") or 0))
     filas.sort(key=lambda f: -f["vistas"])
