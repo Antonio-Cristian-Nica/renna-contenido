@@ -1,40 +1,76 @@
 {
- "actualizado": "2026-12-12T19:38:26.397211Z",
+ "actualizado": "2026-12-13T19:03:45.607294Z",
  "reels": [
+  {
+   "id": "18123789434042876",
+   "caption": "¿Te ha salido a la primera o te has quedado en blanco? Un rato el domingo a las 19:00 con la semana delante y el miércoles deja de pillarte ",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg5iJNphpkF/",
+   "timestamp": "2026-12-13T19:00:10+0000",
+   "insights": {
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 0,
+    "ig_reels_video_view_total_time": 0
+   }
+  },
+  {
+   "id": "18118113599210599",
+   "caption": "Sin trampas: ¿cuántas de estas 3 sabías? La del imprevisto por voz casi nadie la conoce. Dímelo en comentarios con un número del 0 al 3.\n\nRe",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg45BzHxVyc/",
+   "timestamp": "2026-12-13T13:00:04+0000",
+   "insights": {
+    "views": 149,
+    "reach": 115,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2916,
+    "ig_reels_video_view_total_time": 341190
+   }
+  },
   {
    "id": "17955260175055094",
    "caption": "Un sábado entero sin abrir la app: la pantalla de bloqueo te dice qué toca, cuánto te queda y qué viene después, y tú solo pulsas «Hecho». Y",
    "comments_count": 0,
-   "like_count": 0,
+   "like_count": 3,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dg29ZYixG-a/",
    "timestamp": "2026-12-12T19:00:04+0000",
    "insights": {
-    "views": 109,
-    "reach": 92,
+    "views": 164,
+    "reach": 124,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 0,
-    "ig_reels_avg_watch_time": 1871,
-    "ig_reels_video_view_total_time": 181494
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 2279,
+    "ig_reels_video_view_total_time": 307709
    }
   },
   {
    "id": "17946477024381677",
    "caption": "Sabes exactamente lo que tienes que hacer… y aun así lo dejas para luego. 🎯\n\nCada «luego» parece inofensivo. Pero no desaparece: se queda da",
    "comments_count": 1,
-   "like_count": 124,
+   "like_count": 138,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dg2bjXVogie/",
    "timestamp": "2026-12-12T13:40:38+0000",
    "insights": {
-    "views": 1898,
-    "reach": 1679,
-    "saved": 10,
+    "views": 2141,
+    "reach": 1887,
+    "saved": 11,
     "shares": 5,
-    "total_interactions": 155,
-    "ig_reels_avg_watch_time": 11400,
-    "ig_reels_video_view_total_time": 19027974
+    "total_interactions": 171,
+    "ig_reels_avg_watch_time": 10938,
+    "ig_reels_video_view_total_time": 20805838
    }
   },
   {
@@ -46,13 +82,13 @@
    "permalink": "https://www.instagram.com/reel/Dg2UOPRw3Uy/",
    "timestamp": "2026-12-12T13:00:03+0000",
    "insights": {
-    "views": 114,
-    "reach": 89,
+    "views": 149,
+    "reach": 117,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 2321,
-    "ig_reels_video_view_total_time": 225143
+    "ig_reels_avg_watch_time": 2121,
+    "ig_reels_video_view_total_time": 267347
    }
   },
   {
@@ -64,13 +100,13 @@
    "permalink": "https://www.instagram.com/reel/Dg0YgrMztpf/",
    "timestamp": "2026-12-11T19:00:04+0000",
    "insights": {
-    "views": 73,
-    "reach": 55,
+    "views": 77,
+    "reach": 58,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 3334,
-    "ig_reels_video_view_total_time": 206711
+    "ig_reels_avg_watch_time": 3302,
+    "ig_reels_video_view_total_time": 214653
    }
   },
   {
@@ -82,31 +118,31 @@
    "permalink": "https://www.instagram.com/reel/DgzvV0PT_h0/",
    "timestamp": "2026-12-11T13:00:03+0000",
    "insights": {
-    "views": 69,
-    "reach": 45,
+    "views": 78,
+    "reach": 49,
     "saved": 0,
     "shares": 0,
     "total_interactions": 8,
-    "ig_reels_avg_watch_time": 8506,
-    "ig_reels_video_view_total_time": 459366
+    "ig_reels_avg_watch_time": 8118,
+    "ig_reels_video_view_total_time": 495252
    }
   },
   {
    "id": "18606174283069770",
    "caption": "Así acaba tu día cuando no tienes un plan 💀\n\nRenna te reordena el día sola cuando algo se tuerce, te avisa de cuándo salir, te bloquea las a",
    "comments_count": 0,
-   "like_count": 5,
+   "like_count": 6,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dgzn2Cqog0O/",
    "timestamp": "2026-12-11T11:29:17+0000",
    "insights": {
-    "views": 473,
-    "reach": 323,
+    "views": 479,
+    "reach": 324,
     "saved": 1,
     "shares": 1,
-    "total_interactions": 10,
-    "ig_reels_avg_watch_time": 6099,
-    "ig_reels_video_view_total_time": 2293263
+    "total_interactions": 12,
+    "ig_reels_avg_watch_time": 6100,
+    "ig_reels_video_view_total_time": 2312251
    }
   },
   {
@@ -131,36 +167,36 @@
    "id": "18165988384504365",
    "caption": "La pregunta de todos los días, contestada antes de que te entre el hambre. Renna te propone las cenas de la semana según tus gustos, te prep",
    "comments_count": 0,
-   "like_count": 4,
+   "like_count": 5,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DgxKo-HhQ1T/",
    "timestamp": "2026-12-10T13:00:04+0000",
    "insights": {
-    "views": 43,
-    "reach": 31,
+    "views": 45,
+    "reach": 32,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 6,
-    "ig_reels_avg_watch_time": 7585,
-    "ig_reels_video_view_total_time": 326183
+    "total_interactions": 8,
+    "ig_reels_avg_watch_time": 7652,
+    "ig_reels_video_view_total_time": 336692
    }
   },
   {
    "id": "17930265138202325",
    "caption": "Un imprevisto ya no te rompe el día. Se lo cuentas a Renna como te salga y te reordena la tarde sin borrar nada importante… y encima te avis",
    "comments_count": 0,
-   "like_count": 5,
+   "like_count": 6,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DgvPDvgtYPK/",
    "timestamp": "2026-12-09T19:00:04+0000",
    "insights": {
-    "views": 101,
-    "reach": 54,
+    "views": 106,
+    "reach": 58,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 7,
-    "ig_reels_avg_watch_time": 8896,
-    "ig_reels_video_view_total_time": 658345
+    "total_interactions": 9,
+    "ig_reels_avg_watch_time": 8810,
+    "ig_reels_video_view_total_time": 687254
    }
   },
   {
@@ -190,13 +226,13 @@
    "permalink": "https://www.instagram.com/reel/DfSdKU9IcBr/",
    "timestamp": "2026-11-03T17:50:44+0000",
    "insights": {
-    "views": 269,
-    "reach": 185,
+    "views": 270,
+    "reach": 186,
     "saved": 1,
     "shares": 0,
     "total_interactions": 12,
-    "ig_reels_avg_watch_time": 8234,
-    "ig_reels_video_view_total_time": 1885642
+    "ig_reels_avg_watch_time": 8143,
+    "ig_reels_video_view_total_time": 1889200
    }
   },
   {
@@ -275,7 +311,7 @@
    "id": "18352838623255805",
    "caption": "tu cabeza no es una lista de tareas 🧠\n\ntu memoria de trabajo solo aguanta unas 4 cosas a la vez. todo lo demás se queda “abierto” y tu mente",
    "comments_count": 0,
-   "like_count": 9,
+   "like_count": 8,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DfQQq7VIrUb/",
    "timestamp": "2026-11-02T21:22:29+0000",
@@ -284,7 +320,7 @@
     "reach": 181,
     "saved": 1,
     "shares": 0,
-    "total_interactions": 12,
+    "total_interactions": 11,
     "ig_reels_avg_watch_time": 7943,
     "ig_reels_video_view_total_time": 1572844
    }
@@ -406,13 +442,13 @@
    "permalink": "https://www.instagram.com/reel/Dep1AEpoONI/",
    "timestamp": "2026-10-18T23:09:23+0000",
    "insights": {
-    "views": 9690,
+    "views": 9694,
     "reach": 8063,
     "saved": 122,
     "shares": 48,
     "total_interactions": 566,
-    "ig_reels_avg_watch_time": 15345,
-    "ig_reels_video_view_total_time": 123865063
+    "ig_reels_avg_watch_time": 15341,
+    "ig_reels_video_view_total_time": 123914877
    }
   },
   {
@@ -496,13 +532,13 @@
    "permalink": "https://www.instagram.com/reel/DeZ2_ruIyPd/",
    "timestamp": "2026-10-12T18:18:50+0000",
    "insights": {
-    "views": 1190,
-    "reach": 844,
+    "views": 1193,
+    "reach": 846,
     "saved": 0,
     "shares": 5,
     "total_interactions": 41,
-    "ig_reels_avg_watch_time": 10234,
-    "ig_reels_video_view_total_time": 10551663
+    "ig_reels_avg_watch_time": 10241,
+    "ig_reels_video_view_total_time": 10589797
    }
   },
   {
@@ -592,19 +628,19 @@
    "permalink": "https://www.instagram.com/reel/DeXV84nInpj/",
    "timestamp": "2026-10-11T18:51:28+0000",
    "insights": {
-    "views": 1547,
+    "views": 1549,
     "reach": 1068,
     "saved": 1,
     "shares": 4,
     "total_interactions": 44,
-    "ig_reels_avg_watch_time": 7756,
-    "ig_reels_video_view_total_time": 9679892
+    "ig_reels_avg_watch_time": 7746,
+    "ig_reels_video_view_total_time": 9698987
    }
   }
  ],
  "cuenta": {
   "id": "17841475599386372",
-  "followers_count": 131,
+  "followers_count": 132,
   "media_count": 12
  }
 }
