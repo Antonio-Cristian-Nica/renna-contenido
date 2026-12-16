@@ -165,6 +165,7 @@ El dueño quiere que cada día los vídeos sean mejores, guiados por los datos y
 10. **Producto 3D premium** (solo si sale a nivel Dropbox): iPhone con materiales realistas, cristal y profundidad de campo.
 
 ## Herramientas técnicas
+- **Biblioteca de motion (nivel «cine»):** lee `anim/biblioteca/MOTION.md` antes de idear una pieza ambiciosa. Están anime.js, three.js, Lume, Konva, two.js, Lottie, Motion, Tween.js, Shifty y gifenc en `anim/vendor/`, y Manim instalado aparte. La pieza de referencia es `anim/biblioteca/cine-86400/` (escena + banda sonora sintetizada).
 - **Contrato de una escena:**
   - toda la animación va en `window.TL` (un `gsap.timeline` en pausa);
   - en 3D, `window.renderAt(t)` dibuja el instante `t`;

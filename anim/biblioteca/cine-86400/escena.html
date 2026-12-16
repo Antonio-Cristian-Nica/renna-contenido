@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- «86.400» — pieza de referencia «cine» de la biblioteca de motion.
+     three.js (partículas con profundidad de campo, haz volumétrico, bloom, gradación) + anime.js (tipografía) + capas CSS (grano, viñeta, bandas).
+     Todo es función del tiempo: renderAt(t) deja el fotograma exacto (lo necesita anim/render.js). Banda sonora: score.py (genera banda.wav). -->
+<link rel="stylesheet" href="../../lib/renna.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/addons/"}}</script>
+<style>
+  #gl { position:absolute; inset:0; width:1080px; height:1920px; }
+  .capa { position:absolute; inset:0; pointer-events:none; }
+  #vineta { background: radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+  #grano { opacity:.16; mix-blend-mode:overlay; background-size:512px 512px; }
+  .banda { position:absolute; left:0; width:1080px; background:#000; }
+  #bandaA { top:0; height:330px; } #bandaB { bottom:0; height:330px; }
+  #negro { background:#000; opacity:0; }
+  .linea { position:absolute; left:60px; width:880px; text-align:center; font-family:"Instrument Serif"; font-style:italic;
+           color:#F3E9D7; font-size:78px; line-height:1.05; letter-spacing:-.5px; text-shadow:0 0 30px rgba(0,0,0,.6); }
+  .linea .char, .linea span { display:inline-block; }
+  #l5a, #l5b { font-size:104px; }
+  #contador { position:absolute; left:0; width:1080px; top:395px; text-align:center; font-family:"Geist Mono"; font-weight:500;
+              font-size:128px; letter-spacing:6px; color:#F3E9D7; opacity:0; }
+  #contador small { display:block; font-family:"Geist"; font-weight:300; font-size:30px; letter-spacing:14px; text-transform:uppercase; opacity:.6; margin-top:6px; }
+  .etiqueta { position:absolute; font-family:"Geist"; color:#F4F4F2; white-space:nowrap; opacity:0; transform-origin:right center; }
+  .etiqueta b { font-family:"Geist Mono"; font-weight:500; font-size:30px; letter-spacing:2px; opacity:.65; display:block; text-align:right; }
+  .etiqueta span { font-weight:500; font-size:42px; display:block; text-align:right; }
+  #final { position:absolute; left:0; width:1080px; top:1150px; text-align:center; }
+  #wm { font-family:"Geist"; font-weight:800; font-size:150px; letter-spacing:-6px; color:#F4F4F2; opacity:0; }
+  #wm i { font-style:normal; color:#22B8A7; }
+  #tag { font-family:"Instrument Serif"; font-style:italic; font-size:62px; color:#F3E9D7; margin-top:4px; opacity:0; }
+  #cta { font-family:"Geist Mono"; font-weight:500; font-size:28px; letter-spacing:4px; color:#F4F4F2; margin-top:26px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="labels" class="capa"></div>
+  <div id="contador"><span id="num">86.400</span><small>segundos</small></div>
+  <div class="linea" id="l1" style="top:1330px">Cada día empieza igual.</div>
+  <div class="linea" id="l2" style="top:1330px">Con 86.400 segundos.</div>
+  <div class="linea" id="l3" style="top:1330px">Que no puedes guardar.</div>
+  <div class="linea" id="l4" style="top:1330px">Ni recuperar.</div>
+  <div id="negro" class="capa"></div>
+  <div class="linea" id="l5a" style="top:800px">Solo puedes decidir</div>
+  <div class="linea" id="l5b" style="top:915px">en qué se van.</div>
+  <div id="final"><div id="wm">Renna<i>.</i></div><div id="tag">Decide en qué se va tu día.</div><div id="cta">3 DÍAS GRATIS · APP STORE</div></div>
+  <div id="vineta" class="capa"></div>
+  <div id="grano" class="capa"></div>
+  <div class="banda" id="bandaA"></div><div class="banda" id="bandaB"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { createTimeline, splitText, stagger, engine } from "../../vendor/anime/anime.esm.min.js";
+
+window.listo = false;
+const DUR = 30; window.DUR = DUR;
+// ── guion (segundos). score.py usa los mismos tiempos ──
+const T = { S2: 4.0, S3: 9.0, S3b: 11.2, NEGRO: 13.5, DROP: 16.5, COLAPSO: 23.5, LOGO: 26.4 };
+
+// utilidades
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);          // easeInOutCubic
+const eout = (k) => 1 - Math.pow(1 - k, 4);                                           // easeOutQuart
+const expo = (k) => (k === 1 ? 1 : 1 - Math.pow(2, -10 * k));                          // easeOutExpo
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const R = rng(86400);
+
+// ── three.js ──
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020304);
+scene.fog = new THREE.FogExp2(0x020405, 0.035);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
+const PX = H / (2 * Math.tan(THREE.MathUtils.degToRad(20)));   // píxeles por unidad a 1 m
+
+// suelo (solo en la primera parte)
+const suelo = new THREE.Mesh(new THREE.CircleGeometry(30, 64),
+  new THREE.MeshStandardMaterial({ color: 0x0c0b0a, roughness: .38, metalness: .25, transparent: true }));
+suelo.rotation.x = -Math.PI / 2; scene.add(suelo);
+const foco = new THREE.SpotLight(0xffc888, 260, 40, 0.32, 0.65, 1.6); foco.position.set(0, 17, 0); foco.target.position.set(0, 0, 0);
+scene.add(foco, foco.target);
+scene.add(new THREE.AmbientLight(0x1a2a30, 0.35));
+
+// haz de luz volumétrico (cono aditivo con caída suave)
+const haz = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 3.6, 17, 64, 1, true),
+  new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uI: { value: 1 } },
+    vertexShader: `varying float vY; varying vec3 vN; varying vec3 vV;
+      void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float uI; varying float vY; varying vec3 vN; varying vec3 vV;
+      void main(){ float f = pow(abs(dot(vN,vV)), 2.2); float a = f * smoothstep(0.,.55,vY) * (0.35+0.65*vY) * 0.11 * uI;
+        gl_FragColor = vec4(vec3(1.,.78,.52)*a, a); }`
+  }));
+haz.position.y = 8.5; scene.add(haz);
+
+// partículas con profundidad de campo (bokeh): tamaño y transparencia según la distancia al foco
+function materialPuntos() {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uFoco: { value: 5 }, uApert: { value: 0.0 }, uPX: { value: PX }, uI: { value: 1 } },
+    vertexShader: `attribute float tam; attribute float alfa; attribute vec3 col;
+      uniform float uFoco, uApert, uPX; varying vec3 vC; varying float vA; varying float vB;
+      void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); float z = -mv.z;
+        float nitido = tam * uPX / z;                                 // diámetro en píxeles si estuviera enfocada
+        float coc = uApert * abs(z - uFoco) / z * uPX * 0.06;          // círculo de confusión
+        float d = max(nitido, 1.5) + coc;
+        gl_PointSize = min(d, 260.);
+        vA = alfa * clamp(pow(max(nitido,1.5) / d, 2.) * 1.0, 0.012, 1.);
+        vB = clamp(coc / (nitido + coc + .001), 0., 1.);                // 0 = nítida, 1 = disco de bokeh
+        vC = col; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; varying float vB;
+      void main(){ float r = length(gl_PointCoord - .5) * 2.; if (r > 1.) discard;
+        float nucleo = exp(-r*r*4.);                                      // grano enfocado: punto caliente
+        float disco = smoothstep(1., .82, r) * (0.75 + 0.35*smoothstep(.55, .95, r)); // bokeh: disco con borde
+        float a = mix(nucleo, disco, vB) * vA * uI;
+        gl_FragColor = vec4(vC * a, a); }`
+  });
+}
+
+// ── granos: arena que cae (fase 1) → bloques del día (fase 2) → logo (fase 3) ──
+const N = 22000;
+const g = new THREE.BufferGeometry();
+const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), tam = new Float32Array(N), alfa = new Float32Array(N);
+g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+g.setAttribute("col", new THREE.BufferAttribute(col, 3));
+g.setAttribute("tam", new THREE.BufferAttribute(tam, 1));
+g.setAttribute("alfa", new THREE.BufferAttribute(alfa, 1));
+const mGranos = materialPuntos();
+const granos = new THREE.Points(g, mGranos); granos.frustumCulled = false; scene.add(granos);
+
+const ALTO = 15;
+const P = [];   // datos por grano
+// bloques del día (de arriba a abajo). x0..x1, alto, color HDR
+const BLOQUES = [
+  { h: "07:00", t: "Entrenar",            alto: 0.9, c: [1.6, .62, .40] },
+  { h: "09:00", t: "Trabajo profundo",    alto: 2.0, c: [.30, 1.45, 1.30] },
+  { h: "14:00", t: "Comer sin pantallas", alto: 0.9, c: [1.5, 1.32, 1.05] },
+  { h: "19:00", t: "Cena en familia",     alto: 1.4, c: [1.05, .92, 1.7] },
+  { h: "23:00", t: "Dormir",              alto: 2.6, c: [.45, .78, 1.6] },
+];
+{ let y = 10.7; const vol = []; BLOQUES.forEach((b) => { b.y1 = y; b.y0 = y - b.alto; y = b.y0 - 0.32; b.x0 = 0.5; b.x1 = 3.1; vol.push(b.alto); });
+  const tot = vol.reduce((a, b) => a + b, 0); let acc = 0; BLOQUES.forEach((b) => { acc += b.alto / tot; b.hasta = acc; }); }
+// logo de Renna en 3D (anillos + punto central + punto teal), centro y radio
+const LC = new THREE.Vector3(0, 7.0, 0), LS = 1.55 / 31;
+function puntoLogo(u, v, w) {
+  // reparto: 38 % anillo exterior, 27 % anillo interior, 13 % punto central, 9 % punto teal, 13 % polvo que se va
+  const ang = v * Math.PI * 2, grosor = (w - .5) * 5 * LS * 0.9;
+  if (u < .38) return { p: [Math.cos(ang) * (31 * LS + grosor), Math.sin(ang) * (31 * LS + grosor), (w - .5) * .25], c: [.95, .9, .84], k: 1 };
+  if (u < .65) return { p: [Math.cos(ang) * (20 * LS + grosor), Math.sin(ang) * (20 * LS + grosor), (w - .5) * .25], c: [.95, .9, .84], k: 1 };
+  if (u < .78) { const r = Math.sqrt(w) * 7 * LS; return { p: [Math.cos(ang) * r, Math.sin(ang) * r, (v - .5) * .2], c: [1.0, .95, .88], k: 1 }; }
+  if (u < .87) { const r = Math.sqrt(w) * 5.5 * LS; return { p: [14.1 * LS + Math.cos(ang) * r, 14.1 * LS + Math.sin(ang) * r, (v - .5) * .2], c: [.06, 1.0, .88], k: 1 }; }
+  const a2 = ang, r2 = 6 + w * 10; return { p: [Math.cos(a2) * r2, (u - .93) * 40, -4 - Math.sin(a2) * 6], c: [.5, .45, .4], k: 0.18 };
+}
+for (let i = 0; i < N; i++) {
+  const r = Math.sqrt(R()) * 1.0, a = R() * Math.PI * 2;
+  const q = { rx: Math.cos(a) * r, rz: Math.sin(a) * r, v: 0.9 + R() * 0.55, f: R(), s: 0.016 + R() * 0.02, br: 0.55 + R() * 0.9, warm: R() };
+  // destino en un bloque (proporcional al alto)
+  const u = R(); const b = BLOQUES.find((b) => u <= b.hasta) || BLOQUES[4];
+  q.bx = lerp(b.x0, b.x1, R()); q.by = lerp(b.y0, b.y1, R()); q.bz = (R() - .5) * 1.1; q.bc = b.c; q.bi = BLOQUES.indexOf(b);
+  const L = puntoLogo(R(), R(), R()); q.lp = L.p; q.lc = L.c; q.lk = L.k;
+  q.d1 = (1 - (q.by / 11)) * 0.9 + R() * 0.55;     // retraso al formar los bloques (de arriba a abajo)
+  q.d2 = R() * 0.75;                                 // retraso al colapsar en el logo
+  q.sw = (R() - .5) * 2;                              // giro de la trayectoria
+  q.ph = R() * 6.283;
+  P.push(q);
+}
+// posición durante la caída (cámara lenta): embudo que se abre hacia el suelo
+function caida(q, t, out) {
+  const y = ALTO - ((q.f * ALTO + q.v * t) % ALTO);
+  const ab = 0.28 + 1.0 * (1 - y / ALTO);
+  out[0] = q.rx * ab * 2.1 + Math.sin(t * 0.7 + q.ph) * 0.02; out[1] = y; out[2] = q.rz * ab * 2.1;
+  return out;
+}
+
+// polvo de impacto (sólo en la caída)
+const ND = 5000;
+const gd = new THREE.BufferGeometry();
+const dpos = new Float32Array(ND * 3), dcol = new Float32Array(ND * 3), dtam = new Float32Array(ND), dal = new Float32Array(ND);
+gd.setAttribute("position", new THREE.BufferAttribute(dpos, 3)); gd.setAttribute("col", new THREE.BufferAttribute(dcol, 3));
+gd.setAttribute("tam", new THREE.BufferAttribute(dtam, 1)); gd.setAttribute("alfa", new THREE.BufferAttribute(dal, 1));
+const mPolvo = materialPuntos(); const polvo = new THREE.Points(gd, mPolvo); polvo.frustumCulled = false; scene.add(polvo);
+const D = [];
+for (let i = 0; i < ND; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * 2.2;
+  D.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, a: R() * 6.283, vel: 0.25 + R() * 0.9, up: 0.15 + R() * 0.6, per: 1.1 + R() * 1.3, off: R() * 3, s: 0.008 + R() * 0.012 });
+  dcol[i * 3] = 1.25; dcol[i * 3 + 1] = .9; dcol[i * 3 + 2] = .62; dtam[i] = D[i].s; }
+
+// grano protagonista (plano macro del principio)
+// (sombreado propio con el brillo acotado: un emisivo muy alto hace que el bloom dibuje un halo cuadrado)
+const geoH = new THREE.IcosahedronGeometry(0.05, 1).toNonIndexed(); geoH.computeVertexNormals();
+const heroe = new THREE.Mesh(geoH, new THREE.ShaderMaterial({
+  vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){
+    float l = max(dot(vN, normalize(vec3(.3,.9,.35))), 0.); float rim = pow(1. - max(dot(vN, vV), 0.), 2.5);
+    float spec = pow(max(dot(reflect(-normalize(vec3(.3,.9,.35)), vN), vV), 0.), 24.);
+    vec3 c = mix(vec3(.16,.07,.02), vec3(1.25,.78,.38), pow(l, 1.3)) + vec3(1.,.7,.4)*rim*.55 + vec3(1.3,1.1,.85)*spec*.9;
+    gl_FragColor = vec4(c, 1.); }`
+}));
+scene.add(heroe);
+const heroeY = (t) => 8.6 - t * 0.33;
+
+// ── posprocesado: bloom + gradación (viraje teal/naranja, aberración cromática) ──
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 1.1, 0.6, 0.62); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uCA: { value: 0.0022 }, uTeal: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uCA, uTeal; varying vec2 vUv;
+    void main(){ vec2 d = vUv - .5; float r2 = dot(d,d);
+      vec3 c; c.r = texture2D(tDiffuse, vUv + d*uCA*r2*8.).r; c.g = texture2D(tDiffuse, vUv).g; c.b = texture2D(tDiffuse, vUv - d*uCA*r2*8.).b;
+      float l = dot(c, vec3(.299,.587,.114));
+      vec3 sombras = vec3(.02,.075,.085), luces = vec3(1.04,.99,.9);
+      c = mix(c + sombras*(1.-l)*uTeal, c*luces, smoothstep(.2,.9,l));
+      c = (c - .5) * 1.06 + .5;                         // un poco de contraste
+      gl_FragColor = vec4(max(c, 0.), 1.); }`
+});
+composer.addPass(grade);
+
+// ── grano de película: 4 texturas de ruido que se alternan ──
+const granosTex = [];
+for (let k = 0; k < 4; k++) { const cv = document.createElement("canvas"); cv.width = cv.height = 512; const cx = cv.getContext("2d"); const im = cx.createImageData(512, 512); const rr = rng(77 + k);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (rr() + rr() + rr() - 1.5) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  cx.putImageData(im, 0, 0); granosTex.push(cv.toDataURL()); }
+const elGrano = document.getElementById("grano");
+
+// ── tipografía con anime.js (línea de tiempo en pausa, se busca el fotograma exacto) ──
+engine.useDefaultMainLoop = false;
+const tl = createTimeline({ autoplay: false, defaults: { ease: "outExpo" } });
+function linea(id, ent, sal, st = 32) {
+  const s = splitText("#" + id, { chars: true });
+  s.chars.forEach((c) => (c.style.opacity = 0));
+  tl.add(s.chars, { opacity: [0, 1], filter: ["blur(14px)", "blur(0px)"], y: [26, 0], duration: 1100, delay: stagger(st) }, ent * 1000);
+  if (sal) tl.add(s.chars, { opacity: [1, 0], filter: ["blur(0px)", "blur(10px)"], y: [0, -14], duration: 500, ease: "inQuad", delay: stagger(12) }, sal * 1000);
+  return s;
+}
+document.querySelectorAll(".linea").forEach((e) => (e.style.opacity = 1));
+linea("l1", 1.0, 3.55);
+linea("l2", 4.9, 8.55);
+linea("l3", 9.35, 10.95);
+linea("l4", 11.55, 13.25, 45);
+linea("l5a", 13.95, 16.2, 40);
+linea("l5b", 15.05, 16.2, 55);
+tl.add("#contador", { opacity: [0, .92], filter: ["blur(18px)", "blur(0px)"], duration: 900 }, 4600);
+tl.add("#contador", { opacity: [.92, 0], duration: 160, ease: "linear" }, 13420);
+// etiquetas de los bloques
+const capaEt = document.getElementById("labels");
+const ets = BLOQUES.map((b, i) => { const e = document.createElement("div"); e.className = "etiqueta"; e.innerHTML = `<b>${b.h}</b><span>${b.t}</span>`; capaEt.appendChild(e);
+  tl.add(e, { opacity: [0, 1], x: [-30, 0], filter: ["blur(10px)", "blur(0px)"], duration: 900 }, 17900 + i * 340);
+  tl.add(e, { opacity: [1, 0], filter: ["blur(0px)", "blur(8px)"], duration: 450, ease: "inQuad" }, 23200 + i * 40); return e; });
+// cierre
+tl.add("#wm", { opacity: [0, 1], letterSpacing: ["10px", "-6px"], filter: ["blur(20px)", "blur(0px)"], duration: 1500 }, T.LOGO * 1000);
+tl.add("#tag", { opacity: [0, 1], y: [20, 0], filter: ["blur(10px)", "blur(0px)"], duration: 1200 }, T.LOGO * 1000 + 650);
+tl.add("#cta", { opacity: [0, .8], duration: 900 }, T.LOGO * 1000 + 1350);
+tl.add({}, { duration: 1 }, DUR * 1000);
+
+// ── cámara: planos ──
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function plano(t) {
+  // devuelve {p: posición, m: a dónde mira, foco, apert}
+  if (t < T.S2) {                                 // 1) macro sobre un grano
+    const hy = heroeY(t), k = prog(t, 0, T.S2);
+    return { p: v3(0.55 - k * 0.18, hy + 0.12 - k * 0.04, 1.45 - k * 0.12), m: v3(0, hy, 0), foco: 1.5 - k * .12, apert: 2.4 };
+  }
+  if (t < T.S3) {                                 // 2) se aleja y sube: aparece la lluvia entera en el haz
+    const k = eio(prog(t, T.S2, T.S3)), hy = heroeY(t), a = plano(T.S2 - 1e-4);
+    const p = a.p.clone().lerp(v3(0.6, 7.2, 19), k), m = a.m.clone().lerp(v3(0, 6.4, 0), k);
+    return { p, m, foco: lerp(a.foco, p.distanceTo(m), Math.min(1, k * 1.4)), apert: lerp(2.4, 0.5, k) };
+  }
+  if (t < T.S3b) { const k = prog(t, T.S3, T.S3b);                 // 3) contrapicado a ras de suelo
+    return { p: v3(2.1 - k * .35, 0.32 + k * .05, 4.4 - k * .6), m: v3(0, 0.55, 0), foco: 4.2 - k * .5, apert: 1.4 }; }
+  if (t < T.NEGRO + 0.3) { const k = prog(t, T.S3b, T.NEGRO);      // 3b) picado, más cerca: tensión
+    return { p: v3(-2.4 + k * .5, 2.9 - k * .7, 2.9 - k * .5), m: v3(0, 0.3, 0), foco: 3.6 - k * .6, apert: 1.6 }; }
+  if (t < T.COLAPSO) { const k = prog(t, T.DROP, T.COLAPSO), ke = eout(k), an = lerp(-0.42, 0.12, ke);   // 4) el tiempo se para: órbita lenta
+    const rad = lerp(15.5, 17.5, ke); return { p: v3(Math.sin(an) * rad + 1.1, lerp(5.2, 6.4, ke), Math.cos(an) * rad), m: v3(1.1, 5.9, 0), foco: rad, apert: 0.35 }; }
+  { const k = eio(prog(t, T.COLAPSO, T.LOGO + 1.2)), a = plano(T.COLAPSO - 1e-4);                         // 5) de frente al logo, empuje suave
+    const p = a.p.clone().lerp(v3(0, 6.05, 13.4), k), m = a.m.clone().lerp(v3(0, 6.05, 0), k);
+    p.z -= prog(t, T.LOGO, DUR) * 0.9; return { p, m, foco: p.distanceTo(m), apert: lerp(.35, .15, k) }; }
+}
+
+// ── render de un instante ──
+const tmp = [0, 0, 0];
+function renderAt(t) {
+  // cámara (con micro-movimiento de cámara en mano en los planos de tensión)
+  const c = plano(t);
+  const mano = (t > T.S3 && t < T.NEGRO) ? 0.012 : 0.004;
+  c.p.x += Math.sin(t * 3.1) * mano + Math.sin(t * 7.3) * mano * .4; c.p.y += Math.sin(t * 2.3 + 1) * mano;
+  camera.position.copy(c.p); camera.lookAt(c.m); camera.updateMatrixWorld();
+  for (const m of [mGranos, mPolvo]) { m.uniforms.uFoco.value = c.foco; m.uniforms.uApert.value = c.apert; }
+
+  // granos
+  const congelado = Math.min(t, T.DROP);              // al llegar al DROP el tiempo se detiene
+  for (let i = 0; i < N; i++) {
+    const q = P[i]; let x, y, z, r, gg, b, s = q.s, a = 1;
+    caida(q, congelado, tmp); x = tmp[0]; y = tmp[1]; z = tmp[2];
+    const cal = 0.75 + q.warm * 0.5; r = 1.25 * cal * q.br; gg = .82 * cal * q.br; b = .5 * q.br;
+    if (t >= T.DROP) {
+      const k1 = eio(prog(t, T.DROP + 0.25 + q.d1, T.DROP + 1.9 + q.d1));
+      if (k1 > 0) { // curva hacia su bloque, con un giro lateral
+        const bx = q.bx + Math.sin(t * .8 + q.ph) * .03, by = q.by + Math.sin(t * .6 + q.ph) * .03, bz = q.bz;
+        const mx = (x + bx) / 2 + q.sw * 2.2, my = (y + by) / 2 + 1.2, mz = (z + bz) / 2 + Math.abs(q.sw) * 1.5;
+        const u = k1, iu = 1 - u;
+        x = iu * iu * x + 2 * iu * u * mx + u * u * bx; y = iu * iu * y + 2 * iu * u * my + u * u * by; z = iu * iu * z + 2 * iu * u * mz + u * u * bz;
+        r = lerp(r, q.bc[0], k1); gg = lerp(gg, q.bc[1], k1); b = lerp(b, q.bc[2], k1);
+      }
+      const k2 = eio(prog(t, T.COLAPSO + q.d2, T.COLAPSO + 1.6 + q.d2));
+      if (k2 > 0) {
+        const lx = LC.x + q.lp[0], ly = LC.y + q.lp[1], lz = LC.z + q.lp[2];
+        const sp = (1 - k2) * q.sw * 3.0, ang = (1 - k2) * 2.4 * Math.sign(q.sw || 1);
+        const ex = x + (lx - x) * k2, ey = y + (ly - y) * k2;
+        const dx = ex - LC.x, dy = ey - LC.y; // remolino alrededor del centro del logo
+        x = LC.x + dx * Math.cos(ang) - dy * Math.sin(ang) + sp * .2; y = LC.y + dx * Math.sin(ang) + dy * Math.cos(ang); z = z + (lz - z) * k2;
+        r = lerp(r, q.lc[0], k2); gg = lerp(gg, q.lc[1], k2); b = lerp(b, q.lc[2], k2); a = lerp(1, q.lk, k2);
+        if (t > T.LOGO) { const br = 1 + Math.sin((t - T.LOGO) * 2.2 + q.ph) * 0.03; x = LC.x + (x - LC.x) * br; y = LC.y + (y - LC.y) * br; }
+      }
+      s = lerp(q.s, 0.022, prog(t, T.DROP, T.DROP + 2));
+    }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+    col[i * 3] = r; col[i * 3 + 1] = gg; col[i * 3 + 2] = b; tam[i] = s; alfa[i] = a;
+  }
+  g.attributes.position.needsUpdate = g.attributes.col.needsUpdate = g.attributes.tam.needsUpdate = g.attributes.alfa.needsUpdate = true;
+  // destello al formarse el logo
+  mGranos.uniforms.uI.value = 1 + 0.6 * Math.exp(-Math.pow((t - (T.COLAPSO + 1.95)) / 0.35, 2));
+
+  // polvo de impacto
+  const vis = 1 - prog(t, T.DROP + 0.2, T.DROP + 1.2);
+  for (let i = 0; i < ND; i++) { const d = D[i];
+    const tt = congelado + d.off, ciclo = (tt % d.per) / d.per, e = 1 - Math.pow(1 - ciclo, 3);
+    dpos[i * 3] = d.x + Math.cos(d.a) * d.vel * e * 1.4; dpos[i * 3 + 1] = 0.02 + d.up * Math.sin(Math.PI * Math.min(1, ciclo * 1.3)) * 0.7; dpos[i * 3 + 2] = d.z + Math.sin(d.a) * d.vel * e * 1.4;
+    dal[i] = (1 - ciclo) * .9 * vis; }
+  gd.attributes.position.needsUpdate = gd.attributes.alfa.needsUpdate = true;
+
+  // grano protagonista: visible en el macro, se pierde entre la lluvia
+  heroe.position.set(0, heroeY(Math.min(t, T.DROP)), 0); heroe.rotation.set(t * .6, t * .9, 0);
+  heroe.visible = t < T.S3;
+  // luz, suelo y niebla según la fase
+  const fuera = prog(t, T.DROP, T.DROP + 1.5);
+  haz.material.uniforms.uI.value = (1 - fuera * .85) * (t >= T.NEGRO && t < T.DROP ? 0 : 1);
+  suelo.material.opacity = 1 - fuera; suelo.visible = fuera < 1; foco.intensity = 260 * (1 - fuera * .8);
+  scene.fog.density = lerp(0.035, 0.018, fuera);
+  bloom.strength = lerp(1.0, 1.15, fuera) - 0.35 * prog(t, T.COLAPSO + 1.6, T.LOGO + 0.6); grade.uniforms.uCA.value = t > T.S3 && t < T.NEGRO ? 0.0034 : 0.0022;
+  composer.render();
+
+  // capas 2D
+  tl.seek(t * 1000, true);
+  const bandas = 330 * (1 - eout(prog(t, T.DROP, T.DROP + 1.1)));
+  document.getElementById("bandaA").style.height = document.getElementById("bandaB").style.height = bandas + "px";
+  const negro = t >= T.NEGRO && t < T.DROP ? 1 : 0;
+  document.getElementById("negro").style.opacity = negro + (t >= T.DROP && t < T.DROP + .08 ? 0.6 : 0);  // corte seco + flash al volver
+  // contador: un segundo por tic, luego se desboca hasta 00.000 en el negro
+  let n = 86400;
+  if (t >= 4.6 && t < T.S3) n = 86400 - Math.floor((t - 4.6) / 0.5);
+  else if (t >= T.S3) { const k = prog(t, T.S3, T.NEGRO - 0.12), n0 = 86400 - Math.floor((T.S3 - 4.6) / 0.5); n = Math.round(n0 * (1 - Math.pow(k, 2.6))); }
+  document.getElementById("num").textContent = String(Math.max(0, n)).padStart(5, "0").replace(/(\d{2})(\d{3})/, "$1.$2");
+  const vel = t >= T.S3 && t < T.NEGRO ? Math.pow(prog(t, T.S3, T.NEGRO), 1.5) * 4 : 0;
+  document.getElementById("num").style.filter = `blur(${vel.toFixed(2)}px)`;
+  // etiquetas pegadas al lado izquierdo de cada bloque (proyección 3D → pantalla)
+  BLOQUES.forEach((b, i) => { const v = new THREE.Vector3(b.x0 - 0.35, (b.y0 + b.y1) / 2, 0).project(camera);
+    const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H; ets[i].style.right = (W - sx) + "px"; ets[i].style.top = (sy - 42) + "px"; });
+  // grano de película
+  const f = Math.floor(t * 30); elGrano.style.backgroundImage = `url(${granosTex[f % 4]})`;
+  elGrano.style.backgroundPosition = `${(f * 137) % 512}px ${(f * 263) % 512}px`;
+}
+window.renderAt = renderAt;
+window.TL = { pause() {}, seek(t) {}, duration() { return DUR; } };
+
+// mapa de sonido para revisar (la banda sonora completa sale de score.py)
+window.SFX = [];
+renderAt(0);
+document.fonts.ready.then(() => { window.listo = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!doctype html><html><body><div id="k"></div><canvas id="c"></canvas>
+<script src="../../vendor/extra/konva.min.js"></script><script src="../../vendor/extra/two.min.js"></script>
+<script src="../../vendor/extra/lottie.min.js"></script><script src="../../vendor/extra/tween.umd.js"></script>
+<script src="../../vendor/extra/shifty.js"></script><script src="../../vendor/extra/ola.min.js"></script>
+<script src="../../vendor/extra/motion.js"></script>
+<script type="module">
+const r = {};
+r.konva = !!window.Konva; r.two = !!window.Two; r.lottie = !!window.lottie; r.tween = !!window.TWEEN; r.shifty = !!window.shifty; r.ola = !!window.Ola; r.motion = !!(window.Motion && Motion.animate);
+const a = await import("../../vendor/anime/anime.esm.min.js"); r.anime = !!a.createTimeline;
+const g = await import("../../vendor/extra/gifenc.esm.js"); r.gifenc = !!g.GIFEncoder;
+try { const l = await import("../../vendor/extra/lume.esm.min.js"); r.lume = !!(l.Scene || l.Element3D); } catch (e) { r.lume = "ERR " + e.message; }
+window.RES = r;
+</script></body></html>
