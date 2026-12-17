@@ -80,7 +80,30 @@ def desenfoque_movimiento(img, dx, dy):
         if 0 <= x < k and 0 <= y < k: ker[y, x] = 1
     return cv2.filter2D(img, -1, ker / ker.sum())
 
+def lado_en_borde(a, b, tol=5):
+    """True si el lado a-b está pegado a un borde de la imagen (la pantalla continúa fuera de cuadro)."""
+    for eje, lim in ((0, 0), (0, W - 1), (1, 0), (1, H - 1)):
+        if abs(a[eje] - lim) < tol and abs(b[eje] - lim) < tol: return True
+    return False
+
+def completar(q, ref):
+    """Si un lado de la pantalla está cortado por el borde del encuadre, reconstruye sus dos esquinas
+       prolongando los lados contiguos con la proporción (lado / lado opuesto) del último fotograma completo."""
+    cortados = [s for s in range(4) if lado_en_borde(q[s], q[(s + 1) % 4])]
+    if not cortados or ref is None: return q, not cortados
+    if len(cortados) > 1:                               # demasiado fuera de cuadro: mover el último completo
+        return ref + (q.mean(0) - ref.mean(0)), False
+    s = cortados[0]; a, b, c, d = s, (s + 1) % 4, (s + 2) % 4, (s + 3) % 4   # lado cortado a-b, opuesto c-d
+    r = q.copy()
+    opuesto_ahora = np.linalg.norm(q[c] - q[d]); opuesto_ref = np.linalg.norm(ref[c] - ref[d]) + 1e-6
+    for esq, vecina in ((a, d), (b, c)):                # la esquina cortada está en la recta vecina→esquina
+        u = q[esq] - q[vecina]; u /= (np.linalg.norm(u) + 1e-6)
+        largo = np.linalg.norm(ref[esq] - ref[vecina]) / opuesto_ref * opuesto_ahora
+        r[esq] = q[vecina] + u * largo
+    return r, False
+
 prev, vprev, i = None, np.zeros((4, 2), np.float32), 0
+ultimo_completo = None
 rm_cache = {}
 while True:
     ok, f = cap.read()
@@ -91,6 +114,8 @@ while True:
     q = esquinas(m)
     out_f = f.astype(np.float32)
     if q is not None:
+        q, completo = completar(q, ultimo_completo)
+        if completo: ultimo_completo = q.copy()
         # suavizado adaptativo: casi sin filtro en movimientos rápidos, más filtro cuando el móvil está quieto
         if prev is None: prev = q
         mov = np.linalg.norm(q - prev, axis=1).mean()
