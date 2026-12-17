@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- «El pasillo» — tramo DENTRO DE LA APP (≈4.6 s). Las puertas del pasillo vuelan hacia la cámara y se convierten
+     en los bloques del día de Renna; después sube la hoja «Así quedaría hoy». Estética de las capturas reales, datos inventados. -->
+<link rel="stylesheet" href="../../lib/renna.css">
+<style>
+  body { background:#000; }
+  #cam { position:absolute; inset:0; perspective:1400px; perspective-origin:50% 45%; overflow:hidden; background:#050505; }
+  #app { position:absolute; inset:0; background:#0c0c0c; transform-style:preserve-3d; transform-origin:50% 40%; }
+  .bar { position:absolute; top:42px; left:70px; right:60px; display:flex; justify-content:space-between; font-family:"Geist"; font-weight:600; font-size:40px; color:#f4f4f2; }
+  #hoja { position:absolute; left:0; right:0; top:150px; bottom:0; background:#141414; border-radius:56px 56px 0 0; }
+  .asa { position:absolute; top:26px; left:50%; width:90px; height:10px; margin-left:-45px; border-radius:6px; background:#4a4a4a; }
+  #tit { position:absolute; top:78px; left:130px; font-family:"Geist"; font-weight:800; font-size:60px; color:#f4f4f2; letter-spacing:-1.5px; }
+  #sub { position:absolute; top:158px; left:130px; font-family:"Geist"; font-weight:400; font-size:34px; color:#8d8d8d; }
+  .hora { position:absolute; left:28px; font-family:"Geist"; font-size:30px; color:#7a7a7a; }
+  .linea { position:absolute; left:120px; right:0; height:1px; background:#262626; }
+  .blq { position:absolute; left:130px; right:40px; border-radius:22px; transform-style:preserve-3d; }
+  .blq .cara { position:absolute; inset:0; border-radius:22px; padding:22px 28px; font-family:"Geist"; color:#f4f4f2; box-sizing:border-box; }
+  .blq .cara b { display:block; font-weight:600; font-size:40px; }
+  .blq .cara i { display:block; font-style:normal; font-size:30px; opacity:.6; margin-top:6px; }
+  .blq .puerta { position:absolute; inset:0; border-radius:10px;
+      background: linear-gradient(90deg, #1a1612 0%, #26201a 40%, #1d1813 100%);
+      box-shadow: inset 0 0 0 6px #0d0b09, 0 0 60px rgba(0,0,0,.8); }
+  .blq .puerta::before { content:""; position:absolute; top:4%; bottom:4%; right:-6px; width:10px; background:linear-gradient(#bfe9ff, #5fd6c6); filter:blur(3px); opacity:.9; }
+  .blq .puerta::after { content:""; position:absolute; right:18%; top:52%; width:22px; height:22px; border-radius:50%; background:#6b5a45; }
+  .tag { position:absolute; right:26px; top:22px; padding:6px 16px; border-radius:999px; font-family:"Geist"; font-weight:600; font-size:26px; opacity:0; }
+  #sheet { position:absolute; left:0; right:0; top:1920px; height:1300px; background:#1a1a1a; border-radius:56px 56px 0 0; box-shadow:0 -30px 80px rgba(0,0,0,.6); padding:0 64px; box-sizing:border-box; }
+  #sheet .asa { background:#555; }
+  #sheet .cab { margin-top:80px; display:flex; align-items:center; gap:24px; font-family:"Geist"; font-size:34px; color:#a8a8a8; }
+  #sheet .cab span { color:#f6c945; font-size:44px; }
+  #sheet .prop { margin-top:46px; font-family:"Geist"; font-size:32px; color:#8d8d8d; }
+  #sheet h2 { margin:10px 0 0; font-family:"Geist"; font-weight:800; font-size:84px; letter-spacing:-2.5px; color:#f4f4f2; }
+  #sheet .res { margin-top:26px; font-family:"Geist"; font-weight:600; font-size:34px; color:#f6c945; }
+  .tog { position:relative; margin-top:48px; height:104px; border-radius:999px; background:#2a2a2a; font-family:"Geist"; font-weight:600; font-size:38px; }
+  .tog .pil { position:absolute; top:8px; bottom:8px; left:8px; width:calc(50% - 8px); border-radius:999px; background:#f4f4f2; }
+  .tog .o { position:absolute; top:0; bottom:0; width:50%; display:grid; place-items:center; color:#8d8d8d; }
+  #glow { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(34,184,167,.55), rgba(0,0,0,0) 60%); opacity:0; mix-blend-mode:screen; }
+  #negro { position:absolute; inset:0; background:#000; opacity:1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam">
+    <div id="app">
+      <div class="bar"><span>3:52</span><span>◖ 23</span></div>
+      <div id="hoja"><div class="asa"></div><div id="tit">Viernes, 18 de diciembre</div><div id="sub">Lo pendiente, ya en su sitio</div><div id="rail"></div></div>
+      <div id="bloques"></div>
+      <div id="sheet">
+        <div class="asa"></div>
+        <div class="cab"><span>⚡</span>Asistente de imprevistos</div>
+        <div class="prop">Propuesta · hoy</div>
+        <h2>Así quedaría hoy</h2>
+        <div class="res">3 movidos · 1 acortado · 1 nuevo · 0 importantes borrados</div>
+        <div class="tog"><div class="pil" id="pil"></div><div class="o" id="oA" style="left:0">Antes</div><div class="o" id="oD" style="right:0">Después</div></div>
+      </div>
+    </div>
+    <div id="glow"></div>
+  </div>
+  <div id="negro"></div>
+</div>
+<script type="module">
+import { createTimeline, engine } from "../../vendor/anime/anime.esm.min.js";
+const DUR = 5; window.DUR = DUR; window.listo = false;
+engine.useDefaultMainLoop = false;
+const tl = createTimeline({ autoplay: false });
+
+// raíl de horas
+const rail = document.getElementById("rail"), Y0 = 420, PH = 118;   // px por hora
+for (let h = 8; h <= 21; h++) { const y = Y0 + (h - 8) * PH - 150;
+  rail.insertAdjacentHTML("beforeend", `<div class="hora" style="top:${y - 18}px">${String(h).padStart(2, "0")}:00</div><div class="linea" style="top:${y}px"></div>`); }
+
+// bloques del día (datos inventados); cada uno empieza siendo una PUERTA del pasillo
+const B = [
+  { n: "Entregar el TFG", h: "09:00–11:30", a: 9, d: 2.5, c: "#3aa3e8", bg: "#16283a", tag: ["Movido", "#3a7bd5"] },
+  { n: "Gimnasio", h: "12:00–13:00", a: 12, d: 1, c: "#7fd15a", bg: "#1e2b18", tag: ["Nuevo", "#e0b22a"] },
+  { n: "Llamar a mamá", h: "14:30–15:00", a: 14.5, d: .5, c: "#f2994a", bg: "#33241a" },
+  { n: "Responder correos", h: "16:00–16:45", a: 16, d: .75, c: "#b07cf0", bg: "#261d33", tag: ["Acortado", "#e07a2a"] },
+  { n: "Desconectar", h: "20:00–21:00", a: 20, d: 1, c: "#22B8A7", bg: "#123029", tag: ["Movido", "#3a7bd5"] },
+];
+const cont = document.getElementById("bloques");
+B.forEach((b, i) => {
+  const top = Y0 + (b.a - 8) * PH, alto = Math.max(96, b.d * PH - 10);
+  const el = document.createElement("div"); el.className = "blq";
+  el.style.cssText = `top:${top}px;height:${alto}px;`;
+  el.innerHTML = `<div class="cara" style="background:${b.bg};border-left:8px solid ${b.c}"><b>${b.n}</b><i>${b.h}</i></div><div class="puerta"></div>` +
+    (b.tag ? `<div class="tag" style="background:${b.tag[1]}22;color:${b.tag[1] === "#e0b22a" ? "#f6c945" : b.tag[1]};border:2px solid ${b.tag[1]}">${b.tag[0]}</div>` : "");
+  cont.appendChild(el);
+  const t0 = 250 + i * 190;
+  // la puerta llega volando desde el fondo del pasillo, gira y aterriza como bloque
+  tl.add(el, { translateZ: [-2600 - i * 300, 0], translateX: [(i % 2 ? 1 : -1) * 260, 0], translateY: [-(top - 700) * .6, 0],
+    rotateY: [(i % 2 ? -1 : 1) * 70, 0], scaleY: [alto < 200 ? 600 / alto : 2.2, 1], scaleX: [.42, 1], opacity: [0, 1], duration: 1100, ease: "outExpo" }, t0);
+  tl.add(el.querySelector(".puerta"), { opacity: [1, 0], duration: 380, ease: "inQuad" }, t0 + 650);
+  if (b.tag) tl.add(el.querySelector(".tag"), { opacity: [0, 1], scale: [1.6, 1], duration: 450, ease: "outBack" }, t0 + 1150);
+});
+document.querySelectorAll(".blq").forEach((e) => (e.style.opacity = 0));
+// cámara: entramos volando y frenamos
+tl.add("#app", { rotateX: [18, 0], translateZ: [600, 0], translateY: [120, 0], duration: 1900, ease: "outQuart" }, 0);
+tl.add("#negro", { opacity: [1, 0], duration: 260, ease: "linear" }, 0);
+tl.add("#glow", { opacity: [.9, 0], duration: 700, ease: "outQuad" }, 0);
+tl.add("#tit", { opacity: [0, 1], x: [-40, 0], duration: 700, ease: "outExpo" }, 150);
+tl.add("#sub", { opacity: [0, 1], duration: 600 }, 400);
+// hoja del asistente
+tl.add("#sheet", { y: [0, -1300], duration: 750, ease: "outExpo" }, 2350);
+tl.add("#pil", { x: [0, 460], duration: 450, ease: "inOutQuart" }, 3250);
+tl.add("#oA", { color: ["#111111", "#8d8d8d"], duration: 300 }, 3300);
+tl.add("#oD", { color: ["#8d8d8d", "#111111"], duration: 300 }, 3300);
+document.getElementById("oA").style.color = "#111";
+// salida: la cámara se acerca, destello teal y fundido (enlaza con el tramo 3, que sale de la pantalla)
+tl.add("#app", { scale: [1, 1.35], duration: 700, ease: "inQuart" }, 3900);
+tl.add("#glow", { opacity: [0, 1], duration: 500, ease: "inQuad" }, 4100);
+tl.add({}, { duration: 1 }, DUR * 1000);
+
+window.renderAt = (t) => tl.seek(t * 1000, true);
+window.TL = { pause() {}, seek() {}, duration: () => DUR };
+document.fonts.ready.then(() => { window.renderAt(0); window.listo = true; });
+</script>
+</body>
+</html>
