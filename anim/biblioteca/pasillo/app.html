@@ -37,7 +37,7 @@
   .tog .pil { position:absolute; top:8px; bottom:8px; left:8px; width:calc(50% - 8px); border-radius:999px; background:#f4f4f2; }
   .tog .o { position:absolute; top:0; bottom:0; width:50%; display:grid; place-items:center; color:#8d8d8d; }
   #glow { position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(34,184,167,.55), rgba(0,0,0,0) 60%); opacity:0; mix-blend-mode:screen; }
-  #negro { position:absolute; inset:0; background:#000; opacity:1; }
+  #negro { position:absolute; inset:0; background:linear-gradient(170deg,#00bd9d 0%,#4fd9c0 55%,#95e8da 100%); opacity:1; }
 </style>
 </head>
 <body>
@@ -97,7 +97,7 @@ B.forEach((b, i) => {
 document.querySelectorAll(".blq").forEach((e) => (e.style.opacity = 0));
 // cámara: entramos volando y frenamos
 tl.add("#app", { rotateX: [18, 0], translateZ: [600, 0], translateY: [120, 0], duration: 1900, ease: "outQuart" }, 0);
-tl.add("#negro", { opacity: [1, 0], duration: 260, ease: "linear" }, 0);
+tl.add("#negro", { opacity: [1, 0], duration: 420, ease: "inQuad" }, 0);
 tl.add("#glow", { opacity: [.9, 0], duration: 700, ease: "outQuad" }, 0);
 tl.add("#tit", { opacity: [0, 1], x: [-40, 0], duration: 700, ease: "outExpo" }, 150);
 tl.add("#sub", { opacity: [0, 1], duration: 600 }, 400);
@@ -110,6 +110,7 @@ document.getElementById("oA").style.color = "#111";
 // salida: la cámara se acerca, destello teal y fundido (enlaza con el tramo 3, que sale de la pantalla)
 tl.add("#app", { scale: [1, 1.35], duration: 700, ease: "inQuart" }, 3900);
 tl.add("#glow", { opacity: [0, 1], duration: 500, ease: "inQuad" }, 4100);
+tl.add("#negro", { opacity: [0, 1], duration: 380, ease: "inQuad" }, 4600);
 tl.add({}, { duration: 1 }, DUR * 1000);
 
 window.renderAt = (t) => tl.seek(t * 1000, true);
