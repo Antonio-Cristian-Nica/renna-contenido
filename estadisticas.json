@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T10:57:51.729978Z",
+ "actualizado": "2026-12-27T11:09:01.871386Z",
  "reels": [
   {
    "id": "17943478338406554",
@@ -23,18 +23,18 @@
    "id": "17933954961182130",
    "caption": "A veces la vida puede parecer que se nos viene encima, las tareas, citas, horarios, comidas… \n\nPero para ello está Renna, para que cuando un",
    "comments_count": 0,
-   "like_count": 4,
+   "like_count": 5,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DhH7KZgIzk3/",
    "timestamp": "2026-12-19T08:45:46+0000",
    "insights": {
-    "views": 160,
-    "reach": 87,
+    "views": 163,
+    "reach": 89,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 5,
-    "ig_reels_avg_watch_time": 6850,
-    "ig_reels_video_view_total_time": 630226
+    "total_interactions": 6,
+    "ig_reels_avg_watch_time": 6820,
+    "ig_reels_video_view_total_time": 647980
    }
   },
   {
@@ -64,13 +64,13 @@
    "permalink": "https://www.instagram.com/reel/Dg5iJNphpkF/",
    "timestamp": "2026-12-13T19:00:10+0000",
    "insights": {
-    "views": 173,
-    "reach": 131,
+    "views": 178,
+    "reach": 134,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3458,
-    "ig_reels_video_view_total_time": 484171
+    "ig_reels_avg_watch_time": 3422,
+    "ig_reels_video_view_total_time": 489378
    }
   },
   {
@@ -82,13 +82,13 @@
    "permalink": "https://www.instagram.com/reel/Dg45BzHxVyc/",
    "timestamp": "2026-12-13T13:00:04+0000",
    "insights": {
-    "views": 172,
-    "reach": 127,
+    "views": 174,
+    "reach": 128,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2788,
-    "ig_reels_video_view_total_time": 382036
+    "ig_reels_avg_watch_time": 2778,
+    "ig_reels_video_view_total_time": 383400
    }
   },
   {
@@ -100,13 +100,13 @@
    "permalink": "https://www.instagram.com/reel/Dg29ZYixG-a/",
    "timestamp": "2026-12-12T19:00:04+0000",
    "insights": {
-    "views": 184,
-    "reach": 131,
+    "views": 185,
+    "reach": 132,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
-    "ig_reels_avg_watch_time": 2406,
-    "ig_reels_video_view_total_time": 360988
+    "ig_reels_avg_watch_time": 2425,
+    "ig_reels_video_view_total_time": 366240
    }
   },
   {
@@ -118,13 +118,13 @@
    "permalink": "https://www.instagram.com/reel/Dg2bjXVogie/",
    "timestamp": "2026-12-12T13:40:38+0000",
    "insights": {
-    "views": 2197,
-    "reach": 1923,
+    "views": 2200,
+    "reach": 1925,
     "saved": 12,
     "shares": 5,
-    "total_interactions": 174,
-    "ig_reels_avg_watch_time": 10848,
-    "ig_reels_video_view_total_time": 21208406
+    "total_interactions": 173,
+    "ig_reels_avg_watch_time": 10857,
+    "ig_reels_video_view_total_time": 21248829
    }
   },
   {
@@ -298,13 +298,13 @@
    "permalink": "https://www.instagram.com/reel/DfRk2EKImsq/",
    "timestamp": "2026-11-03T09:37:56+0000",
    "insights": {
-    "views": 1656,
+    "views": 1658,
     "reach": 1462,
     "saved": 5,
     "shares": 0,
     "total_interactions": 78,
-    "ig_reels_avg_watch_time": 15965,
-    "ig_reels_video_view_total_time": 23740748
+    "ig_reels_avg_watch_time": 15956,
+    "ig_reels_video_view_total_time": 23743753
    }
   },
   {
@@ -496,13 +496,13 @@
    "permalink": "https://www.instagram.com/reel/Dep1AEpoONI/",
    "timestamp": "2026-10-18T23:09:23+0000",
    "insights": {
-    "views": 9703,
+    "views": 9704,
     "reach": 8068,
     "saved": 121,
     "shares": 48,
     "total_interactions": 565,
-    "ig_reels_avg_watch_time": 15331,
-    "ig_reels_video_view_total_time": 123984812
+    "ig_reels_avg_watch_time": 15329,
+    "ig_reels_video_view_total_time": 123986265
    }
   },
   {
@@ -676,7 +676,7 @@
  ],
  "cuenta": {
   "id": "17841475599386372",
-  "followers_count": 134,
+  "followers_count": 136,
   "media_count": 15
  }
 }
