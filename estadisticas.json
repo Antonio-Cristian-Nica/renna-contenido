@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T11:09:01.871386Z",
+ "actualizado": "2026-12-28T13:03:29.121592Z",
  "reels": [
   {
    "id": "17943478338406554",
@@ -10,13 +10,13 @@
    "permalink": "https://www.instagram.com/reel/DhH7p6rIkZg/",
    "timestamp": "2026-12-19T08:49:52+0000",
    "insights": {
-    "views": 137,
+    "views": 138,
     "reach": 103,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 5910,
-    "ig_reels_video_view_total_time": 650118
+    "ig_reels_avg_watch_time": 5864,
+    "ig_reels_video_view_total_time": 651005
    }
   },
   {
@@ -46,13 +46,13 @@
    "permalink": "https://www.instagram.com/reel/DhH6x8NIe_q/",
    "timestamp": "2026-12-19T08:40:53+0000",
    "insights": {
-    "views": 82,
-    "reach": 54,
+    "views": 84,
+    "reach": 55,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 4859,
-    "ig_reels_video_view_total_time": 272105
+    "ig_reels_avg_watch_time": 4825,
+    "ig_reels_video_view_total_time": 275031
    }
   },
   {
@@ -491,7 +491,7 @@
    "id": "17941050789362947",
    "caption": "¿has aguantado hasta el choque? ✏️💥\n\nen tu día chocan muchas más cosas: clases, trabajo, entrenos, exámenes, imprevistos…\n\nrenna ordena tu d",
    "comments_count": 9,
-   "like_count": 378,
+   "like_count": 377,
    "media_product_type": "REELS",
    "permalink": "https://www.instagram.com/reel/Dep1AEpoONI/",
    "timestamp": "2026-10-18T23:09:23+0000",
@@ -500,7 +500,7 @@
     "reach": 8068,
     "saved": 121,
     "shares": 48,
-    "total_interactions": 565,
+    "total_interactions": 564,
     "ig_reels_avg_watch_time": 15329,
     "ig_reels_video_view_total_time": 123986265
    }
@@ -676,7 +676,7 @@
  ],
  "cuenta": {
   "id": "17841475599386372",
-  "followers_count": 136,
+  "followers_count": 137,
   "media_count": 15
  }
 }
