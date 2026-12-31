@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T11:51:51.970472Z",
+ "actualizado": "2026-12-31T12:17:53.134704Z",
  "reels": [
   {
    "id": "17943478338406554",
@@ -10,13 +10,13 @@
    "permalink": "https://www.instagram.com/reel/DhH7p6rIkZg/",
    "timestamp": "2026-12-19T08:49:52+0000",
    "insights": {
-    "views": 145,
-    "reach": 107,
+    "views": 150,
+    "reach": 108,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 5733,
-    "ig_reels_video_view_total_time": 665067
+    "ig_reels_avg_watch_time": 5913,
+    "ig_reels_video_view_total_time": 691867
    }
   },
   {
@@ -46,13 +46,13 @@
    "permalink": "https://www.instagram.com/reel/DhH6x8NIe_q/",
    "timestamp": "2026-12-19T08:40:53+0000",
    "insights": {
-    "views": 85,
-    "reach": 56,
+    "views": 88,
+    "reach": 58,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 4789,
-    "ig_reels_video_view_total_time": 282598
+    "ig_reels_avg_watch_time": 4715,
+    "ig_reels_video_view_total_time": 287649
    }
   },
   {
@@ -262,13 +262,13 @@
    "permalink": "https://www.instagram.com/reel/DfjmKcbIl4f/",
    "timestamp": "2026-11-10T09:35:44+0000",
    "insights": {
-    "views": 287,
-    "reach": 200,
+    "views": 288,
+    "reach": 201,
     "saved": 0,
     "shares": 0,
     "total_interactions": 10,
-    "ig_reels_avg_watch_time": 5341,
-    "ig_reels_video_view_total_time": 1191200
+    "ig_reels_avg_watch_time": 5324,
+    "ig_reels_video_view_total_time": 1192710
    }
   },
   {
@@ -334,13 +334,13 @@
    "permalink": "https://www.instagram.com/reel/DfQaPjyIPpL/",
    "timestamp": "2026-11-02T22:45:52+0000",
    "insights": {
-    "views": 402,
-    "reach": 320,
+    "views": 404,
+    "reach": 322,
     "saved": 1,
     "shares": 0,
-    "total_interactions": 16,
-    "ig_reels_avg_watch_time": 8603,
-    "ig_reels_video_view_total_time": 2804672
+    "total_interactions": 15,
+    "ig_reels_avg_watch_time": 8589,
+    "ig_reels_video_view_total_time": 2817264
    }
   },
   {
@@ -676,7 +676,7 @@
  ],
  "cuenta": {
   "id": "17841475599386372",
-  "followers_count": 137,
+  "followers_count": 136,
   "media_count": 15
  }
 }
